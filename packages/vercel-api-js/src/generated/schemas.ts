@@ -145870,6 +145870,10 @@ export const getDeploymentFileContentsStatus404Schema = z.unknown();
 
 export const getDeploymentFileContentsStatus410Schema = z.unknown();
 
+export const getDeploymentFileContentsStatus500Schema = z.unknown();
+
+export const getDeploymentFileContentsStatus503Schema = z.unknown();
+
 export const getDeploymentFileContentsResponseSchema = z.unknown();
 
 export const getDeploymentFileContentsErrorSchema = z.union([
@@ -145878,6 +145882,8 @@ export const getDeploymentFileContentsErrorSchema = z.union([
 	getDeploymentFileContentsStatus403Schema,
 	getDeploymentFileContentsStatus404Schema,
 	getDeploymentFileContentsStatus410Schema,
+	getDeploymentFileContentsStatus500Schema,
+	getDeploymentFileContentsStatus503Schema,
 ]);
 
 export const getDeploymentFileContentsPathSchema = z.object({

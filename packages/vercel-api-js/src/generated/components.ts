@@ -2019,6 +2019,8 @@ import type {
 	GetDeploymentFileContentsStatus403,
 	GetDeploymentFileContentsStatus404,
 	GetDeploymentFileContentsStatus410,
+	GetDeploymentFileContentsStatus500,
+	GetDeploymentFileContentsStatus503,
 	GetDeploymentPath,
 	GetDeploymentQuery,
 	GetDeploymentResponse,
@@ -30729,6 +30731,8 @@ export async function getDeploymentFileContents(
 			| GetDeploymentFileContentsStatus403
 			| GetDeploymentFileContentsStatus404
 			| GetDeploymentFileContentsStatus410
+			| GetDeploymentFileContentsStatus500
+			| GetDeploymentFileContentsStatus503
 		>,
 		null,
 		Record<string, string>,

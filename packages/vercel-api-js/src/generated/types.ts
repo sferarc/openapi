@@ -171028,6 +171028,10 @@ export type GetDeploymentFileContentsStatus404 = unknown;
 
 export type GetDeploymentFileContentsStatus410 = unknown;
 
+export type GetDeploymentFileContentsStatus500 = unknown;
+
+export type GetDeploymentFileContentsStatus503 = unknown;
+
 export type GetDeploymentFileContentsOptions = {
 	body?: never | undefined;
 	path: GetDeploymentFileContentsPath;
@@ -171041,6 +171045,8 @@ export type GetDeploymentFileContentsResponses = {
 	"403": GetDeploymentFileContentsStatus403;
 	"404": GetDeploymentFileContentsStatus404;
 	"410": GetDeploymentFileContentsStatus410;
+	"500": GetDeploymentFileContentsStatus500;
+	"503": GetDeploymentFileContentsStatus503;
 };
 
 /**
@@ -171051,7 +171057,9 @@ export type GetDeploymentFileContentsResponse =
 	| GetDeploymentFileContentsStatus401
 	| GetDeploymentFileContentsStatus403
 	| GetDeploymentFileContentsStatus404
-	| GetDeploymentFileContentsStatus410;
+	| GetDeploymentFileContentsStatus410
+	| GetDeploymentFileContentsStatus500
+	| GetDeploymentFileContentsStatus503;
 
 export type GetDeploymentsQuery = {
 	/**
