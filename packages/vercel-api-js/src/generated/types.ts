@@ -8044,17 +8044,6 @@ export const userEventPayloadBudgetScopeEnum2 = {
 export type UserEventPayloadBudgetScopeEnum2Key =
 	(typeof userEventPayloadBudgetScopeEnum2)[keyof typeof userEventPayloadBudgetScopeEnum2];
 
-export const userEventPayloadBudgetBudgetItemScopeEnum = {
-	organization: "organization",
-	product: "product",
-	product_group: "product_group",
-	project: "project",
-	team: "team",
-} as const;
-
-export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
-	(typeof userEventPayloadBudgetBudgetItemScopeEnum)[keyof typeof userEventPayloadBudgetBudgetItemScopeEnum];
-
 export const userEventPayloadBudgetScopeEnum3 = {
 	organization: "organization",
 	product: "product",
@@ -8065,6 +8054,17 @@ export const userEventPayloadBudgetScopeEnum3 = {
 
 export type UserEventPayloadBudgetScopeEnum3Key =
 	(typeof userEventPayloadBudgetScopeEnum3)[keyof typeof userEventPayloadBudgetScopeEnum3];
+
+export const userEventPayloadBudgetBudgetItemScopeEnum = {
+	organization: "organization",
+	product: "product",
+	product_group: "product_group",
+	project: "project",
+	team: "team",
+} as const;
+
+export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
+	(typeof userEventPayloadBudgetBudgetItemScopeEnum)[keyof typeof userEventPayloadBudgetBudgetItemScopeEnum];
 
 export const userEventPayloadBudgetScopeEnum4 = {
 	organization: "organization",
@@ -8087,6 +8087,17 @@ export const userEventPayloadBudgetScopeEnum5 = {
 
 export type UserEventPayloadBudgetScopeEnum5Key =
 	(typeof userEventPayloadBudgetScopeEnum5)[keyof typeof userEventPayloadBudgetScopeEnum5];
+
+export const userEventPayloadBudgetScopeEnum6 = {
+	organization: "organization",
+	product: "product",
+	product_group: "product_group",
+	project: "project",
+	team: "team",
+} as const;
+
+export type UserEventPayloadBudgetScopeEnum6Key =
+	(typeof userEventPayloadBudgetScopeEnum6)[keyof typeof userEventPayloadBudgetScopeEnum6];
 
 export const userEventPayloadPrevBudgetScopeEnum = {
 	organization: "organization",
@@ -9028,6 +9039,7 @@ export const userEventTypeEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-paused": "product-paused",
 	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
@@ -9418,6 +9430,7 @@ export const userEventTypeEnum = {
 	"webhook-deleted": "webhook-deleted",
 	"webhook-updated": "webhook-updated",
 	"workflow-deployment-key-accessed": "workflow-deployment-key-accessed",
+	"workflow-run-reenqueued": "workflow-run-reenqueued",
 	"xaa-updated": "xaa-updated",
 } as const;
 
@@ -9596,6 +9609,10 @@ export type UserEvent = {
 						scheduleId: string;
 						scheduleName: string;
 						updatedFields: UserEventPayloadUpdatedFieldsEnumKey[];
+				  }
+				| {
+						projectId: string;
+						runId: string;
 				  }
 				| {
 						/**
@@ -16092,6 +16109,29 @@ export type UserEvent = {
 				  }
 				| {
 						/**
+						 * @description When the pause ends unless the team resumes it, in epoch milliseconds.
+						 */
+						blockedUntil: number;
+						/**
+						 * @description The budget that paused the product.
+						 */
+						budgetId: string;
+						budgetScope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
+						/**
+						 * @description The budget's product group slug.
+						 */
+						budgetScopeId?: string | undefined;
+						/**
+						 * @description The feature block that holds the pause, such as `sandbox`.
+						 */
+						feature: string;
+						/**
+						 * @description Stored because Activity clients can't resolve product names.
+						 */
+						productName?: string | undefined;
+				  }
+				| {
+						/**
 						 * @description When the pause would have ended on its own, in epoch milliseconds.
 						 */
 						blockedUntil?: number | undefined;
@@ -16099,7 +16139,7 @@ export type UserEvent = {
 						 * @description The budget whose pause was lifted.
 						 */
 						budgetId: string;
-						budgetScope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
+						budgetScope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
 						/**
 						 * @description The budget's product id or product group slug.
 						 */
@@ -16200,7 +16240,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -16260,7 +16300,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum5Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -16319,7 +16359,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum5Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum6Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -18253,6 +18293,7 @@ export const listEventTypeNameEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-paused": "product-paused",
 	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
@@ -18643,6 +18684,7 @@ export const listEventTypeNameEnum = {
 	"webhook-deleted": "webhook-deleted",
 	"webhook-updated": "webhook-updated",
 	"workflow-deployment-key-accessed": "workflow-deployment-key-accessed",
+	"workflow-run-reenqueued": "workflow-run-reenqueued",
 	"xaa-updated": "xaa-updated",
 } as const;
 
@@ -19191,6 +19233,7 @@ export const listEventTypeReplacedByEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-paused": "product-paused",
 	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
@@ -19581,6 +19624,7 @@ export const listEventTypeReplacedByEnum = {
 	"webhook-deleted": "webhook-deleted",
 	"webhook-updated": "webhook-updated",
 	"workflow-deployment-key-accessed": "workflow-deployment-key-accessed",
+	"workflow-run-reenqueued": "workflow-run-reenqueued",
 	"xaa-updated": "xaa-updated",
 } as const;
 

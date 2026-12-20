@@ -4615,6 +4615,10 @@ export const userEventSchema = z.object({
 				updatedFields: z.array(z.enum(["expression", "jitter", "payload", "target", "timezone"])),
 			}),
 			z.strictObject({
+				projectId: z.string(),
+				runId: z.string(),
+			}),
+			z.strictObject({
 				/**
 				 * Present on new events only. Equivalent to "stripe" when absent.
 				 */
@@ -12521,6 +12525,31 @@ export const userEventSchema = z.object({
 			}),
 			z.strictObject({
 				/**
+				 * When the pause ends unless the team resumes it, in epoch milliseconds.
+				 */
+				blockedUntil: z.number(),
+				/**
+				 * The budget that paused the product.
+				 */
+				budgetId: z.string(),
+				budgetScope: z
+					.enum(["organization", "product", "product_group", "project", "team"])
+					.optional(),
+				/**
+				 * The budget's product group slug.
+				 */
+				budgetScopeId: z.string().optional(),
+				/**
+				 * The feature block that holds the pause, such as `sandbox`.
+				 */
+				feature: z.string(),
+				/**
+				 * Stored because Activity clients can't resolve product names.
+				 */
+				productName: z.string().optional(),
+			}),
+			z.strictObject({
+				/**
 				 * When the pause would have ended on its own, in epoch milliseconds.
 				 */
 				blockedUntil: z.number().optional(),
@@ -14687,6 +14716,7 @@ export const userEventSchema = z.object({
 			"privatelink-endpoint-deleted",
 			"privatelink-endpoint-reconciled",
 			"privatelink-endpoint-updated",
+			"product-paused",
 			"product-resumed",
 			"production-branch-updated",
 			"project-add-alias",
@@ -15066,6 +15096,7 @@ export const userEventSchema = z.object({
 			"webhook-deleted",
 			"webhook-updated",
 			"workflow-deployment-key-accessed",
+			"workflow-run-reenqueued",
 			"xaa-updated",
 		])
 		.optional(),
@@ -15717,6 +15748,7 @@ export const listEventTypeSchema = z.object({
 		"privatelink-endpoint-deleted",
 		"privatelink-endpoint-reconciled",
 		"privatelink-endpoint-updated",
+		"product-paused",
 		"product-resumed",
 		"production-branch-updated",
 		"project-add-alias",
@@ -16096,6 +16128,7 @@ export const listEventTypeSchema = z.object({
 		"webhook-deleted",
 		"webhook-updated",
 		"workflow-deployment-key-accessed",
+		"workflow-run-reenqueued",
 		"xaa-updated",
 	]),
 	/**
@@ -16633,6 +16666,7 @@ export const listEventTypeSchema = z.object({
 				"privatelink-endpoint-deleted",
 				"privatelink-endpoint-reconciled",
 				"privatelink-endpoint-updated",
+				"product-paused",
 				"product-resumed",
 				"production-branch-updated",
 				"project-add-alias",
@@ -17012,6 +17046,7 @@ export const listEventTypeSchema = z.object({
 				"webhook-deleted",
 				"webhook-updated",
 				"workflow-deployment-key-accessed",
+				"workflow-run-reenqueued",
 				"xaa-updated",
 			]),
 		)
