@@ -8569,25 +8569,10 @@ export type MeetingStatus200OccurrencesStatusEnumKey =
 	(typeof meetingStatus200OccurrencesStatusEnum)[keyof typeof meetingStatus200OccurrencesStatusEnum];
 
 export const meetingStatus200RecurrenceMonthlyWeekEnum = {
-	/**
-	 * Last week
-	 */
 	"-1": -1,
-	/**
-	 * First week
-	 */
 	"1": 1,
-	/**
-	 * Second week
-	 */
 	"2": 2,
-	/**
-	 * Third week
-	 */
 	"3": 3,
-	/**
-	 * Fourth week
-	 */
 	"4": 4,
 } as const;
 
@@ -8595,33 +8580,12 @@ export type MeetingStatus200RecurrenceMonthlyWeekEnumKey =
 	(typeof meetingStatus200RecurrenceMonthlyWeekEnum)[keyof typeof meetingStatus200RecurrenceMonthlyWeekEnum];
 
 export const meetingStatus200RecurrenceMonthlyWeekDayEnum = {
-	/**
-	 * Sunday
-	 */
 	"1": 1,
-	/**
-	 * Monday
-	 */
 	"2": 2,
-	/**
-	 * Tuesday
-	 */
 	"3": 3,
-	/**
-	 * Wednesday
-	 */
 	"4": 4,
-	/**
-	 * Thursday
-	 */
 	"5": 5,
-	/**
-	 * Friday
-	 */
 	"6": 6,
-	/**
-	 * Saturday
-	 */
 	"7": 7,
 } as const;
 
@@ -8629,17 +8593,8 @@ export type MeetingStatus200RecurrenceMonthlyWeekDayEnumKey =
 	(typeof meetingStatus200RecurrenceMonthlyWeekDayEnum)[keyof typeof meetingStatus200RecurrenceMonthlyWeekDayEnum];
 
 export const meetingStatus200RecurrenceTypeEnum = {
-	/**
-	 * Daily
-	 */
 	"1": 1,
-	/**
-	 * Weekly
-	 */
 	"2": 2,
-	/**
-	 * Monthly
-	 */
 	"3": 3,
 } as const;
 
@@ -8660,17 +8615,8 @@ export type MeetingStatus200RecurrenceWeeklyDaysEnumKey =
 	(typeof meetingStatus200RecurrenceWeeklyDaysEnum)[keyof typeof meetingStatus200RecurrenceWeeklyDaysEnum];
 
 export const meetingStatus200SettingsApprovalTypeEnum = {
-	/**
-	 * Automatically Approve
-	 */
 	"0": 0,
-	/**
-	 * Manually Approve
-	 */
 	"1": 1,
-	/**
-	 * No Registration Required
-	 */
 	"2": 2,
 } as const;
 
@@ -8686,21 +8632,9 @@ export type MeetingStatus200SettingsApprovedOrDeniedCountriesOrRegionsMethodEnum
 	(typeof meetingStatus200SettingsApprovedOrDeniedCountriesOrRegionsMethodEnum)[keyof typeof meetingStatus200SettingsApprovedOrDeniedCountriesOrRegionsMethodEnum];
 
 export const meetingStatus200SettingsAudioEnum = {
-	/**
-	 * Both Telephony and VoIP
-	 */
 	both: "both",
-	/**
-	 * Telephony only
-	 */
 	telephony: "telephony",
-	/**
-	 * VoIP only
-	 */
 	voip: "voip",
-	/**
-	 * Third party audio conference
-	 */
 	thirdParty: "thirdParty",
 } as const;
 
@@ -8725,13 +8659,7 @@ export type MeetingStatus200SettingsDisableRecordingControlEnumKey =
 	(typeof meetingStatus200SettingsDisableRecordingControlEnum)[keyof typeof meetingStatus200SettingsDisableRecordingControlEnum];
 
 export const meetingStatus200SettingsCalendarTypeEnum = {
-	/**
-	 * Outlook
-	 */
 	"1": 1,
-	/**
-	 * Google Calendar
-	 */
 	"2": 2,
 } as const;
 
@@ -8773,17 +8701,8 @@ export type MeetingStatus200SettingsQuestionAndAnswerQuestionVisibilityEnumKey =
 	(typeof meetingStatus200SettingsQuestionAndAnswerQuestionVisibilityEnum)[keyof typeof meetingStatus200SettingsQuestionAndAnswerQuestionVisibilityEnum];
 
 export const meetingStatus200SettingsRegistrationTypeEnum = {
-	/**
-	 * Attendees register once and can attend any of the occurrences
-	 */
 	"1": 1,
-	/**
-	 * Attendees need to register for each occurrence to attend
-	 */
 	"2": 2,
-	/**
-	 * Attendees register once and can choose one or more occurrences to attend
-	 */
 	"3": 3,
 } as const;
 
@@ -8808,6 +8727,14 @@ export const meetingStatus200SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum 
 
 export type MeetingStatus200SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey =
 	(typeof meetingStatus200SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum)[keyof typeof meetingStatus200SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum];
+
+export const meetingStatus200SettingsResourcesResourceTypeEnum = {
+	whiteboard: "whiteboard",
+	canvas: "canvas",
+} as const;
+
+export type MeetingStatus200SettingsResourcesResourceTypeEnumKey =
+	(typeof meetingStatus200SettingsResourcesResourceTypeEnum)[keyof typeof meetingStatus200SettingsResourcesResourceTypeEnum];
 
 export const meetingStatus200SettingsResourcesPermissionLevelEnum = {
 	editor: "editor",
@@ -9143,17 +9070,26 @@ export type MeetingStatus200 = {
 				 */
 				alternative_host_manage_cloud_recording?: boolean | undefined;
 				/**
-				 * @description Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+				 * @description The registration approval type.
 				 *
+				 * * `0` - Automatically approve registrants.
+				 * * `1` - Manually approve registrants.
+				 * * `2` - Registration is not required.
 				 *
-				 *
-				 * `0` - Automatically approve.
-				 *  `1` - Manually approve.
-				 *  `2` - No registration required.
+				 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
 				 * @default 2
-				 * @example 0
+				 * @example 2
 				 */
 				approval_type?: MeetingStatus200SettingsApprovalTypeEnumKey | undefined;
+				/**
+				 * @description Whether to send an email notification to the host when someone registers for the meeting.
+				 *
+				 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+				 *
+				 * It has no effect when `approval_type` is `2` (registration is not required).
+				 * @example true
+				 */
+				host_email_notification?: boolean | undefined;
 				/**
 				 * @description Approve or block users from specific regions/countries from joining this meeting.
 				 *
@@ -9726,10 +9662,14 @@ export type MeetingStatus200 = {
 					| undefined;
 				/**
 				 * @description Add a watermark when viewing a shared screen.
-				 * @default false
 				 * @example false
 				 */
 				watermark?: boolean | undefined;
+				/**
+				 * @description Whether to add an audio watermark to the meeting.
+				 * @example false
+				 */
+				add_audio_watermark?: boolean | undefined;
 				/**
 				 * @description Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
@@ -9772,18 +9712,6 @@ export type MeetingStatus200 = {
 							 */
 							enable?: boolean | undefined;
 							/**
-							 * @description Whether to enable the **Automatically add invited external users** setting.
-							 * @deprecated
-							 * @example true
-							 */
-							auto_add_invited_external_users?: boolean | undefined;
-							/**
-							 * @description Whether to enable the **Automatically add meeting participants** setting.
-							 * @deprecated
-							 * @example true
-							 */
-							auto_add_meeting_participants?: boolean | undefined;
-							/**
 							 * @description The channel's ID.
 							 * @example cabc1234567defghijkl01234
 							 */
@@ -9807,22 +9735,24 @@ export type MeetingStatus200 = {
 				 */
 				push_change_to_calendar?: boolean | undefined;
 				/**
-				 * @description The meeting's resources.
+				 * @description The meeting's resources, including whiteboards and canvases.
 				 */
 				resources?:
 					| {
 							/**
 							 * @description The resource type.
+							 * * `whiteboard` - A Zoom Whiteboard.
+							 * * `canvas` - A Zoom Canvas.
 							 * @example whiteboard
 							 */
-							resource_type?: "whiteboard" | undefined;
+							resource_type?: MeetingStatus200SettingsResourcesResourceTypeEnumKey | undefined;
 							/**
-							 * @description The resource ID.
+							 * @description The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 							 * @example X4Hy02w3QUOdskKofgb9Jg
 							 */
 							resource_id?: string | undefined;
 							/**
-							 * @description The permission levels for users to access the whiteboard.
+							 * @description The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 							 * * `editor` - Users with link access can edit the board.
 							 * * `commenter` - Users with link access can comment on the board.
 							 * * `viewer` - Users with link access can view the board.
@@ -10159,25 +10089,10 @@ export type MeetingUpdateStatus404 = unknown;
 export type MeetingUpdateStatus429 = unknown;
 
 export const meetingUpdateRequestRecurrenceMonthlyWeekEnum = {
-	/**
-	 * Last week
-	 */
 	"-1": -1,
-	/**
-	 * First week
-	 */
 	"1": 1,
-	/**
-	 * Second week
-	 */
 	"2": 2,
-	/**
-	 * Third week
-	 */
 	"3": 3,
-	/**
-	 * Fourth week
-	 */
 	"4": 4,
 } as const;
 
@@ -10185,33 +10100,12 @@ export type MeetingUpdateRequestRecurrenceMonthlyWeekEnumKey =
 	(typeof meetingUpdateRequestRecurrenceMonthlyWeekEnum)[keyof typeof meetingUpdateRequestRecurrenceMonthlyWeekEnum];
 
 export const meetingUpdateRequestRecurrenceMonthlyWeekDayEnum = {
-	/**
-	 * Sunday
-	 */
 	"1": 1,
-	/**
-	 * Monday
-	 */
 	"2": 2,
-	/**
-	 * Tuesday
-	 */
 	"3": 3,
-	/**
-	 * Wednesday
-	 */
 	"4": 4,
-	/**
-	 * Thursday
-	 */
 	"5": 5,
-	/**
-	 * Friday
-	 */
 	"6": 6,
-	/**
-	 * Saturday
-	 */
 	"7": 7,
 } as const;
 
@@ -10219,17 +10113,8 @@ export type MeetingUpdateRequestRecurrenceMonthlyWeekDayEnumKey =
 	(typeof meetingUpdateRequestRecurrenceMonthlyWeekDayEnum)[keyof typeof meetingUpdateRequestRecurrenceMonthlyWeekDayEnum];
 
 export const meetingUpdateRequestRecurrenceTypeEnum = {
-	/**
-	 * Daily
-	 */
 	"1": 1,
-	/**
-	 * Weekly
-	 */
 	"2": 2,
-	/**
-	 * Monthly
-	 */
 	"3": 3,
 } as const;
 
@@ -10250,17 +10135,8 @@ export type MeetingUpdateRequestRecurrenceWeeklyDaysEnumKey =
 	(typeof meetingUpdateRequestRecurrenceWeeklyDaysEnum)[keyof typeof meetingUpdateRequestRecurrenceWeeklyDaysEnum];
 
 export const meetingUpdateRequestSettingsApprovalTypeEnum = {
-	/**
-	 * Automatically Approve
-	 */
 	"0": 0,
-	/**
-	 * Manually Approve
-	 */
 	"1": 1,
-	/**
-	 * No Registration Required
-	 */
 	"2": 2,
 } as const;
 
@@ -10276,21 +10152,9 @@ export type MeetingUpdateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethod
 	(typeof meetingUpdateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnum)[keyof typeof meetingUpdateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnum];
 
 export const meetingUpdateRequestSettingsAudioEnum = {
-	/**
-	 * Both Telephony and VoIP
-	 */
 	both: "both",
-	/**
-	 * Telephony only
-	 */
 	telephony: "telephony",
-	/**
-	 * VoIP only
-	 */
 	voip: "voip",
-	/**
-	 * Third party audio conference
-	 */
 	thirdParty: "thirdParty",
 } as const;
 
@@ -10307,13 +10171,7 @@ export type MeetingUpdateRequestSettingsAutoRecordingEnumKey =
 	(typeof meetingUpdateRequestSettingsAutoRecordingEnum)[keyof typeof meetingUpdateRequestSettingsAutoRecordingEnum];
 
 export const meetingUpdateRequestSettingsCalendarTypeEnum = {
-	/**
-	 * Outlook
-	 */
 	"1": 1,
-	/**
-	 * Google Calendar
-	 */
 	"2": 2,
 } as const;
 
@@ -10355,17 +10213,8 @@ export type MeetingUpdateRequestSettingsQuestionAndAnswerQuestionVisibilityEnumK
 	(typeof meetingUpdateRequestSettingsQuestionAndAnswerQuestionVisibilityEnum)[keyof typeof meetingUpdateRequestSettingsQuestionAndAnswerQuestionVisibilityEnum];
 
 export const meetingUpdateRequestSettingsRegistrationTypeEnum = {
-	/**
-	 * Attendees register once and can attend any of the occurrences
-	 */
 	"1": 1,
-	/**
-	 * Attendees need to register for each occurrence to attend
-	 */
 	"2": 2,
-	/**
-	 * Attendees register once and can choose one or more occurrences to attend
-	 */
 	"3": 3,
 } as const;
 
@@ -10390,6 +10239,14 @@ export const meetingUpdateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomE
 
 export type MeetingUpdateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey =
 	(typeof meetingUpdateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum)[keyof typeof meetingUpdateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum];
+
+export const meetingUpdateRequestSettingsResourcesResourceTypeEnum = {
+	whiteboard: "whiteboard",
+	canvas: "canvas",
+} as const;
+
+export type MeetingUpdateRequestSettingsResourcesResourceTypeEnumKey =
+	(typeof meetingUpdateRequestSettingsResourcesResourceTypeEnum)[keyof typeof meetingUpdateRequestSettingsResourcesResourceTypeEnum];
 
 export const meetingUpdateRequestSettingsResourcesPermissionLevelEnum = {
 	editor: "editor",
@@ -10617,15 +10474,15 @@ export type MeetingUpdateBody =
 						 */
 						alternative_host_manage_cloud_recording?: boolean | undefined;
 						/**
-						 * @description Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+						 * @description The registration approval type.
 						 *
+						 * * `0` - Automatically approve registrants.
+						 * * `1` - Manually approve registrants.
+						 * * `2` - Registration is not required.
 						 *
-						 *
-						 * `0` - Automatically approve.
-						 *  `1` - Manually approve.
-						 *  `2` - No registration required.
+						 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
 						 * @default 2
-						 * @example 0
+						 * @example 2
 						 */
 						approval_type?: MeetingUpdateRequestSettingsApprovalTypeEnumKey | undefined;
 						/**
@@ -11195,7 +11052,6 @@ export type MeetingUpdateBody =
 							| undefined;
 						/**
 						 * @description Add a watermark when viewing a shared screen.
-						 * @default false
 						 * @example false
 						 */
 						watermark?: boolean | undefined;
@@ -11220,18 +11076,6 @@ export type MeetingUpdateBody =
 									 * @example true
 									 */
 									enable?: boolean | undefined;
-									/**
-									 * @description Whether to enable the **Automatically add invited external users** setting.
-									 * @deprecated
-									 * @example true
-									 */
-									auto_add_invited_external_users?: boolean | undefined;
-									/**
-									 * @description Whether to enable the **Automatically add meeting participants** setting.
-									 * @deprecated
-									 * @example true
-									 */
-									auto_add_meeting_participants?: boolean | undefined;
 							  }
 							| undefined;
 						/**
@@ -11250,22 +11094,26 @@ export type MeetingUpdateBody =
 						 */
 						push_change_to_calendar?: boolean | undefined;
 						/**
-						 * @description The meeting's resources.
+						 * @description The meeting's resources, including whiteboards and canvases.
 						 */
 						resources?:
 							| {
 									/**
 									 * @description The resource type.
+									 * * `whiteboard` - A Zoom Whiteboard.
+									 * * `canvas` - A Zoom Canvas.
 									 * @example whiteboard
 									 */
-									resource_type?: "whiteboard" | undefined;
+									resource_type?:
+										| MeetingUpdateRequestSettingsResourcesResourceTypeEnumKey
+										| undefined;
 									/**
-									 * @description The resource ID.
+									 * @description The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 									 * @example X4Hy02w3QUOdskKofgb9Jg
 									 */
 									resource_id?: string | undefined;
 									/**
-									 * @description The permission levels for users to access the whiteboard.
+									 * @description The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 									 * * `editor` - Users with link access can edit the board.
 									 * * `commenter` - Users with link access can comment on the board.
 									 * * `viewer` - Users with link access can view the board.
@@ -11393,6 +11241,20 @@ export type MeetingUpdateBody =
 						 * @example false
 						 */
 						support_participants_receive_summary?: boolean | undefined;
+						/**
+						 * @description Whether to send an email notification to the host when someone registers for the meeting.
+						 *
+						 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+						 *
+						 * It has no effect when `approval_type` is `2` (registration is not required).
+						 * @example true
+						 */
+						host_email_notification?: boolean | undefined;
+						/**
+						 * @description Whether to add an audio watermark to the meeting.
+						 * @example false
+						 */
+						add_audio_watermark?: boolean | undefined;
 				  }
 				| undefined;
 			/**
@@ -12326,25 +12188,10 @@ export type MeetingCreateStatus201OccurrencesStatusEnumKey =
 	(typeof meetingCreateStatus201OccurrencesStatusEnum)[keyof typeof meetingCreateStatus201OccurrencesStatusEnum];
 
 export const meetingCreateStatus201RecurrenceMonthlyWeekEnum = {
-	/**
-	 * Last week
-	 */
 	"-1": -1,
-	/**
-	 * First week
-	 */
 	"1": 1,
-	/**
-	 * Second week
-	 */
 	"2": 2,
-	/**
-	 * Third week
-	 */
 	"3": 3,
-	/**
-	 * Fourth week
-	 */
 	"4": 4,
 } as const;
 
@@ -12352,33 +12199,12 @@ export type MeetingCreateStatus201RecurrenceMonthlyWeekEnumKey =
 	(typeof meetingCreateStatus201RecurrenceMonthlyWeekEnum)[keyof typeof meetingCreateStatus201RecurrenceMonthlyWeekEnum];
 
 export const meetingCreateStatus201RecurrenceMonthlyWeekDayEnum = {
-	/**
-	 * Sunday
-	 */
 	"1": 1,
-	/**
-	 * Monday
-	 */
 	"2": 2,
-	/**
-	 * Tuesday
-	 */
 	"3": 3,
-	/**
-	 * Wednesday
-	 */
 	"4": 4,
-	/**
-	 * Thursday
-	 */
 	"5": 5,
-	/**
-	 * Friday
-	 */
 	"6": 6,
-	/**
-	 * Saturday
-	 */
 	"7": 7,
 } as const;
 
@@ -12386,17 +12212,8 @@ export type MeetingCreateStatus201RecurrenceMonthlyWeekDayEnumKey =
 	(typeof meetingCreateStatus201RecurrenceMonthlyWeekDayEnum)[keyof typeof meetingCreateStatus201RecurrenceMonthlyWeekDayEnum];
 
 export const meetingCreateStatus201RecurrenceTypeEnum = {
-	/**
-	 * Daily
-	 */
 	"1": 1,
-	/**
-	 * Weekly
-	 */
 	"2": 2,
-	/**
-	 * Monthly
-	 */
 	"3": 3,
 } as const;
 
@@ -12417,17 +12234,8 @@ export type MeetingCreateStatus201RecurrenceWeeklyDaysEnumKey =
 	(typeof meetingCreateStatus201RecurrenceWeeklyDaysEnum)[keyof typeof meetingCreateStatus201RecurrenceWeeklyDaysEnum];
 
 export const meetingCreateStatus201SettingsApprovalTypeEnum = {
-	/**
-	 * Automatically Approve
-	 */
 	"0": 0,
-	/**
-	 * Manually Approve
-	 */
 	"1": 1,
-	/**
-	 * No Registration Required
-	 */
 	"2": 2,
 } as const;
 
@@ -12443,21 +12251,9 @@ export type MeetingCreateStatus201SettingsApprovedOrDeniedCountriesOrRegionsMeth
 	(typeof meetingCreateStatus201SettingsApprovedOrDeniedCountriesOrRegionsMethodEnum)[keyof typeof meetingCreateStatus201SettingsApprovedOrDeniedCountriesOrRegionsMethodEnum];
 
 export const meetingCreateStatus201SettingsAudioEnum = {
-	/**
-	 * Both Telephony and VoIP
-	 */
 	both: "both",
-	/**
-	 * Telephony only
-	 */
 	telephony: "telephony",
-	/**
-	 * VoIP only
-	 */
 	voip: "voip",
-	/**
-	 * Third party audio conference
-	 */
 	thirdParty: "thirdParty",
 } as const;
 
@@ -12474,13 +12270,7 @@ export type MeetingCreateStatus201SettingsAutoRecordingEnumKey =
 	(typeof meetingCreateStatus201SettingsAutoRecordingEnum)[keyof typeof meetingCreateStatus201SettingsAutoRecordingEnum];
 
 export const meetingCreateStatus201SettingsCalendarTypeEnum = {
-	/**
-	 * Outlook
-	 */
 	"1": 1,
-	/**
-	 * Google Calendar
-	 */
 	"2": 2,
 } as const;
 
@@ -12522,17 +12312,8 @@ export type MeetingCreateStatus201SettingsQuestionAndAnswerQuestionVisibilityEnu
 	(typeof meetingCreateStatus201SettingsQuestionAndAnswerQuestionVisibilityEnum)[keyof typeof meetingCreateStatus201SettingsQuestionAndAnswerQuestionVisibilityEnum];
 
 export const meetingCreateStatus201SettingsRegistrationTypeEnum = {
-	/**
-	 * Attendees register once and can attend any of the occurrences
-	 */
 	"1": 1,
-	/**
-	 * Attendees need to register for each occurrence to attend
-	 */
 	"2": 2,
-	/**
-	 * Attendees register once and can choose one or more occurrences to attend
-	 */
 	"3": 3,
 } as const;
 
@@ -12557,6 +12338,14 @@ export const meetingCreateStatus201SettingsWaitingRoomOptionsWhoGoesToWaitingRoo
 
 export type MeetingCreateStatus201SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey =
 	(typeof meetingCreateStatus201SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum)[keyof typeof meetingCreateStatus201SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum];
+
+export const meetingCreateStatus201SettingsResourcesResourceTypeEnum = {
+	whiteboard: "whiteboard",
+	canvas: "canvas",
+} as const;
+
+export type MeetingCreateStatus201SettingsResourcesResourceTypeEnumKey =
+	(typeof meetingCreateStatus201SettingsResourcesResourceTypeEnum)[keyof typeof meetingCreateStatus201SettingsResourcesResourceTypeEnum];
 
 export const meetingCreateStatus201SettingsResourcesPermissionLevelEnum = {
 	editor: "editor",
@@ -12897,17 +12686,26 @@ export type MeetingCreateStatus201 = {
 				 */
 				alternative_host_manage_cloud_recording?: boolean | undefined;
 				/**
-				 * @description Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+				 * @description The registration approval type.
 				 *
+				 * * `0` - Automatically approve registrants.
+				 * * `1` - Manually approve registrants.
+				 * * `2` - Registration is not required.
 				 *
-				 *
-				 * `0` - Automatically approve.
-				 *  `1` - Manually approve.
-				 *  `2` - No registration required.
+				 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
 				 * @default 2
-				 * @example 0
+				 * @example 2
 				 */
 				approval_type?: MeetingCreateStatus201SettingsApprovalTypeEnumKey | undefined;
+				/**
+				 * @description Whether to send an email notification to the host when someone registers for the meeting.
+				 *
+				 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+				 *
+				 * It has no effect when `approval_type` is `2` (registration is not required).
+				 * @example true
+				 */
+				host_email_notification?: boolean | undefined;
 				/**
 				 * @description Approve or block users from specific regions or countries from joining this meeting.
 				 *
@@ -13470,6 +13268,11 @@ export type MeetingCreateStatus201 = {
 				 */
 				watermark?: boolean | undefined;
 				/**
+				 * @description Whether to add an audio watermark to the meeting. If not provided, the default value will be based on the user's setting.
+				 * @example false
+				 */
+				add_audio_watermark?: boolean | undefined;
+				/**
 				 * @description Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
 				 */
@@ -13505,18 +13308,6 @@ export type MeetingCreateStatus201 = {
 							 */
 							enable?: boolean | undefined;
 							/**
-							 * @description Whether to enable the **Automatically add invited external users** setting.
-							 * @deprecated
-							 * @example true
-							 */
-							auto_add_invited_external_users?: boolean | undefined;
-							/**
-							 * @description Whether to enable the **Automatically add meeting participants** setting.
-							 * @deprecated
-							 * @example true
-							 */
-							auto_add_meeting_participants?: boolean | undefined;
-							/**
 							 * @description The channel's ID.
 							 * @example cabc1234567defghijkl01234
 							 */
@@ -13540,22 +13331,26 @@ export type MeetingCreateStatus201 = {
 				 */
 				push_change_to_calendar?: boolean | undefined;
 				/**
-				 * @description The meeting's resources.
+				 * @description The meeting's resources, including whiteboards and canvases.
 				 */
 				resources?:
 					| {
 							/**
 							 * @description The resource type.
+							 * * `whiteboard` - A Zoom Whiteboard.
+							 * * `canvas` - A Zoom Canvas.
 							 * @example whiteboard
 							 */
-							resource_type?: "whiteboard" | undefined;
+							resource_type?:
+								| MeetingCreateStatus201SettingsResourcesResourceTypeEnumKey
+								| undefined;
 							/**
-							 * @description The resource ID.
+							 * @description The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 							 * @example X4Hy02w3QUOdskKofgb9Jg
 							 */
 							resource_id?: string | undefined;
 							/**
-							 * @description The permission levels for users to access the whiteboard.
+							 * @description The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 							 * * `editor` - Users with link access can edit the board.
 							 * * `commenter` - Users with link access can comment on the board.
 							 * * `viewer` - Users with link access can view the board.
@@ -13785,25 +13580,10 @@ export type MeetingCreateStatus404 = unknown;
 export type MeetingCreateStatus429 = unknown;
 
 export const meetingCreateRequestRecurrenceMonthlyWeekEnum = {
-	/**
-	 * Last week
-	 */
 	"-1": -1,
-	/**
-	 * First week
-	 */
 	"1": 1,
-	/**
-	 * Second week
-	 */
 	"2": 2,
-	/**
-	 * Third week
-	 */
 	"3": 3,
-	/**
-	 * Fourth week
-	 */
 	"4": 4,
 } as const;
 
@@ -13811,33 +13591,12 @@ export type MeetingCreateRequestRecurrenceMonthlyWeekEnumKey =
 	(typeof meetingCreateRequestRecurrenceMonthlyWeekEnum)[keyof typeof meetingCreateRequestRecurrenceMonthlyWeekEnum];
 
 export const meetingCreateRequestRecurrenceMonthlyWeekDayEnum = {
-	/**
-	 * Sunday
-	 */
 	"1": 1,
-	/**
-	 * Monday
-	 */
 	"2": 2,
-	/**
-	 * Tuesday
-	 */
 	"3": 3,
-	/**
-	 * Wednesday
-	 */
 	"4": 4,
-	/**
-	 * Thursday
-	 */
 	"5": 5,
-	/**
-	 * Friday
-	 */
 	"6": 6,
-	/**
-	 * Saturday
-	 */
 	"7": 7,
 } as const;
 
@@ -13845,17 +13604,8 @@ export type MeetingCreateRequestRecurrenceMonthlyWeekDayEnumKey =
 	(typeof meetingCreateRequestRecurrenceMonthlyWeekDayEnum)[keyof typeof meetingCreateRequestRecurrenceMonthlyWeekDayEnum];
 
 export const meetingCreateRequestRecurrenceTypeEnum = {
-	/**
-	 * Daily
-	 */
 	"1": 1,
-	/**
-	 * Weekly
-	 */
 	"2": 2,
-	/**
-	 * Monthly
-	 */
 	"3": 3,
 } as const;
 
@@ -13876,17 +13626,8 @@ export type MeetingCreateRequestRecurrenceWeeklyDaysEnumKey =
 	(typeof meetingCreateRequestRecurrenceWeeklyDaysEnum)[keyof typeof meetingCreateRequestRecurrenceWeeklyDaysEnum];
 
 export const meetingCreateRequestSettingsApprovalTypeEnum = {
-	/**
-	 * Automatically approve registration.
-	 */
 	"0": 0,
-	/**
-	 * Manually approve registration.
-	 */
 	"1": 1,
-	/**
-	 * No registration required.
-	 */
 	"2": 2,
 } as const;
 
@@ -13902,21 +13643,9 @@ export type MeetingCreateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethod
 	(typeof meetingCreateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnum)[keyof typeof meetingCreateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnum];
 
 export const meetingCreateRequestSettingsAudioEnum = {
-	/**
-	 * Telephony and VoIP.
-	 */
 	both: "both",
-	/**
-	 * Telephony only.
-	 */
 	telephony: "telephony",
-	/**
-	 * VoIP only.
-	 */
 	voip: "voip",
-	/**
-	 * Third party audio conference.
-	 */
 	thirdParty: "thirdParty",
 } as const;
 
@@ -13933,13 +13662,7 @@ export type MeetingCreateRequestSettingsAutoRecordingEnumKey =
 	(typeof meetingCreateRequestSettingsAutoRecordingEnum)[keyof typeof meetingCreateRequestSettingsAutoRecordingEnum];
 
 export const meetingCreateRequestSettingsCalendarTypeEnum = {
-	/**
-	 * Outlook
-	 */
 	"1": 1,
-	/**
-	 * Google Calendar
-	 */
 	"2": 2,
 } as const;
 
@@ -13973,17 +13696,8 @@ export type MeetingCreateRequestSettingsQuestionAndAnswerQuestionVisibilityEnumK
 	(typeof meetingCreateRequestSettingsQuestionAndAnswerQuestionVisibilityEnum)[keyof typeof meetingCreateRequestSettingsQuestionAndAnswerQuestionVisibilityEnum];
 
 export const meetingCreateRequestSettingsRegistrationTypeEnum = {
-	/**
-	 * Attendees register once and can attend any meeting occurrence.
-	 */
 	"1": 1,
-	/**
-	 * Attendees must register for each meeting occurrence.
-	 */
 	"2": 2,
-	/**
-	 * Attendees register once and can select one or more meeting occurrences to attend.
-	 */
 	"3": 3,
 } as const;
 
@@ -14008,6 +13722,14 @@ export const meetingCreateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomE
 
 export type MeetingCreateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey =
 	(typeof meetingCreateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum)[keyof typeof meetingCreateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnum];
+
+export const meetingCreateRequestSettingsResourcesResourceTypeEnum = {
+	whiteboard: "whiteboard",
+	canvas: "canvas",
+} as const;
+
+export type MeetingCreateRequestSettingsResourcesResourceTypeEnumKey =
+	(typeof meetingCreateRequestSettingsResourcesResourceTypeEnum)[keyof typeof meetingCreateRequestSettingsResourcesResourceTypeEnum];
 
 export const meetingCreateRequestSettingsResourcesPermissionLevelEnum = {
 	editor: "editor",
@@ -14235,16 +13957,26 @@ export type MeetingCreateBody =
 						 */
 						alternative_hosts_email_notification?: boolean | undefined;
 						/**
-						 * @description Enable meeting registration approval.
-						 * * `0` - Automatically approve registration.
-						 * * `1` - Manually approve registration.
-						 * * `2` - No registration required.
+						 * @description The registration approval type.
 						 *
-						 * This value defaults to `2`.
+						 * * `0` - Automatically approve registrants.
+						 * * `1` - Manually approve registrants.
+						 * * `2` - Registration is not required.
+						 *
+						 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
 						 * @default 2
 						 * @example 2
 						 */
 						approval_type?: MeetingCreateRequestSettingsApprovalTypeEnumKey | undefined;
+						/**
+						 * @description Whether to send an email notification to the host when someone registers for the meeting.
+						 *
+						 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+						 *
+						 * It has no effect when `approval_type` is `2` (registration is not required).
+						 * @example true
+						 */
+						host_email_notification?: boolean | undefined;
 						/**
 						 * @description The list of approved or blocked users from specific countries or regions who can join the meeting.
 						 */
@@ -14733,6 +14465,11 @@ export type MeetingCreateBody =
 						 */
 						watermark?: boolean | undefined;
 						/**
+						 * @description Whether to add an audio watermark to the meeting. If not provided, the default value will be based on the user's setting.
+						 * @example false
+						 */
+						add_audio_watermark?: boolean | undefined;
+						/**
 						 * @description Whether the **Allow host to save video order** feature is enabled.
 						 * @example true
 						 */
@@ -14768,18 +14505,6 @@ export type MeetingCreateBody =
 									 * @example true
 									 */
 									enable?: boolean | undefined;
-									/**
-									 * @description Whether to enable the **Automatically add invited external users** setting.
-									 * @deprecated
-									 * @example true
-									 */
-									auto_add_invited_external_users?: boolean | undefined;
-									/**
-									 * @description Whether to enable the **Automatically add meeting participants** setting.
-									 * @deprecated
-									 * @example true
-									 */
-									auto_add_meeting_participants?: boolean | undefined;
 							  }
 							| undefined;
 						/**
@@ -14799,22 +14524,26 @@ export type MeetingCreateBody =
 						 */
 						push_change_to_calendar?: boolean | undefined;
 						/**
-						 * @description The meeting's resources.
+						 * @description The meeting's resources, including whiteboards and canvases.
 						 */
 						resources?:
 							| {
 									/**
 									 * @description The resource type.
+									 * * `whiteboard` - A Zoom Whiteboard.
+									 * * `canvas` - A Zoom Canvas.
 									 * @example whiteboard
 									 */
-									resource_type?: "whiteboard" | undefined;
+									resource_type?:
+										| MeetingCreateRequestSettingsResourcesResourceTypeEnumKey
+										| undefined;
 									/**
-									 * @description The resource ID.
+									 * @description The resource ID, either the whiteboard ID for a `whiteboard` resource or the canvas ID for a `canvas` resource.
 									 * @example X4Hy02w3QUOdskKofgb9Jg
 									 */
 									resource_id?: string | undefined;
 									/**
-									 * @description The permission levels for users to access the whiteboard.
+									 * @description The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 									 * * `editor` - Users with link access can edit the board.
 									 * * `commenter` - Users with link access can comment on the board.
 									 * * `viewer` - Users with link access can view the board.
@@ -14832,7 +14561,7 @@ export type MeetingCreateBody =
 						 */
 						auto_start_meeting_summary?: boolean | undefined;
 						/**
-						 * @description Defines who will receive a summary after this meeting. This field is applicable only when `auto_start_meeting_summary` is set to `true`.
+						 * @description Who will receive a summary after this meeting. This field is applicable only when `auto_start_meeting_summary` is set to `true`.
 						 *
 						 * * `1` - Only meeting host.
 						 *
@@ -14847,7 +14576,7 @@ export type MeetingCreateBody =
 							| MeetingCreateRequestSettingsWhoWillReceiveSummaryEnumKey
 							| undefined;
 						/**
-						 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
+						 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` only for the meeting host and meeting invitees in the organization, or `4`  for all meeting invitees, including those outside the organization.
 						 * @example false
 						 */
 						support_participants_receive_summary?: boolean | undefined;
@@ -19273,6 +19002,225 @@ export type ReportMeetingSurveyResponses = {
  * @description Union of all possible responses
  */
 export type ReportMeetingSurveyResponse = ReportMeetingSurveyStatus200;
+
+export type GetmeshparticipantreportQuery = {
+	/**
+	 * @description The number of records returned in a single API call.
+	 * @example 30
+	 */
+	page_size?: number | undefined;
+	/**
+	 * @description Use this token to retrieve the next page of results. The API returns it when more results are available. It expires after 15 minutes.
+	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
+	 */
+	next_page_token?: string | undefined;
+	/**
+	 * @description The universally unique identifier (UUID) of the meeting or webinar.
+	 * @example gm8s9L+PTEC+FG3sFbd1Cw==
+	 */
+	session_id: string;
+};
+
+export const getmeshparticipantreportStatus200ParentListDeviceTypeEnum = {
+	DESKTOP: "DESKTOP",
+	VDI_PLUGIN: "VDI_PLUGIN",
+	ZOOM_ROOM: "ZOOM_ROOM",
+	WEB_CLIENT: "WEB_CLIENT",
+} as const;
+
+export type GetmeshparticipantreportStatus200ParentListDeviceTypeEnumKey =
+	(typeof getmeshparticipantreportStatus200ParentListDeviceTypeEnum)[keyof typeof getmeshparticipantreportStatus200ParentListDeviceTypeEnum];
+
+export const getmeshparticipantreportStatus200ParentListNetworkTypeEnum = {
+	WIRED: "WIRED",
+	WIRELESS: "WIRELESS",
+	METERED: "METERED",
+	UNKNOWN: "UNKNOWN",
+} as const;
+
+export type GetmeshparticipantreportStatus200ParentListNetworkTypeEnumKey =
+	(typeof getmeshparticipantreportStatus200ParentListNetworkTypeEnum)[keyof typeof getmeshparticipantreportStatus200ParentListNetworkTypeEnum];
+
+export const getmeshparticipantreportStatus200ParentListChildListDeviceTypeEnum = {
+	DESKTOP: "DESKTOP",
+	VDI_PLUGIN: "VDI_PLUGIN",
+	ZOOM_ROOM: "ZOOM_ROOM",
+	WEB_CLIENT: "WEB_CLIENT",
+} as const;
+
+export type GetmeshparticipantreportStatus200ParentListChildListDeviceTypeEnumKey =
+	(typeof getmeshparticipantreportStatus200ParentListChildListDeviceTypeEnum)[keyof typeof getmeshparticipantreportStatus200ParentListChildListDeviceTypeEnum];
+
+export const getmeshparticipantreportStatus200ParentListChildListNetworkTypeEnum = {
+	WIRED: "WIRED",
+	WIRELESS: "WIRELESS",
+	METERED: "METERED",
+	UNKNOWN: "UNKNOWN",
+} as const;
+
+export type GetmeshparticipantreportStatus200ParentListChildListNetworkTypeEnumKey =
+	(typeof getmeshparticipantreportStatus200ParentListChildListNetworkTypeEnum)[keyof typeof getmeshparticipantreportStatus200ParentListChildListNetworkTypeEnum];
+
+export type GetmeshparticipantreportStatus200 = {
+	/**
+	 * @description The list of Zoom Mesh parent participation records. Each record includes the child participation records associated with that parent.
+	 */
+	parent_list?:
+		| {
+				/**
+				 * @description The participant’s display name. If the account making the API request is a BAA account, this field is an empty string.
+				 * @example Meeting Mesh Test 3
+				 */
+				name?: string | undefined;
+				/**
+				 * @description The name of the device used by the participant.
+				 * @example DESKTOP-WIN11PR
+				 */
+				device_name?: string | undefined;
+				/**
+				 * @description The participant’s device type.
+				 * @example DESKTOP
+				 */
+				device_type?: GetmeshparticipantreportStatus200ParentListDeviceTypeEnumKey | undefined;
+				/**
+				 * @description The version of the Zoom client, VDI plugin, or Zoom Rooms software used by the participant.
+				 * @example 7.3.0 (49620)
+				 */
+				device_version?: string | undefined;
+				/**
+				 * @description The number of distinct child devices served by this parent during the reported Zoom Mesh participation period.
+				 * @example 1
+				 */
+				mesh_children?: number | undefined;
+				/**
+				 * @description The name of the Zoom Mesh location associated with the participant’s device.
+				 * @example NY
+				 */
+				mesh_location?: string | undefined;
+				/**
+				 * @description The participant’s network connection type.
+				 * @example WIRED
+				 */
+				network_type?: GetmeshparticipantreportStatus200ParentListNetworkTypeEnumKey | undefined;
+				/**
+				 * @description The local IP address of the participant’s device.
+				 * @example 10.100.108.152
+				 */
+				local_ip_address?: string | undefined;
+				/**
+				 * @description The amount of data transferred through Zoom Mesh during the reported participation period, in bytes. For a parent, this represents data sent to its children. For a child, this represents data received from its parent.
+				 * @example 0
+				 */
+				data_transferred_bytes?: number | undefined;
+				/**
+				 * @description The duration of the participant’s Zoom Mesh participation, in milliseconds, excluding periods when the participant was connected directly to Zoom’s servers.
+				 * @example 226795
+				 */
+				mesh_duration_ms?: number | undefined;
+				/**
+				 * @description The list of Zoom Mesh child participation records associated with this parent.
+				 */
+				child_list?:
+					| {
+							/**
+							 * @description The participant’s display name. If the account making the API request is a BAA account, this field is an empty string.
+							 * @example Meeting Mesh Test 5
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The name of the device used by the participant.
+							 * @example DESKTOP-WIN11PR
+							 */
+							device_name?: string | undefined;
+							/**
+							 * @description The participant’s device type.
+							 * @example DESKTOP
+							 */
+							device_type?:
+								| GetmeshparticipantreportStatus200ParentListChildListDeviceTypeEnumKey
+								| undefined;
+							/**
+							 * @description The version of the Zoom client, VDI plugin, or Zoom Rooms software used by the participant.
+							 * @example 7.3.0 (49620)
+							 */
+							device_version?: string | undefined;
+							/**
+							 * @description The name of the Zoom Mesh location associated with the participant’s device.
+							 * @example NY
+							 */
+							mesh_location?: string | undefined;
+							/**
+							 * @description The participant’s network connection type.
+							 * @example WIRED
+							 */
+							network_type?:
+								| GetmeshparticipantreportStatus200ParentListChildListNetworkTypeEnumKey
+								| undefined;
+							/**
+							 * @description The local IP address of the participant’s device.
+							 * @example 10.100.108.153
+							 */
+							local_ip_address?: string | undefined;
+							/**
+							 * @description The amount of data transferred through Zoom Mesh during the reported participation period, in bytes. For a parent, this represents data sent to its children. For a child, this represents data received from its parent.
+							 * @example 0
+							 */
+							data_transferred_bytes?: number | undefined;
+							/**
+							 * @description The duration of the participant’s Zoom Mesh participation, in milliseconds, excluding periods when the participant was connected directly to Zoom’s servers.
+							 * @example 211667
+							 */
+							mesh_duration_ms?: number | undefined;
+					  }[]
+					| undefined;
+		  }[]
+		| undefined;
+	/**
+	 * @description The token used to retrieve the next page of results. The API returns this token when more results are available. The token expires after 15 minutes.
+	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
+	 */
+	next_page_token?: string | undefined;
+	/**
+	 * @description The number of records returned in a single API call.
+	 * @example 30
+	 */
+	page_size?: number | undefined;
+	/**
+	 * @description The number of pages returned in the response.
+	 * @example 2
+	 */
+	page_count?: number | undefined;
+	/**
+	 * @description The total number of records available across all pages.
+	 * @example 76
+	 */
+	total_records?: number | undefined;
+};
+
+export type GetmeshparticipantreportStatus400 = unknown;
+
+export type GetmeshparticipantreportStatus404 = unknown;
+
+export type GetmeshparticipantreportStatus429 = unknown;
+
+export type GetmeshparticipantreportOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: GetmeshparticipantreportQuery;
+	headers?: never | undefined;
+};
+
+export type GetmeshparticipantreportResponses = {
+	"200": GetmeshparticipantreportStatus200;
+	"400": GetmeshparticipantreportStatus400;
+	"404": GetmeshparticipantreportStatus404;
+	"429": GetmeshparticipantreportStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetmeshparticipantreportResponse = GetmeshparticipantreportStatus200;
 
 export const reportOperationLogsCategoryTypeEnum = {
 	all: "all",
