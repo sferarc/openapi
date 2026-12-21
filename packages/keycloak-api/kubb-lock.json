@@ -2,7 +2,7 @@
 	"lockfileVersion": 1,
 	"inputs": {
 		"src/admin/generated": {
-			"hash": "2c694e029e607224b082cae875d32c3046cf9f87c9b44b5efdf597b5cb98023a",
+			"hash": "5b210af1a0aac75609cc7e1761f80d4b97a4d93a1ac67e0c893005c1d646232e",
 			"sources": []
 		},
 		"src/account/generated": {
@@ -28,24 +28,24 @@
 			"output": "8fc3cbc4b648a19544db5df0f9ad641aa47d7ac091dcbb93487806db3b86738b"
 		},
 		"src/admin/generated/OPERATIONS.md": {
-			"source": "db9643c3737675315d9355d5773b6f966a565f2a77ec97ab37554d31108ff875",
-			"output": "f781b2bbc1e9dad7187a65c649b121dcf880e486193a8e7eb0f57e3f620cde2f"
+			"source": "3ae1e4d21ecd50a174d04cf8b6ab8b596b06993862e2aee05471e9d213c29114",
+			"output": "04afff19b2ba138fa713b04e1fdfe72400a863e72e23309b6eece28093817679"
 		},
 		"src/admin/generated/components.ts": {
-			"source": "30955d35b78ba28468ae9252b6b086583940983dff4e29438b16b02e0d28d491",
-			"output": "9fb214e2bf896562f11389591792c56773f0f90ff1bb4bebbae78ac98bdf5010"
+			"source": "c832d79b81fddcafd80965f2112a25b314518b50285c26f09ab430f4e3ace613",
+			"output": "f9192826e42a74631bd39b08614f75ced6bccfa66e5e6da1323051edc13433e3"
 		},
 		"src/admin/generated/mcp-tools.ts": {
-			"source": "c9bbc526d286a9b4447047d675a0a2033787d9f7d3231eaf3eddc50b2e046407",
-			"output": "dd747d4b9eef740d42dced4e05f013d9adb6948c4f1bfe18f9d194e2da51269e"
+			"source": "de7f67ca5bbe5ec4a88d27aadd9f4e5daf0cbb2347498af5c48207cf083f3e60",
+			"output": "07c3ac75cba765fed52e5a261999bb24d0393e2429e91aee649b6b880630a503"
 		},
 		"src/admin/generated/schemas.ts": {
-			"source": "e223cbd5b1cb9ab640bb7141f4f8483a81e317e6179a4cc76610499bd6572978",
-			"output": "c50274cebc6604812dc7b67235f0b51dc9f20ae6749b9c93e157debec4a7988e"
+			"source": "70141658d1bc8c2a142d17d2197f949091f4f5ef18c404c568a068133d8839f3",
+			"output": "533dfe897b30f8314c845f32394ae0717d8909c3318b878a3ced5df7d7a5140c"
 		},
 		"src/admin/generated/types.ts": {
-			"source": "486150a083b8963da63adfc105b79b9692b304e4c476ea26f0a917d861c2eccc",
-			"output": "5b29b547bf50463d4c1470876623d20a6cf0cd0914596cf25adeaaf7c1ccf364"
+			"source": "07a959770b8809d3673316cfadbf63eea941c19fdcf8130e9f60a56b4669ba7a",
+			"output": "bb0b04dcbb588a95b800e6fbac9ed901b81e9cfd7980b28d4c693185457989c8"
 		}
 	}
 }

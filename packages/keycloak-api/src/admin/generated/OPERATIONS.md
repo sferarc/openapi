@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Keycloak Admin REST API 1.0 OpenAPI spec; do not edit. 415 operations. Call an operation by its request as `admin.request("<METHOD> <path>", params)`.
+Generated from the Keycloak Admin REST API 1.0 OpenAPI spec; do not edit. 417 operations. Call an operation by its request as `admin.request("<METHOD> <path>", params)`.
 
 ## realmsAdmin
 
@@ -134,11 +134,12 @@ Generated from the Keycloak Admin REST API 1.0 OpenAPI spec; do not edit. 415 op
 | `GET /admin/realms/{realm}/clients/{clientUuid}` | Get representation of the client |
 | `PUT /admin/realms/{realm}/clients/{clientUuid}` | Update the client |
 | `DELETE /admin/realms/{realm}/clients/{clientUuid}` | Delete the client |
+| `GET /admin/realms/{realm}/clients/{clientUuid}/available-client-scopes` | Get summaries of client scopes that can be assigned to this client |
 | `GET /admin/realms/{realm}/clients/{clientUuid}/client-secret` | Get the client secret |
 | `POST /admin/realms/{realm}/clients/{clientUuid}/client-secret` | Generate a new secret for the client |
 | `GET /admin/realms/{realm}/clients/{clientUuid}/client-secret/rotated` | Get the rotated client secret |
 | `DELETE /admin/realms/{realm}/clients/{clientUuid}/client-secret/rotated` | Invalidate the rotated secret for the client |
-| `GET /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes` | Get default client scopes. Only name and ids are returned. |
+| `GET /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes` | Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags. |
 | `PUT /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes/{clientScopeId}` |  |
 | `DELETE /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes/{clientScopeId}` |  |
 | `GET /admin/realms/{realm}/clients/{clientUuid}/evaluate-scopes/generate-example-access-token` | Create JSON with payload of example access token |
@@ -155,7 +156,7 @@ Generated from the Keycloak Admin REST API 1.0 OpenAPI spec; do not edit. 415 op
 | `DELETE /admin/realms/{realm}/clients/{clientUuid}/nodes/{node}` | Unregister a cluster node from the client |
 | `GET /admin/realms/{realm}/clients/{clientUuid}/offline-session-count` | Get application offline session count Returns a number of offline user sessions associated with this client { "count": number } |
 | `GET /admin/realms/{realm}/clients/{clientUuid}/offline-sessions` | Get offline sessions for client. Returns a list of offline user sessions associated with this client |
-| `GET /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes` | Get optional client scopes. Only name and ids are returned. |
+| `GET /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes` | Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags. |
 | `PUT /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes/{clientScopeId}` |  |
 | `DELETE /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes/{clientScopeId}` |  |
 | `POST /admin/realms/{realm}/clients/{clientUuid}/push-revocation` | Push the client's revocation policy to its admin URL If the client has an admin URL, push revocation policy to it. |
@@ -340,6 +341,7 @@ Generated from the Keycloak Admin REST API 1.0 OpenAPI spec; do not edit. 415 op
 | `PUT /admin/realms/{realm}/users/{userId}/disable-credential-types` | Disable all credentials for a user of a specific type |
 | `PUT /admin/realms/{realm}/users/{userId}/execute-actions-email` | Send an email to the user with a link they can click to execute particular actions. |
 | `GET /admin/realms/{realm}/users/{userId}/federated-identity` | Get social logins associated with the user |
+| `GET /admin/realms/{realm}/users/{userId}/federated-identity-links` | Get the identity provider links for the user |
 | `POST /admin/realms/{realm}/users/{userId}/federated-identity/{provider}` | Add a social login provider to the user |
 | `DELETE /admin/realms/{realm}/users/{userId}/federated-identity/{provider}` | Remove a social login provider from user |
 | `GET /admin/realms/{realm}/users/{userId}/groups` |  |
