@@ -883,6 +883,15 @@ export const eventRepresentationSchema = z.object({
 	details: z.record(z.string(), z.string()).optional(),
 });
 
+export const federatedIdentityLinkRepresentationSchema = z.object({
+	identityProvider: z.string().optional(),
+	userId: z.string().optional(),
+	userName: z.string().optional(),
+	providerId: z.string().optional(),
+	displayName: z.string().optional(),
+	social: z.boolean().optional(),
+});
+
 export const federatedIdentityRepresentationSchema = z.object({
 	identityProvider: z.string().optional(),
 	userId: z.string().optional(),
@@ -8482,6 +8491,29 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPath
 /**
  * realm name (not id!)
  */
+export const gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathRealmSchema = z.string();
+
+/**
+ * id of client (not client-id!)
+ */
+export const gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathClientUuidSchema =
+	z.string();
+
+export const gETAdminRealmsRealmClientsClientUuidAvailableClientScopesStatus200Schema = z.array(
+	clientScopeRepresentationSchema,
+);
+
+export const gETAdminRealmsRealmClientsClientUuidAvailableClientScopesResponseSchema =
+	gETAdminRealmsRealmClientsClientUuidAvailableClientScopesStatus200Schema;
+
+export const gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathSchema = z.object({
+	realm: gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathRealmSchema,
+	clientUuid: gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathClientUuidSchema,
+});
+
+/**
+ * realm name (not id!)
+ */
 export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathRealmSchema = z.string();
 
 /**
@@ -14513,6 +14545,65 @@ export const gETAdminRealmsRealmUsersUserIdFederatedIdentityErrorSchema =
 export const gETAdminRealmsRealmUsersUserIdFederatedIdentityPathSchema = z.object({
 	realm: gETAdminRealmsRealmUsersUserIdFederatedIdentityPathRealmSchema,
 	userId: gETAdminRealmsRealmUsersUserIdFederatedIdentityPathUserIdSchema,
+});
+
+/**
+ * realm name (not id!)
+ */
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathRealmSchema = z.string();
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathUserIdSchema = z.string();
+
+/**
+ * Pagination offset
+ */
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryFirstSchema = z
+	.int32()
+	.optional();
+
+/**
+ * if true (default), returns the identity providers the user is linked to; if false, returns the identity providers available for the user to link to
+ */
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryLinkedSchema = z
+	.boolean()
+	.optional();
+
+/**
+ * Maximum results size
+ */
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryMaxSchema = z
+	.int32()
+	.optional();
+
+/**
+ * Filter by provider alias or display name. Can be prefixed (name*), contains (*name*) or exact ("name"). Default prefixed.
+ */
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuerySearchSchema = z
+	.string()
+	.optional();
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus200Schema = z.array(
+	federatedIdentityLinkRepresentationSchema,
+);
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403Schema = z.unknown();
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksResponseSchema =
+	gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus200Schema;
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksErrorSchema =
+	gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403Schema;
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathSchema = z.object({
+	realm: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathRealmSchema,
+	userId: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathUserIdSchema,
+});
+
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuerySchema = z.object({
+	first: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryFirstSchema,
+	linked: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryLinkedSchema,
+	max: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQueryMaxSchema,
+	search: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuerySearchSchema,
 });
 
 /**

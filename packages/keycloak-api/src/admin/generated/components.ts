@@ -366,6 +366,8 @@ import type {
 	GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchStatus400,
 	GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPath,
 	GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsResponse,
+	GETAdminRealmsRealmClientsClientUuidAvailableClientScopesPath,
+	GETAdminRealmsRealmClientsClientUuidAvailableClientScopesResponse,
 	GETAdminRealmsRealmClientsClientUuidCertificatesAttrPath,
 	GETAdminRealmsRealmClientsClientUuidCertificatesAttrResponse,
 	GETAdminRealmsRealmClientsClientUuidClientSecretPath,
@@ -796,6 +798,10 @@ import type {
 	GETAdminRealmsRealmUsersUserIdCredentialsPath,
 	GETAdminRealmsRealmUsersUserIdCredentialsResponse,
 	GETAdminRealmsRealmUsersUserIdCredentialsStatus403,
+	GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPath,
+	GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuery,
+	GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksResponse,
+	GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403,
 	GETAdminRealmsRealmUsersUserIdFederatedIdentityPath,
 	GETAdminRealmsRealmUsersUserIdFederatedIdentityResponse,
 	GETAdminRealmsRealmUsersUserIdFederatedIdentityStatus403,
@@ -10252,6 +10258,45 @@ export async function gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSet
 }
 
 /**
+ * @summary Get summaries of client scopes that can be assigned to this client
+ * @link /admin/realms/{realm}/clients/{clientUuid}/available-client-scopes
+ */
+export async function gETAdminRealmsRealmClientsClientUuidAvailableClientScopes(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GETAdminRealmsRealmClientsClientUuidAvailableClientScopesPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.realm == null || String(pathParams.realm) === "") {
+		throw new Error(`Missing required path parameter: realm`);
+	}
+
+	if (pathParams?.clientUuid == null || String(pathParams.clientUuid) === "") {
+		throw new Error(`Missing required path parameter: clientUuid`);
+	}
+	const data = await request<
+		GETAdminRealmsRealmClientsClientUuidAvailableClientScopesResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GETAdminRealmsRealmClientsClientUuidAvailableClientScopesPath
+	>({
+		method: "GET",
+		url: `/admin/realms/${encodeURIComponent(String(pathParams.realm))}/clients/${encodeURIComponent(String(pathParams.clientUuid))}/available-client-scopes`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get key info
  * @link /admin/realms/{realm}/clients/{clientUuid}/certificates/{attr}
  */
@@ -10678,7 +10723,7 @@ export async function dELETEAdminRealmsRealmClientsClientUuidClientSecretRotated
 }
 
 /**
- * @summary Get default client scopes.  Only name and ids are returned.
+ * @summary Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags.
  * @link /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes
  */
 export async function gETAdminRealmsRealmClientsClientUuidDefaultClientScopes(
@@ -11401,7 +11446,7 @@ export async function gETAdminRealmsRealmClientsClientUuidOfflineSessions(
 }
 
 /**
- * @summary Get optional client scopes.  Only name and ids are returned.
+ * @summary Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags.
  * @link /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes
  */
 export async function gETAdminRealmsRealmClientsClientUuidOptionalClientScopes(
@@ -17795,6 +17840,49 @@ export async function gETAdminRealmsRealmUsersUserIdFederatedIdentity(
 }
 
 /**
+ * @summary Get the identity provider links for the user
+ * @description Returns the identity providers the user is currently linked to, or the enabled identity providers available for the user to link to, avoiding the need to separately fetch and cross-reference the full list of identity providers in the realm.
+ * @link /admin/realms/{realm}/users/{userId}/federated-identity-links
+ */
+export async function gETAdminRealmsRealmUsersUserIdFederatedIdentityLinks(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPath;
+		queryParams?: Partial<GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.realm == null || String(pathParams.realm) === "") {
+		throw new Error(`Missing required path parameter: realm`);
+	}
+
+	if (pathParams?.userId == null || String(pathParams.userId) === "") {
+		throw new Error(`Missing required path parameter: userId`);
+	}
+	const data = await request<
+		GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksResponse,
+		ErrorWrapper<GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403>,
+		null,
+		Record<string, string>,
+		Partial<GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuery>,
+		GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPath
+	>({
+		method: "GET",
+		url: `/admin/realms/${encodeURIComponent(String(pathParams.realm))}/users/${encodeURIComponent(String(pathParams.userId))}/federated-identity-links`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Add a social login provider to the user
  * @link /admin/realms/{realm}/users/{userId}/federated-identity/{provider}
  */
@@ -19287,6 +19375,8 @@ export const operationsByPath = {
 		gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdResources,
 	"GET /admin/realms/{realm}/clients/{clientUuid}/authz/resource-server/settings":
 		gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettings,
+	"GET /admin/realms/{realm}/clients/{clientUuid}/available-client-scopes":
+		gETAdminRealmsRealmClientsClientUuidAvailableClientScopes,
 	"GET /admin/realms/{realm}/clients/{clientUuid}/certificates/{attr}":
 		gETAdminRealmsRealmClientsClientUuidCertificatesAttr,
 	"POST /admin/realms/{realm}/clients/{clientUuid}/certificates/{attr}/download":
@@ -19604,6 +19694,8 @@ export const operationsByPath = {
 		pUTAdminRealmsRealmUsersUserIdExecuteActionsEmail,
 	"GET /admin/realms/{realm}/users/{userId}/federated-identity":
 		gETAdminRealmsRealmUsersUserIdFederatedIdentity,
+	"GET /admin/realms/{realm}/users/{userId}/federated-identity-links":
+		gETAdminRealmsRealmUsersUserIdFederatedIdentityLinks,
 	"POST /admin/realms/{realm}/users/{userId}/federated-identity/{provider}":
 		pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProvider,
 	"DELETE /admin/realms/{realm}/users/{userId}/federated-identity/{provider}":
@@ -19770,6 +19862,7 @@ export const operationsByTag = {
 		gETAdminRealmsRealmClientsClientUuid,
 		pUTAdminRealmsRealmClientsClientUuid,
 		dELETEAdminRealmsRealmClientsClientUuid,
+		gETAdminRealmsRealmClientsClientUuidAvailableClientScopes,
 		gETAdminRealmsRealmClientsClientUuidClientSecret,
 		pOSTAdminRealmsRealmClientsClientUuidClientSecret,
 		gETAdminRealmsRealmClientsClientUuidClientSecretRotated,
@@ -19949,6 +20042,7 @@ export const operationsByTag = {
 		pUTAdminRealmsRealmUsersUserIdDisableCredentialTypes,
 		pUTAdminRealmsRealmUsersUserIdExecuteActionsEmail,
 		gETAdminRealmsRealmUsersUserIdFederatedIdentity,
+		gETAdminRealmsRealmUsersUserIdFederatedIdentityLinks,
 		pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProvider,
 		dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProvider,
 		gETAdminRealmsRealmUsersUserIdGroups,
@@ -20253,6 +20347,7 @@ export const tagDictionary = {
 		GET: [
 			"gETAdminRealmsRealmClients",
 			"gETAdminRealmsRealmClientsClientUuid",
+			"gETAdminRealmsRealmClientsClientUuidAvailableClientScopes",
 			"gETAdminRealmsRealmClientsClientUuidClientSecret",
 			"gETAdminRealmsRealmClientsClientUuidClientSecretRotated",
 			"gETAdminRealmsRealmClientsClientUuidDefaultClientScopes",
@@ -20463,6 +20558,7 @@ export const tagDictionary = {
 			"gETAdminRealmsRealmUsersUserIdConsents",
 			"gETAdminRealmsRealmUsersUserIdCredentials",
 			"gETAdminRealmsRealmUsersUserIdFederatedIdentity",
+			"gETAdminRealmsRealmUsersUserIdFederatedIdentityLinks",
 			"gETAdminRealmsRealmUsersUserIdGroups",
 			"gETAdminRealmsRealmUsersUserIdGroupsCount",
 			"gETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuid",

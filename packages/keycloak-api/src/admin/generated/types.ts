@@ -926,6 +926,15 @@ export type EventRepresentation = {
 		| undefined;
 };
 
+export type FederatedIdentityLinkRepresentation = {
+	identityProvider?: string | undefined;
+	userId?: string | undefined;
+	userName?: string | undefined;
+	providerId?: string | undefined;
+	displayName?: string | undefined;
+	social?: boolean | undefined;
+};
+
 export type FederatedIdentityRepresentation = {
 	identityProvider?: string | undefined;
 	userId?: string | undefined;
@@ -9887,6 +9896,37 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsRespo
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsResponse =
 	GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsStatus200;
 
+export type GETAdminRealmsRealmClientsClientUuidAvailableClientScopesPath = {
+	/**
+	 * @description realm name (not id!)
+	 */
+	realm: string;
+	/**
+	 * @description id of client (not client-id!)
+	 */
+	clientUuid: string;
+};
+
+export type GETAdminRealmsRealmClientsClientUuidAvailableClientScopesStatus200 =
+	ClientScopeRepresentation[];
+
+export type GETAdminRealmsRealmClientsClientUuidAvailableClientScopesOptions = {
+	body?: never | undefined;
+	path: GETAdminRealmsRealmClientsClientUuidAvailableClientScopesPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GETAdminRealmsRealmClientsClientUuidAvailableClientScopesResponses = {
+	"200": GETAdminRealmsRealmClientsClientUuidAvailableClientScopesStatus200;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GETAdminRealmsRealmClientsClientUuidAvailableClientScopesResponse =
+	GETAdminRealmsRealmClientsClientUuidAvailableClientScopesStatus200;
+
 export type GETAdminRealmsRealmClientsClientUuidCertificatesAttrPath = {
 	/**
 	 * @description realm name (not id!)
@@ -16404,6 +16444,60 @@ export type GETAdminRealmsRealmUsersUserIdFederatedIdentityResponses = {
  */
 export type GETAdminRealmsRealmUsersUserIdFederatedIdentityResponse =
 	GETAdminRealmsRealmUsersUserIdFederatedIdentityStatus200;
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPath = {
+	/**
+	 * @description realm name (not id!)
+	 */
+	realm: string;
+	userId: string;
+};
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuery = {
+	/**
+	 * @description Pagination offset
+	 *
+	 * Format: `int32`
+	 */
+	first?: number | undefined;
+	/**
+	 * @description if true (default), returns the identity providers the user is linked to; if false, returns the identity providers available for the user to link to
+	 */
+	linked?: boolean | undefined;
+	/**
+	 * @description Maximum results size
+	 *
+	 * Format: `int32`
+	 */
+	max?: number | undefined;
+	/**
+	 * @description Filter by provider alias or display name. Can be prefixed (name*), contains (*name*) or exact ("name"). Default prefixed.
+	 */
+	search?: string | undefined;
+};
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus200 =
+	FederatedIdentityLinkRepresentation[];
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403 = unknown;
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksOptions = {
+	body?: never | undefined;
+	path: GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPath;
+	query?: GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksResponses = {
+	"200": GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus200;
+	"403": GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus403;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksResponse =
+	GETAdminRealmsRealmUsersUserIdFederatedIdentityLinksStatus200;
 
 export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPath = {
 	/**

@@ -156,6 +156,7 @@ import {
 	gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchPathSchema,
 	gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchQuerySchema,
 	gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPathSchema,
+	gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathSchema,
 	gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathSchema,
 	gETAdminRealmsRealmClientsClientUuidClientSecretPathSchema,
 	gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathSchema,
@@ -344,6 +345,8 @@ import {
 	gETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesPathSchema,
 	gETAdminRealmsRealmUsersUserIdConsentsPathSchema,
 	gETAdminRealmsRealmUsersUserIdCredentialsPathSchema,
+	gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathSchema,
+	gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuerySchema,
 	gETAdminRealmsRealmUsersUserIdFederatedIdentityPathSchema,
 	gETAdminRealmsRealmUsersUserIdGroupsCountPathSchema,
 	gETAdminRealmsRealmUsersUserIdGroupsCountQuerySchema,
@@ -2687,6 +2690,14 @@ export const mcpTools = [
 		},
 	},
 	{
+		name: "get_clients_available_client_scopes",
+		request: "GET /admin/realms/{realm}/clients/{clientUuid}/available-client-scopes",
+		description:
+			"Get summaries of client scopes that can be assigned to this client. Path parameters: realm, clientUuid.",
+		annotations: { readOnlyHint: true },
+		params: { pathParams: gETAdminRealmsRealmClientsClientUuidAvailableClientScopesPathSchema },
+	},
+	{
 		name: "get_clients_certificates_by_attr",
 		request: "GET /admin/realms/{realm}/clients/{clientUuid}/certificates/{attr}",
 		description: "Get key info. Path parameters: realm, clientUuid, attr.",
@@ -2776,7 +2787,8 @@ export const mcpTools = [
 	{
 		name: "get_clients_default_client_scopes",
 		request: "GET /admin/realms/{realm}/clients/{clientUuid}/default-client-scopes",
-		description: "Get default client scopes. Path parameters: realm, clientUuid.",
+		description:
+			"Get default client scopes, including their names, IDs, descriptions, and parameterized scope flags. Path parameters: realm, clientUuid.",
 		annotations: { readOnlyHint: true },
 		params: { pathParams: gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathSchema },
 	},
@@ -2962,7 +2974,8 @@ export const mcpTools = [
 	{
 		name: "get_clients_optional_client_scopes",
 		request: "GET /admin/realms/{realm}/clients/{clientUuid}/optional-client-scopes",
-		description: "Get optional client scopes. Path parameters: realm, clientUuid.",
+		description:
+			"Get optional client scopes, including their names, IDs, descriptions, and parameterized scope flags. Path parameters: realm, clientUuid.",
 		annotations: { readOnlyHint: true },
 		params: { pathParams: gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathSchema },
 	},
@@ -4335,6 +4348,16 @@ export const mcpTools = [
 		description: "Get social logins associated with the user. Path parameters: realm, userId.",
 		annotations: { readOnlyHint: true },
 		params: { pathParams: gETAdminRealmsRealmUsersUserIdFederatedIdentityPathSchema },
+	},
+	{
+		name: "get_users_federated_identity_links",
+		request: "GET /admin/realms/{realm}/users/{userId}/federated-identity-links",
+		description: "Get the identity provider links for the user. Path parameters: realm, userId.",
+		annotations: { readOnlyHint: true },
+		params: {
+			pathParams: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksPathSchema,
+			queryParams: gETAdminRealmsRealmUsersUserIdFederatedIdentityLinksQuerySchema,
+		},
 	},
 	{
 		name: "post_users_federated_identity_by_provider",
