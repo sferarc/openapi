@@ -215,6 +215,11 @@ import type {
 	GetMeetingTranscriptStatus403,
 	GetMeetingTranscriptStatus404,
 	GetMeetingTranscriptStatus429,
+	GetmeshparticipantreportQuery,
+	GetmeshparticipantreportResponse,
+	GetmeshparticipantreportStatus400,
+	GetmeshparticipantreportStatus404,
+	GetmeshparticipantreportStatus429,
 	GetremotesupportreportQuery,
 	GetremotesupportreportResponse,
 	GetremotesupportreportStatus400,
@@ -5322,6 +5327,47 @@ export async function reportMeetingSurvey(
 }
 
 /**
+ * @summary Get mesh participant report
+ * @description Retrieve Zoom Mesh participant data for a meeting or webinar.
+ * **[Scopes](https://developers.zoom.us/docs/integrations/oauth-scopes-overview/):** `report:read:admin`
+ * **[Granular Scopes](https://developers.zoom.us/docs/integrations/oauth-scopes-overview/):** `report:read:list_meeting_participants:admin`
+ * **[Rate Limit Label](https://developers.zoom.us/docs/api/rate-limits/):** `HEAVY`
+ * @link /report/mesh_participants
+ */
+export async function getmeshparticipantreport(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: GetmeshparticipantreportQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetmeshparticipantreportResponse,
+		ErrorWrapper<
+			| GetmeshparticipantreportStatus400
+			| GetmeshparticipantreportStatus404
+			| GetmeshparticipantreportStatus429
+		>,
+		null,
+		Record<string, string>,
+		GetmeshparticipantreportQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/report/mesh_participants`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get operation logs report
  * @description The [Operations Logs](https://support.zoom.us/hc/en-us/articles/360032748331-Operation-Logs) report allows you to audit admin and user activity, such as adding a new user, changing account settings, and deleting recordings.
  * Use this API to retrieve operation logs report for a specified period of time.
@@ -9564,6 +9610,7 @@ export const operationsByPath = {
 	"GET /report/meetings/{meetingId}/polls": reportMeetingPolls,
 	"GET /report/meetings/{meetingId}/qa": reportMeetingQA,
 	"GET /report/meetings/{meetingId}/survey": reportMeetingSurvey,
+	"GET /report/mesh_participants": getmeshparticipantreport,
 	"GET /report/operationlogs": reportOperationLogs,
 	"GET /report/remote_support": getremotesupportreport,
 	"GET /report/telephone": reportTelephone,
@@ -9778,6 +9825,7 @@ export const operationsByTag = {
 		reportMeetingPolls,
 		reportMeetingQA,
 		reportMeetingSurvey,
+		getmeshparticipantreport,
 		reportOperationLogs,
 		getremotesupportreport,
 		reportTelephone,
@@ -9998,6 +10046,7 @@ export const tagDictionary = {
 			"reportMeetingPolls",
 			"reportMeetingQA",
 			"reportMeetingSurvey",
+			"getmeshparticipantreport",
 			"reportOperationLogs",
 			"getremotesupportreport",
 			"reportTelephone",

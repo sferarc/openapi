@@ -7222,19 +7222,28 @@ export const meetingStatus200Schema = z.object({
 			 */
 			alternative_host_manage_cloud_recording: z.boolean().optional(),
 			/**
-			 * Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+			 * The registration approval type.
 			 *
+			 * * `0` - Automatically approve registrants.
+			 * * `1` - Manually approve registrants.
+			 * * `2` - Registration is not required.
 			 *
-			 *
-			 * `0` - Automatically approve.
-			 *  `1` - Manually approve.
-			 *  `2` - No registration required.
-			 * @example 0
+			 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
+			 * @example 2
 			 */
 			approval_type: z
 				.union([z.literal(0), z.literal(1), z.literal(2)])
 				.optional()
 				.default(2),
+			/**
+			 * Whether to send an email notification to the host when someone registers for the meeting.
+			 *
+			 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+			 *
+			 * It has no effect when `approval_type` is `2` (registration is not required).
+			 * @example true
+			 */
+			host_email_notification: z.boolean().optional(),
 			/**
 			 * Approve or block users from specific regions/countries from joining this meeting.
 			 *
@@ -7278,15 +7287,7 @@ export const meetingStatus200Schema = z.object({
 			 *  `thirdParty` - Third party audio conference.
 			 * @example 'telephony'
 			 */
-			audio: z
-				.union([
-					z.literal("both"),
-					z.literal("telephony"),
-					z.literal("voip"),
-					z.literal("thirdParty"),
-				])
-				.optional()
-				.default("both"),
+			audio: z.enum(["both", "telephony", "voip", "thirdParty"]).optional().default("both"),
 			/**
 			 * Third party audio conference information.
 			 * @example 'test'
@@ -7816,7 +7817,12 @@ export const meetingStatus200Schema = z.object({
 			 * Add a watermark when viewing a shared screen.
 			 * @example false
 			 */
-			watermark: z.boolean().optional().default(false),
+			watermark: z.boolean().optional(),
+			/**
+			 * Whether to add an audio watermark to the meeting.
+			 * @example false
+			 */
+			add_audio_watermark: z.boolean().optional(),
 			/**
 			 * Whether the **Allow host to save video order** feature is enabled.
 			 * @example true
@@ -7857,18 +7863,6 @@ export const meetingStatus200Schema = z.object({
 					 */
 					enable: z.boolean().optional(),
 					/**
-					 * Whether to enable the **Automatically add invited external users** setting.
-					 * @deprecated
-					 * @example true
-					 */
-					auto_add_invited_external_users: z.boolean().optional(),
-					/**
-					 * Whether to enable the **Automatically add meeting participants** setting.
-					 * @deprecated
-					 * @example true
-					 */
-					auto_add_meeting_participants: z.boolean().optional(),
-					/**
 					 * The channel's ID.
 					 * @example 'cabc1234567defghijkl01234'
 					 */
@@ -7890,23 +7884,25 @@ export const meetingStatus200Schema = z.object({
 			 */
 			push_change_to_calendar: z.boolean().optional().default(false),
 			/**
-			 * The meeting's resources.
+			 * The meeting's resources, including whiteboards and canvases.
 			 */
 			resources: z
 				.array(
 					z.object({
 						/**
 						 * The resource type.
+						 * * `whiteboard` - A Zoom Whiteboard.
+						 * * `canvas` - A Zoom Canvas.
 						 * @example 'whiteboard'
 						 */
-						resource_type: z.enum(["whiteboard"]).optional(),
+						resource_type: z.enum(["whiteboard", "canvas"]).optional(),
 						/**
-						 * The resource ID.
+						 * The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 						 * @example 'X4Hy02w3QUOdskKofgb9Jg'
 						 */
 						resource_id: z.string().optional(),
 						/**
-						 * The permission levels for users to access the whiteboard.
+						 * The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 						 * * `editor` - Users with link access can edit the board.
 						 * * `commenter` - Users with link access can comment on the board.
 						 * * `viewer` - Users with link access can view the board.
@@ -8403,14 +8399,14 @@ export const meetingUpdateBodySchema = z
 				 */
 				alternative_host_manage_cloud_recording: z.boolean().optional(),
 				/**
-				 * Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+				 * The registration approval type.
 				 *
+				 * * `0` - Automatically approve registrants.
+				 * * `1` - Manually approve registrants.
+				 * * `2` - Registration is not required.
 				 *
-				 *
-				 * `0` - Automatically approve.
-				 *  `1` - Manually approve.
-				 *  `2` - No registration required.
-				 * @example 0
+				 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
+				 * @example 2
 				 */
 				approval_type: z
 					.union([z.literal(0), z.literal(1), z.literal(2)])
@@ -8459,15 +8455,7 @@ export const meetingUpdateBodySchema = z
 				 *  `thirdParty` - Third party audio conference.
 				 * @example 'telephony'
 				 */
-				audio: z
-					.union([
-						z.literal("both"),
-						z.literal("telephony"),
-						z.literal("voip"),
-						z.literal("thirdParty"),
-					])
-					.optional()
-					.default("both"),
+				audio: z.enum(["both", "telephony", "voip", "thirdParty"]).optional().default("both"),
 				/**
 				 * Third party audio conference info.
 				 * @example 'test'
@@ -8995,7 +8983,7 @@ export const meetingUpdateBodySchema = z
 				 * Add a watermark when viewing a shared screen.
 				 * @example false
 				 */
-				watermark: z.boolean().optional().default(false),
+				watermark: z.boolean().optional(),
 				/**
 				 * Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
@@ -9016,18 +9004,6 @@ export const meetingUpdateBodySchema = z
 						 * @example true
 						 */
 						enable: z.boolean().optional(),
-						/**
-						 * Whether to enable the **Automatically add invited external users** setting.
-						 * @deprecated
-						 * @example true
-						 */
-						auto_add_invited_external_users: z.boolean().optional(),
-						/**
-						 * Whether to enable the **Automatically add meeting participants** setting.
-						 * @deprecated
-						 * @example true
-						 */
-						auto_add_meeting_participants: z.boolean().optional(),
 					})
 					.optional(),
 				/**
@@ -9045,23 +9021,25 @@ export const meetingUpdateBodySchema = z
 				 */
 				push_change_to_calendar: z.boolean().optional(),
 				/**
-				 * The meeting's resources.
+				 * The meeting's resources, including whiteboards and canvases.
 				 */
 				resources: z
 					.array(
 						z.object({
 							/**
 							 * The resource type.
+							 * * `whiteboard` - A Zoom Whiteboard.
+							 * * `canvas` - A Zoom Canvas.
 							 * @example 'whiteboard'
 							 */
-							resource_type: z.enum(["whiteboard"]).optional(),
+							resource_type: z.enum(["whiteboard", "canvas"]).optional(),
 							/**
-							 * The resource ID.
+							 * The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 							 * @example 'X4Hy02w3QUOdskKofgb9Jg'
 							 */
 							resource_id: z.string().optional(),
 							/**
-							 * The permission levels for users to access the whiteboard.
+							 * The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 							 * * `editor` - Users with link access can edit the board.
 							 * * `commenter` - Users with link access can comment on the board.
 							 * * `viewer` - Users with link access can view the board.
@@ -9181,6 +9159,20 @@ export const meetingUpdateBodySchema = z
 				 * @example false
 				 */
 				support_participants_receive_summary: z.boolean().optional(),
+				/**
+				 * Whether to send an email notification to the host when someone registers for the meeting.
+				 *
+				 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+				 *
+				 * It has no effect when `approval_type` is `2` (registration is not required).
+				 * @example true
+				 */
+				host_email_notification: z.boolean().optional(),
+				/**
+				 * Whether to add an audio watermark to the meeting.
+				 * @example false
+				 */
+				add_audio_watermark: z.boolean().optional(),
 			})
 			.optional(),
 		/**
@@ -10223,19 +10215,28 @@ export const meetingCreateStatus201Schema = z.object({
 			 */
 			alternative_host_manage_cloud_recording: z.boolean().optional(),
 			/**
-			 * Enable registration and set approval for the registration. Note that this feature requires the host to be of **Licensed** user type. **Registration cannot be enabled for a basic user.**
+			 * The registration approval type.
 			 *
+			 * * `0` - Automatically approve registrants.
+			 * * `1` - Manually approve registrants.
+			 * * `2` - Registration is not required.
 			 *
-			 *
-			 * `0` - Automatically approve.
-			 *  `1` - Manually approve.
-			 *  `2` - No registration required.
-			 * @example 0
+			 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
+			 * @example 2
 			 */
 			approval_type: z
 				.union([z.literal(0), z.literal(1), z.literal(2)])
 				.optional()
 				.default(2),
+			/**
+			 * Whether to send an email notification to the host when someone registers for the meeting.
+			 *
+			 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+			 *
+			 * It has no effect when `approval_type` is `2` (registration is not required).
+			 * @example true
+			 */
+			host_email_notification: z.boolean().optional(),
 			/**
 			 * Approve or block users from specific regions or countries from joining this meeting.
 			 *
@@ -10279,15 +10280,7 @@ export const meetingCreateStatus201Schema = z.object({
 			 *  `thirdParty` - Third party audio conference.
 			 * @example 'telephony'
 			 */
-			audio: z
-				.union([
-					z.literal("both"),
-					z.literal("telephony"),
-					z.literal("voip"),
-					z.literal("thirdParty"),
-				])
-				.optional()
-				.default("both"),
+			audio: z.enum(["both", "telephony", "voip", "thirdParty"]).optional().default("both"),
 			/**
 			 * Third party audio conference info.
 			 * @example 'test'
@@ -10808,6 +10801,11 @@ export const meetingCreateStatus201Schema = z.object({
 			 */
 			watermark: z.boolean().optional(),
 			/**
+			 * Whether to add an audio watermark to the meeting. If not provided, the default value will be based on the user's setting.
+			 * @example false
+			 */
+			add_audio_watermark: z.boolean().optional(),
+			/**
 			 * Whether the **Allow host to save video order** feature is enabled.
 			 * @example true
 			 */
@@ -10842,18 +10840,6 @@ export const meetingCreateStatus201Schema = z.object({
 					 */
 					enable: z.boolean().optional(),
 					/**
-					 * Whether to enable the **Automatically add invited external users** setting.
-					 * @deprecated
-					 * @example true
-					 */
-					auto_add_invited_external_users: z.boolean().optional(),
-					/**
-					 * Whether to enable the **Automatically add meeting participants** setting.
-					 * @deprecated
-					 * @example true
-					 */
-					auto_add_meeting_participants: z.boolean().optional(),
-					/**
 					 * The channel's ID.
 					 * @example 'cabc1234567defghijkl01234'
 					 */
@@ -10875,23 +10861,25 @@ export const meetingCreateStatus201Schema = z.object({
 			 */
 			push_change_to_calendar: z.boolean().optional().default(false),
 			/**
-			 * The meeting's resources.
+			 * The meeting's resources, including whiteboards and canvases.
 			 */
 			resources: z
 				.array(
 					z.object({
 						/**
 						 * The resource type.
+						 * * `whiteboard` - A Zoom Whiteboard.
+						 * * `canvas` - A Zoom Canvas.
 						 * @example 'whiteboard'
 						 */
-						resource_type: z.enum(["whiteboard"]).optional(),
+						resource_type: z.enum(["whiteboard", "canvas"]).optional(),
 						/**
-						 * The resource ID.
+						 * The resource ID. For a `whiteboard` resource, the whiteboard ID. For a `canvas` resource, the canvas ID.
 						 * @example 'X4Hy02w3QUOdskKofgb9Jg'
 						 */
 						resource_id: z.string().optional(),
 						/**
-						 * The permission levels for users to access the whiteboard.
+						 * The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 						 * * `editor` - Users with link access can edit the board.
 						 * * `commenter` - Users with link access can comment on the board.
 						 * * `viewer` - Users with link access can view the board.
@@ -11290,18 +11278,28 @@ export const meetingCreateBodySchema = z
 				 */
 				alternative_hosts_email_notification: z.boolean().optional().default(true),
 				/**
-				 * Enable meeting registration approval.
-				 * * `0` - Automatically approve registration.
-				 * * `1` - Manually approve registration.
-				 * * `2` - No registration required.
+				 * The registration approval type.
 				 *
-				 * This value defaults to `2`.
+				 * * `0` - Automatically approve registrants.
+				 * * `1` - Manually approve registrants.
+				 * * `2` - Registration is not required.
+				 *
+				 * The host must be a Licensed user to enable meeting registration. Basic users cannot enable registration.
 				 * @example 2
 				 */
 				approval_type: z
 					.union([z.literal(0), z.literal(1), z.literal(2)])
 					.optional()
 					.default(2),
+				/**
+				 * Whether to send an email notification to the host when someone registers for the meeting.
+				 *
+				 * This field only takes effect when `approval_type` is `0` (automatically approve registrants) or `1` (manually approve registrants).
+				 *
+				 * It has no effect when `approval_type` is `2` (registration is not required).
+				 * @example true
+				 */
+				host_email_notification: z.boolean().optional(),
 				/**
 				 * The list of approved or blocked users from specific countries or regions who can join the meeting.
 				 */
@@ -11337,15 +11335,7 @@ export const meetingCreateBodySchema = z
 				 * * `thirdParty` - Third party audio conference.
 				 * @example 'telephony'
 				 */
-				audio: z
-					.union([
-						z.literal("both"),
-						z.literal("telephony"),
-						z.literal("voip"),
-						z.literal("thirdParty"),
-					])
-					.optional()
-					.default("both"),
+				audio: z.enum(["both", "telephony", "voip", "thirdParty"]).optional().default("both"),
 				/**
 				 * Third party audio conference information.
 				 * @example 'test'
@@ -11798,6 +11788,11 @@ export const meetingCreateBodySchema = z
 				 */
 				watermark: z.boolean().optional(),
 				/**
+				 * Whether to add an audio watermark to the meeting. If not provided, the default value will be based on the user's setting.
+				 * @example false
+				 */
+				add_audio_watermark: z.boolean().optional(),
+				/**
 				 * Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
 				 */
@@ -11832,18 +11827,6 @@ export const meetingCreateBodySchema = z
 						 * @example true
 						 */
 						enable: z.boolean().optional(),
-						/**
-						 * Whether to enable the **Automatically add invited external users** setting.
-						 * @deprecated
-						 * @example true
-						 */
-						auto_add_invited_external_users: z.boolean().optional(),
-						/**
-						 * Whether to enable the **Automatically add meeting participants** setting.
-						 * @deprecated
-						 * @example true
-						 */
-						auto_add_meeting_participants: z.boolean().optional(),
 					})
 					.optional(),
 				/**
@@ -11861,23 +11844,25 @@ export const meetingCreateBodySchema = z
 				 */
 				push_change_to_calendar: z.boolean().optional().default(false),
 				/**
-				 * The meeting's resources.
+				 * The meeting's resources, including whiteboards and canvases.
 				 */
 				resources: z
 					.array(
 						z.object({
 							/**
 							 * The resource type.
+							 * * `whiteboard` - A Zoom Whiteboard.
+							 * * `canvas` - A Zoom Canvas.
 							 * @example 'whiteboard'
 							 */
-							resource_type: z.enum(["whiteboard"]).optional(),
+							resource_type: z.enum(["whiteboard", "canvas"]).optional(),
 							/**
-							 * The resource ID.
+							 * The resource ID, either the whiteboard ID for a `whiteboard` resource or the canvas ID for a `canvas` resource.
 							 * @example 'X4Hy02w3QUOdskKofgb9Jg'
 							 */
 							resource_id: z.string().optional(),
 							/**
-							 * The permission levels for users to access the whiteboard.
+							 * The permission level for users to access the whiteboard. This field only applies to `whiteboard` resources and is not used for `canvas` resources.
 							 * * `editor` - Users with link access can edit the board.
 							 * * `commenter` - Users with link access can comment on the board.
 							 * * `viewer` - Users with link access can view the board.
@@ -11896,7 +11881,7 @@ export const meetingCreateBodySchema = z
 				 */
 				auto_start_meeting_summary: z.boolean().optional(),
 				/**
-				 * Defines who will receive a summary after this meeting. This field is applicable only when `auto_start_meeting_summary` is set to `true`.
+				 * Who will receive a summary after this meeting. This field is applicable only when `auto_start_meeting_summary` is set to `true`.
 				 *
 				 * * `1` - Only meeting host.
 				 *
@@ -11911,7 +11896,7 @@ export const meetingCreateBodySchema = z
 					.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
 					.optional(),
 				/**
-				 * Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
+				 * Whether to include participants added during the meeting when `who_will_receive_summary` is `3` only for the meeting host and meeting invitees in the organization, or `4`  for all meeting invitees, including those outside the organization.
 				 * @example false
 				 */
 				support_participants_receive_summary: z.boolean().optional(),
@@ -15713,6 +15698,182 @@ export const reportMeetingSurveyErrorSchema = z.union([
 
 export const reportMeetingSurveyPathSchema = z.object({
 	meetingId: reportMeetingSurveyPathMeetingIdSchema,
+});
+
+/**
+ * The number of records returned in a single API call.
+ * @example 30
+ */
+export const getmeshparticipantreportQueryPageSizeSchema = z.int().optional();
+
+/**
+ * Use this token to retrieve the next page of results. The API returns it when more results are available. It expires after 15 minutes.
+ * @example 'IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2'
+ */
+export const getmeshparticipantreportQueryNextPageTokenSchema = z.string().optional();
+
+/**
+ * The universally unique identifier (UUID) of the meeting or webinar.
+ * @example 'gm8s9L+PTEC+FG3sFbd1Cw=='
+ */
+export const getmeshparticipantreportQuerySessionIdSchema = z.string();
+
+export const getmeshparticipantreportStatus200Schema = z.object({
+	/**
+	 * The list of Zoom Mesh parent participation records. Each record includes the child participation records associated with that parent.
+	 */
+	parent_list: z
+		.array(
+			z.object({
+				/**
+				 * The participant’s display name. If the account making the API request is a BAA account, this field is an empty string.
+				 * @example 'Meeting Mesh Test 3'
+				 */
+				name: z.string().optional(),
+				/**
+				 * The name of the device used by the participant.
+				 * @example 'DESKTOP-WIN11PR'
+				 */
+				device_name: z.string().optional(),
+				/**
+				 * The participant’s device type.
+				 * @example 'DESKTOP'
+				 */
+				device_type: z.enum(["DESKTOP", "VDI_PLUGIN", "ZOOM_ROOM", "WEB_CLIENT"]).optional(),
+				/**
+				 * The version of the Zoom client, VDI plugin, or Zoom Rooms software used by the participant.
+				 * @example '7.3.0 (49620)'
+				 */
+				device_version: z.string().optional(),
+				/**
+				 * The number of distinct child devices served by this parent during the reported Zoom Mesh participation period.
+				 * @example 1
+				 */
+				mesh_children: z.number().optional(),
+				/**
+				 * The name of the Zoom Mesh location associated with the participant’s device.
+				 * @example 'NY'
+				 */
+				mesh_location: z.string().optional(),
+				/**
+				 * The participant’s network connection type.
+				 * @example 'WIRED'
+				 */
+				network_type: z.enum(["WIRED", "WIRELESS", "METERED", "UNKNOWN"]).optional(),
+				/**
+				 * The local IP address of the participant’s device.
+				 * @example '10.100.108.152'
+				 */
+				local_ip_address: z.string().optional(),
+				/**
+				 * The amount of data transferred through Zoom Mesh during the reported participation period, in bytes. For a parent, this represents data sent to its children. For a child, this represents data received from its parent.
+				 * @example 0
+				 */
+				data_transferred_bytes: z.number().optional(),
+				/**
+				 * The duration of the participant’s Zoom Mesh participation, in milliseconds, excluding periods when the participant was connected directly to Zoom’s servers.
+				 * @example 226795
+				 */
+				mesh_duration_ms: z.number().optional(),
+				/**
+				 * The list of Zoom Mesh child participation records associated with this parent.
+				 */
+				child_list: z
+					.array(
+						z.object({
+							/**
+							 * The participant’s display name. If the account making the API request is a BAA account, this field is an empty string.
+							 * @example 'Meeting Mesh Test 5'
+							 */
+							name: z.string().optional(),
+							/**
+							 * The name of the device used by the participant.
+							 * @example 'DESKTOP-WIN11PR'
+							 */
+							device_name: z.string().optional(),
+							/**
+							 * The participant’s device type.
+							 * @example 'DESKTOP'
+							 */
+							device_type: z.enum(["DESKTOP", "VDI_PLUGIN", "ZOOM_ROOM", "WEB_CLIENT"]).optional(),
+							/**
+							 * The version of the Zoom client, VDI plugin, or Zoom Rooms software used by the participant.
+							 * @example '7.3.0 (49620)'
+							 */
+							device_version: z.string().optional(),
+							/**
+							 * The name of the Zoom Mesh location associated with the participant’s device.
+							 * @example 'NY'
+							 */
+							mesh_location: z.string().optional(),
+							/**
+							 * The participant’s network connection type.
+							 * @example 'WIRED'
+							 */
+							network_type: z.enum(["WIRED", "WIRELESS", "METERED", "UNKNOWN"]).optional(),
+							/**
+							 * The local IP address of the participant’s device.
+							 * @example '10.100.108.153'
+							 */
+							local_ip_address: z.string().optional(),
+							/**
+							 * The amount of data transferred through Zoom Mesh during the reported participation period, in bytes. For a parent, this represents data sent to its children. For a child, this represents data received from its parent.
+							 * @example 0
+							 */
+							data_transferred_bytes: z.number().optional(),
+							/**
+							 * The duration of the participant’s Zoom Mesh participation, in milliseconds, excluding periods when the participant was connected directly to Zoom’s servers.
+							 * @example 211667
+							 */
+							mesh_duration_ms: z.number().optional(),
+						}),
+					)
+					.max(51)
+					.optional(),
+			}),
+		)
+		.max(300)
+		.optional(),
+	/**
+	 * The token used to retrieve the next page of results. The API returns this token when more results are available. The token expires after 15 minutes.
+	 * @example 'Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3'
+	 */
+	next_page_token: z.string().optional(),
+	/**
+	 * The number of records returned in a single API call.
+	 * @example 30
+	 */
+	page_size: z.int().optional(),
+	/**
+	 * The number of pages returned in the response.
+	 * @example 2
+	 */
+	page_count: z.int().optional(),
+	/**
+	 * The total number of records available across all pages.
+	 * @example 76
+	 */
+	total_records: z.int().optional(),
+});
+
+export const getmeshparticipantreportStatus400Schema = z.unknown();
+
+export const getmeshparticipantreportStatus404Schema = z.unknown();
+
+export const getmeshparticipantreportStatus429Schema = z.unknown();
+
+export const getmeshparticipantreportResponseSchema = getmeshparticipantreportStatus200Schema;
+
+export const getmeshparticipantreportErrorSchema = z.union([
+	getmeshparticipantreportStatus400Schema,
+	getmeshparticipantreportStatus404Schema,
+	getmeshparticipantreportStatus429Schema,
+]);
+
+export const getmeshparticipantreportQuerySchema = z.object({
+	page_size: getmeshparticipantreportQueryPageSizeSchema,
+	next_page_token: getmeshparticipantreportQueryNextPageTokenSchema,
+	session_id: getmeshparticipantreportQuerySessionIdSchema,
 });
 
 /**

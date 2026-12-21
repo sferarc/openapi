@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Meetings API 2 OpenAPI spec; do not edit. 186 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Meetings API 2 OpenAPI spec; do not edit. 187 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## archiving
 
@@ -162,6 +162,7 @@ Generated from the Meetings API 2 OpenAPI spec; do not edit. 186 operations. Cal
 | `client.api.reports.reportMeetingPolls` | `GET /report/meetings/{meetingId}/polls` | Get meeting poll reports |
 | `client.api.reports.reportMeetingQA` | `GET /report/meetings/{meetingId}/qa` | Get meeting Q&A report |
 | `client.api.reports.reportMeetingSurvey` | `GET /report/meetings/{meetingId}/survey` | Get meeting survey report |
+| `client.api.reports.getmeshparticipantreport` | `GET /report/mesh_participants` | Get mesh participant report |
 | `client.api.reports.reportOperationLogs` | `GET /report/operationlogs` | Get operation logs report |
 | `client.api.reports.getremotesupportreport` | `GET /report/remote_support` | Get remote support report |
 | `client.api.reports.reportTelephone` | `GET /report/telephone` | Get telephone reports |
