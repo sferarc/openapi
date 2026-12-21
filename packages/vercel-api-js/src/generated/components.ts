@@ -246,6 +246,7 @@ import type {
 	BuyCreditsStatus409,
 	BuyCreditsStatus410,
 	BuyCreditsStatus500,
+	BuyCreditsStatus503,
 	BuyDomainsBody,
 	BuyDomainsQuery,
 	BuyDomainsResponse,
@@ -651,6 +652,7 @@ import type {
 	CreateNetworkStatus409,
 	CreateNetworkStatus410,
 	CreateObservabilityQueryBody,
+	CreateObservabilityQueryQuery,
 	CreateObservabilityQueryResponse,
 	CreateObservabilityQueryStatus400,
 	CreateObservabilityQueryStatus401,
@@ -753,6 +755,7 @@ import type {
 	CreateProjectStatus429,
 	CreateProjectStatus500,
 	CreateProjectStatus502,
+	CreateProjectStatus503,
 	CreateProjectTransferRequestBody,
 	CreateProjectTransferRequestPath,
 	CreateProjectTransferRequestQuery,
@@ -1332,6 +1335,14 @@ import type {
 	DeleteNetworkStatus404,
 	DeleteNetworkStatus409,
 	DeleteNetworkStatus410,
+	DeleteObservabilityMetricMetadataQuery,
+	DeleteObservabilityMetricMetadataResponse,
+	DeleteObservabilityMetricMetadataStatus400,
+	DeleteObservabilityMetricMetadataStatus401,
+	DeleteObservabilityMetricMetadataStatus403,
+	DeleteObservabilityMetricMetadataStatus429,
+	DeleteObservabilityMetricMetadataStatus500,
+	DeleteObservabilityMetricMetadataStatus503,
 	DeleteOrganizationDsyncGroupHeaders,
 	DeleteOrganizationDsyncGroupPath,
 	DeleteOrganizationDsyncGroupQuery,
@@ -2417,13 +2428,23 @@ import type {
 	GetObservabilityConfigurationProjectsStatus403,
 	GetObservabilityConfigurationProjectsStatus404,
 	GetObservabilityConfigurationProjectsStatus410,
+	GetObservabilityMetricMetadataQuery,
+	GetObservabilityMetricMetadataResponse,
+	GetObservabilityMetricMetadataStatus400,
+	GetObservabilityMetricMetadataStatus401,
+	GetObservabilityMetricMetadataStatus403,
+	GetObservabilityMetricMetadataStatus429,
+	GetObservabilityMetricMetadataStatus500,
+	GetObservabilityMetricMetadataStatus503,
 	GetObservabilitySchemaByMetricIdPath,
+	GetObservabilitySchemaByMetricIdQuery,
 	GetObservabilitySchemaByMetricIdResponse,
 	GetObservabilitySchemaByMetricIdStatus400,
 	GetObservabilitySchemaByMetricIdStatus401,
 	GetObservabilitySchemaByMetricIdStatus403,
 	GetObservabilitySchemaByMetricIdStatus404,
 	GetObservabilitySchemaByMetricIdStatus410,
+	GetObservabilitySchemaQuery,
 	GetObservabilitySchemaResponse,
 	GetObservabilitySchemaStatus400,
 	GetObservabilitySchemaStatus401,
@@ -2599,6 +2620,14 @@ import type {
 	GetProjectTraceStatus403,
 	GetProjectTraceStatus404,
 	GetProjectTraceStatus410,
+	GetProjectTrustedSourcesPath,
+	GetProjectTrustedSourcesQuery,
+	GetProjectTrustedSourcesResponse,
+	GetProjectTrustedSourcesStatus400,
+	GetProjectTrustedSourcesStatus401,
+	GetProjectTrustedSourcesStatus403,
+	GetProjectTrustedSourcesStatus404,
+	GetProjectTrustedSourcesStatus410,
 	GetRecordsPath,
 	GetRecordsQuery,
 	GetRecordsResponse,
@@ -3378,6 +3407,30 @@ import type {
 	ListNetworksStatus403,
 	ListNetworksStatus404,
 	ListNetworksStatus410,
+	ListObservabilityMetricAttributesQuery,
+	ListObservabilityMetricAttributesResponse,
+	ListObservabilityMetricAttributesStatus400,
+	ListObservabilityMetricAttributesStatus401,
+	ListObservabilityMetricAttributesStatus402,
+	ListObservabilityMetricAttributesStatus403,
+	ListObservabilityMetricAttributesStatus413,
+	ListObservabilityMetricAttributesStatus429,
+	ListObservabilityMetricAttributesStatus500,
+	ListObservabilityMetricAttributesStatus502,
+	ListObservabilityMetricAttributesStatus503,
+	ListObservabilityMetricAttributesStatus504,
+	ListObservabilityMetricsQuery,
+	ListObservabilityMetricsResponse,
+	ListObservabilityMetricsStatus400,
+	ListObservabilityMetricsStatus401,
+	ListObservabilityMetricsStatus402,
+	ListObservabilityMetricsStatus403,
+	ListObservabilityMetricsStatus413,
+	ListObservabilityMetricsStatus429,
+	ListObservabilityMetricsStatus500,
+	ListObservabilityMetricsStatus502,
+	ListObservabilityMetricsStatus503,
+	ListObservabilityMetricsStatus504,
 	ListOrganizationDsyncGroupsPath,
 	ListOrganizationDsyncGroupsQuery,
 	ListOrganizationDsyncGroupsResponse,
@@ -3864,6 +3917,21 @@ import type {
 	PutTeamFirewallConfigStatus409,
 	PutTeamFirewallConfigStatus410,
 	PutTeamFirewallConfigStatus500,
+	QueryObservabilityMetricsBody,
+	QueryObservabilityMetricsQuery,
+	QueryObservabilityMetricsResponse,
+	QueryObservabilityMetricsStatus400,
+	QueryObservabilityMetricsStatus401,
+	QueryObservabilityMetricsStatus402,
+	QueryObservabilityMetricsStatus403,
+	QueryObservabilityMetricsStatus413,
+	QueryObservabilityMetricsStatus415,
+	QueryObservabilityMetricsStatus422,
+	QueryObservabilityMetricsStatus429,
+	QueryObservabilityMetricsStatus500,
+	QueryObservabilityMetricsStatus502,
+	QueryObservabilityMetricsStatus503,
+	QueryObservabilityMetricsStatus504,
 	ReadAccessGroupPath,
 	ReadAccessGroupProjectPath,
 	ReadAccessGroupProjectQuery,
@@ -4757,6 +4825,17 @@ import type {
 	UpdateObservabilityConfigurationProjectStatus404,
 	UpdateObservabilityConfigurationProjectStatus410,
 	UpdateObservabilityConfigurationProjectStatus429,
+	UpdateObservabilityMetricMetadataBody,
+	UpdateObservabilityMetricMetadataQuery,
+	UpdateObservabilityMetricMetadataResponse,
+	UpdateObservabilityMetricMetadataStatus400,
+	UpdateObservabilityMetricMetadataStatus401,
+	UpdateObservabilityMetricMetadataStatus403,
+	UpdateObservabilityMetricMetadataStatus413,
+	UpdateObservabilityMetricMetadataStatus415,
+	UpdateObservabilityMetricMetadataStatus429,
+	UpdateObservabilityMetricMetadataStatus500,
+	UpdateObservabilityMetricMetadataStatus503,
 	UpdateOrganizationBody,
 	UpdateOrganizationPath,
 	UpdateOrganizationResponse,
@@ -4846,6 +4925,16 @@ import type {
 	UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionStatus409,
 	UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionStatus410,
 	UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionStatus422,
+	UpdateProjectTrustedSourcesBody,
+	UpdateProjectTrustedSourcesPath,
+	UpdateProjectTrustedSourcesQuery,
+	UpdateProjectTrustedSourcesResponse,
+	UpdateProjectTrustedSourcesStatus400,
+	UpdateProjectTrustedSourcesStatus401,
+	UpdateProjectTrustedSourcesStatus403,
+	UpdateProjectTrustedSourcesStatus404,
+	UpdateProjectTrustedSourcesStatus409,
+	UpdateProjectTrustedSourcesStatus410,
 	UpdateRecordBody,
 	UpdateRecordPath,
 	UpdateRecordQuery,
@@ -5506,6 +5595,281 @@ export async function getPerimeterVersion(
 	>({
 		method: "GET",
 		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}/versions/${encodeURIComponent(String(pathParams.number))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List metrics
+ * @description Returns the system metrics available to a team and the custom metrics recently observed for its projects.
+ * Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
+ * Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+ * @link /v1/observability/metrics/schema
+ */
+export async function listObservabilityMetrics(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ListObservabilityMetricsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListObservabilityMetricsResponse,
+		ErrorWrapper<
+			| ListObservabilityMetricsStatus400
+			| ListObservabilityMetricsStatus401
+			| ListObservabilityMetricsStatus402
+			| ListObservabilityMetricsStatus403
+			| ListObservabilityMetricsStatus413
+			| ListObservabilityMetricsStatus429
+			| ListObservabilityMetricsStatus500
+			| ListObservabilityMetricsStatus502
+			| ListObservabilityMetricsStatus503
+			| ListObservabilityMetricsStatus504
+		>,
+		null,
+		Record<string, string>,
+		ListObservabilityMetricsQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/observability/metrics/schema`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Query metrics
+ * @description Calculates one or more system or custom metrics over a time range for a team or selected projects.
+ * Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.
+ * The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.
+ * When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
+ * See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+ * @link /v1/observability/metrics
+ */
+export async function queryObservabilityMetrics(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: QueryObservabilityMetricsBody;
+		queryParams: QueryObservabilityMetricsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		QueryObservabilityMetricsResponse,
+		ErrorWrapper<
+			| QueryObservabilityMetricsStatus400
+			| QueryObservabilityMetricsStatus401
+			| QueryObservabilityMetricsStatus402
+			| QueryObservabilityMetricsStatus403
+			| QueryObservabilityMetricsStatus413
+			| QueryObservabilityMetricsStatus415
+			| QueryObservabilityMetricsStatus422
+			| QueryObservabilityMetricsStatus429
+			| QueryObservabilityMetricsStatus500
+			| QueryObservabilityMetricsStatus502
+			| QueryObservabilityMetricsStatus503
+			| QueryObservabilityMetricsStatus504
+		>,
+		QueryObservabilityMetricsBody,
+		Record<string, string>,
+		QueryObservabilityMetricsQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/observability/metrics`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List custom metric attributes
+ * @description Returns the attribute keys recently observed for a custom metric. `GET /v1/observability/metrics/schema` already includes these keys in `dimensions` for grouping and filtering. This endpoint searches just the attribute keys.
+ * For example, a `checkout.latency` metric might have `region`, `plan` and `paymentMethod` attributes. Results are paginated and include keys, not values.
+ * @link /v1/observability/metrics/attributes
+ */
+export async function listObservabilityMetricAttributes(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ListObservabilityMetricAttributesQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListObservabilityMetricAttributesResponse,
+		ErrorWrapper<
+			| ListObservabilityMetricAttributesStatus400
+			| ListObservabilityMetricAttributesStatus401
+			| ListObservabilityMetricAttributesStatus402
+			| ListObservabilityMetricAttributesStatus403
+			| ListObservabilityMetricAttributesStatus413
+			| ListObservabilityMetricAttributesStatus429
+			| ListObservabilityMetricAttributesStatus500
+			| ListObservabilityMetricAttributesStatus502
+			| ListObservabilityMetricAttributesStatus503
+			| ListObservabilityMetricAttributesStatus504
+		>,
+		null,
+		Record<string, string>,
+		ListObservabilityMetricAttributesQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/observability/metrics/attributes`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get custom metric metadata
+ * @description Returns the description and unit configured for a custom metric across the team. A null `metadata` field means no metadata is configured, not that the metric is unknown. Requires permission to read Observability data.
+ * @link /v1/observability/metrics/metadata
+ */
+export async function getObservabilityMetricMetadata(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: GetObservabilityMetricMetadataQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetObservabilityMetricMetadataResponse,
+		ErrorWrapper<
+			| GetObservabilityMetricMetadataStatus400
+			| GetObservabilityMetricMetadataStatus401
+			| GetObservabilityMetricMetadataStatus403
+			| GetObservabilityMetricMetadataStatus429
+			| GetObservabilityMetricMetadataStatus500
+			| GetObservabilityMetricMetadataStatus503
+		>,
+		null,
+		Record<string, string>,
+		GetObservabilityMetricMetadataQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/observability/metrics/metadata`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Set custom metric metadata
+ * @description Creates or replaces the description and unit of a custom metric for the team without changing recorded observations. Omitting `description` removes the previous description. Requires permission to update Observability notebooks.
+ * @link /v1/observability/metrics/metadata
+ */
+export async function updateObservabilityMetricMetadata(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: UpdateObservabilityMetricMetadataBody;
+		queryParams: UpdateObservabilityMetricMetadataQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		UpdateObservabilityMetricMetadataResponse,
+		ErrorWrapper<
+			| UpdateObservabilityMetricMetadataStatus400
+			| UpdateObservabilityMetricMetadataStatus401
+			| UpdateObservabilityMetricMetadataStatus403
+			| UpdateObservabilityMetricMetadataStatus413
+			| UpdateObservabilityMetricMetadataStatus415
+			| UpdateObservabilityMetricMetadataStatus429
+			| UpdateObservabilityMetricMetadataStatus500
+			| UpdateObservabilityMetricMetadataStatus503
+		>,
+		UpdateObservabilityMetricMetadataBody,
+		Record<string, string>,
+		UpdateObservabilityMetricMetadataQuery,
+		Record<string, string>
+	>({
+		method: "PUT",
+		url: `/v1/observability/metrics/metadata`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete custom metric metadata
+ * @description Removes the description and unit configured for a custom metric across all projects in the team. The metric and its recorded observations are not deleted. Requires permission to update Observability notebooks.
+ * @link /v1/observability/metrics/metadata
+ */
+export async function deleteObservabilityMetricMetadata(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: DeleteObservabilityMetricMetadataQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		DeleteObservabilityMetricMetadataResponse,
+		ErrorWrapper<
+			| DeleteObservabilityMetricMetadataStatus400
+			| DeleteObservabilityMetricMetadataStatus401
+			| DeleteObservabilityMetricMetadataStatus403
+			| DeleteObservabilityMetricMetadataStatus429
+			| DeleteObservabilityMetricMetadataStatus500
+			| DeleteObservabilityMetricMetadataStatus503
+		>,
+		null,
+		Record<string, string>,
+		DeleteObservabilityMetricMetadataQuery,
+		Record<string, string>
+	>({
+		method: "DELETE",
+		url: `/v1/observability/metrics/metadata`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -7478,6 +7842,7 @@ export async function buyCredits(
 			| BuyCreditsStatus409
 			| BuyCreditsStatus410
 			| BuyCreditsStatus500
+			| BuyCreditsStatus503
 		>,
 		BuyCreditsBody,
 		Record<string, string>,
@@ -11059,7 +11424,7 @@ export async function getBulkAvailability(
 
 /**
  * @summary Get contact info schema
- * @description Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+ * @description Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
  * @link /v1/registrar/domains/{domain}/contact-info/schema
  */
 export async function getContactInfoSchema(
@@ -19163,14 +19528,19 @@ export async function updateObservabilityConfigurationProject(
 }
 
 /**
+ * @summary Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+ * @description Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+ * @deprecated
  * @link /v2/observability/query
  */
 export async function createObservabilityQuery(
 	{
 		body,
+		queryParams,
 		config,
 	}: {
 		body?: CreateObservabilityQueryBody;
+		queryParams?: Partial<CreateObservabilityQueryQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -19193,11 +19563,12 @@ export async function createObservabilityQuery(
 		>,
 		CreateObservabilityQueryBody,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<CreateObservabilityQueryQuery>,
 		Record<string, string>
 	>({
 		method: "POST",
 		url: `/v2/observability/query`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -19207,10 +19578,19 @@ export async function createObservabilityQuery(
 }
 
 /**
+ * @summary Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
+ * @description Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+ * @deprecated
  * @link /v2/observability/schema
  */
 export async function getObservabilitySchema(
-	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<GetObservabilitySchemaQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
 ) {
 	const { client: request = defaultClient, ...requestConfig } = config ?? {};
 
@@ -19225,11 +19605,12 @@ export async function getObservabilitySchema(
 		>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetObservabilitySchemaQuery>,
 		Record<string, string>
 	>({
 		method: "GET",
 		url: `/v2/observability/schema`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -19238,14 +19619,19 @@ export async function getObservabilitySchema(
 }
 
 /**
+ * @summary Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail
+ * @description Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+ * @deprecated
  * @link /v2/observability/schema/{metricId}
  */
 export async function getObservabilitySchemaByMetricId(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GetObservabilitySchemaByMetricIdPath;
+		queryParams?: Partial<GetObservabilitySchemaByMetricIdQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -19265,11 +19651,12 @@ export async function getObservabilitySchemaByMetricId(
 		>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetObservabilitySchemaByMetricIdQuery>,
 		GetObservabilitySchemaByMetricIdPath
 	>({
 		method: "GET",
 		url: `/v2/observability/schema/${encodeURIComponent(String(pathParams.metricId))}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -20504,6 +20891,7 @@ export async function createProject(
 			| CreateProjectStatus429
 			| CreateProjectStatus500
 			| CreateProjectStatus502
+			| CreateProjectStatus503
 		>,
 		CreateProjectBody,
 		Record<string, string>,
@@ -22424,6 +22812,100 @@ export async function updateProjectProtectionBypass(
 	>({
 		method: "PATCH",
 		url: `/v1/projects/${encodeURIComponent(String(pathParams.idOrName))}/protection-bypass`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Trusted Sources
+ * @description Get the Deployment Protection Trusted Sources of a project.
+ * @link /v1/projects/{idOrName}/trusted-sources
+ */
+export async function getProjectTrustedSources(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetProjectTrustedSourcesPath;
+		queryParams?: Partial<GetProjectTrustedSourcesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.idOrName == null || String(pathParams.idOrName) === "") {
+		throw new Error(`Missing required path parameter: idOrName`);
+	}
+	const data = await request<
+		GetProjectTrustedSourcesResponse,
+		ErrorWrapper<
+			| GetProjectTrustedSourcesStatus400
+			| GetProjectTrustedSourcesStatus401
+			| GetProjectTrustedSourcesStatus403
+			| GetProjectTrustedSourcesStatus404
+			| GetProjectTrustedSourcesStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetProjectTrustedSourcesQuery>,
+		GetProjectTrustedSourcesPath
+	>({
+		method: "GET",
+		url: `/v1/projects/${encodeURIComponent(String(pathParams.idOrName))}/trusted-sources`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update Trusted Sources
+ * @description Replace the Deployment Protection Trusted Sources of a project. Send `null` to clear them.
+ * @link /v1/projects/{idOrName}/trusted-sources
+ */
+export async function updateProjectTrustedSources(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: UpdateProjectTrustedSourcesPath;
+		body?: UpdateProjectTrustedSourcesBody;
+		queryParams?: Partial<UpdateProjectTrustedSourcesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.idOrName == null || String(pathParams.idOrName) === "") {
+		throw new Error(`Missing required path parameter: idOrName`);
+	}
+	const data = await request<
+		UpdateProjectTrustedSourcesResponse,
+		ErrorWrapper<
+			| UpdateProjectTrustedSourcesStatus400
+			| UpdateProjectTrustedSourcesStatus401
+			| UpdateProjectTrustedSourcesStatus403
+			| UpdateProjectTrustedSourcesStatus404
+			| UpdateProjectTrustedSourcesStatus409
+			| UpdateProjectTrustedSourcesStatus410
+		>,
+		UpdateProjectTrustedSourcesBody,
+		Record<string, string>,
+		Partial<UpdateProjectTrustedSourcesQuery>,
+		UpdateProjectTrustedSourcesPath
+	>({
+		method: "PATCH",
+		url: `/v1/projects/${encodeURIComponent(String(pathParams.idOrName))}/trusted-sources`,
 		queryParams,
 		body: body,
 		...requestConfig,
@@ -30846,6 +31328,12 @@ export const operationsByPath = {
 	"DELETE /v1/perimeters/{perimeterId}": deletePerimeter,
 	"GET /v1/perimeters/{perimeterId}/versions": listPerimeterVersions,
 	"GET /v1/perimeters/{perimeterId}/versions/{number}": getPerimeterVersion,
+	"GET /v1/observability/metrics/schema": listObservabilityMetrics,
+	"POST /v1/observability/metrics": queryObservabilityMetrics,
+	"GET /v1/observability/metrics/attributes": listObservabilityMetricAttributes,
+	"GET /v1/observability/metrics/metadata": getObservabilityMetricMetadata,
+	"PUT /v1/observability/metrics/metadata": updateObservabilityMetricMetadata,
+	"DELETE /v1/observability/metrics/metadata": deleteObservabilityMetricMetadata,
 	"GET /v1/access-groups/{idOrName}": readAccessGroup,
 	"POST /v1/access-groups/{idOrName}": updateAccessGroup,
 	"DELETE /v1/access-groups/{idOrName}": deleteAccessGroup,
@@ -31237,6 +31725,8 @@ export const operationsByPath = {
 	"POST /projects/{idOrName}/transfer-request": createProjectTransferRequest,
 	"PUT /projects/transfer-request/{code}": acceptProjectTransferRequest,
 	"PATCH /v1/projects/{idOrName}/protection-bypass": updateProjectProtectionBypass,
+	"GET /v1/projects/{idOrName}/trusted-sources": getProjectTrustedSources,
+	"PATCH /v1/projects/{idOrName}/trusted-sources": updateProjectTrustedSources,
 	"POST /v1/projects/{projectId}/rollback/{deploymentId}": requestRollback,
 	"PATCH /v1/projects/{projectId}/rollback/{deploymentId}/update-description":
 		updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription,
@@ -31455,6 +31945,19 @@ export const operationsByTag = {
 		listPerimeterVersions,
 		getPerimeterVersion,
 	},
+	observability: {
+		listObservabilityMetrics,
+		queryObservabilityMetrics,
+		listObservabilityMetricAttributes,
+		getObservabilityMetricMetadata,
+		updateObservabilityMetricMetadata,
+		deleteObservabilityMetricMetadata,
+		getObservabilityConfigurationProjects,
+		updateObservabilityConfigurationProject,
+		createObservabilityQuery,
+		getObservabilitySchema,
+		getObservabilitySchemaByMetricId,
+	},
 	accessGroups: {
 		readAccessGroup,
 		updateAccessGroup,
@@ -31611,9 +32114,6 @@ export const operationsByTag = {
 		replaceDomainsByDomainRecords,
 		getDomainsRecordsByRecordId,
 		createApiKeys,
-		createObservabilityQuery,
-		getObservabilitySchema,
-		getObservabilitySchemaByMetricId,
 		createSpeedInsightsToggle,
 		createWebInsightsToggle,
 	},
@@ -31825,10 +32325,6 @@ export const operationsByTag = {
 		getMicrofrontendsConfigForProject,
 		createMicrofrontendsGroupWithApplications,
 	},
-	observability: {
-		getObservabilityConfigurationProjects,
-		updateObservabilityConfigurationProject,
-	},
 	organizations: {
 		createOrganization,
 		listOrganizations,
@@ -31885,6 +32381,8 @@ export const operationsByTag = {
 		createProjectTransferRequest,
 		acceptProjectTransferRequest,
 		updateProjectProtectionBypass,
+		getProjectTrustedSources,
+		updateProjectTrustedSources,
 		requestRollback,
 		updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription,
 		updateMicrofrontends,
@@ -32093,6 +32591,19 @@ export const tagDictionary = {
 		PUT: ["putPerimeter"],
 		DELETE: ["deletePerimeter"],
 	},
+	observability: {
+		GET: [
+			"listObservabilityMetrics",
+			"listObservabilityMetricAttributes",
+			"getObservabilityMetricMetadata",
+			"getObservabilityConfigurationProjects",
+			"getObservabilitySchema",
+			"getObservabilitySchemaByMetricId",
+		],
+		POST: ["queryObservabilityMetrics", "createObservabilityQuery"],
+		PUT: ["updateObservabilityMetricMetadata", "updateObservabilityConfigurationProject"],
+		DELETE: ["deleteObservabilityMetricMetadata"],
+	},
 	accessGroups: {
 		GET: [
 			"readAccessGroup",
@@ -32256,17 +32767,8 @@ export const tagDictionary = {
 	},
 	default: {
 		PUT: ["replaceDomainsByDomainRecords"],
-		GET: [
-			"getDomainsRecordsByRecordId",
-			"getObservabilitySchema",
-			"getObservabilitySchemaByMetricId",
-		],
-		POST: [
-			"createApiKeys",
-			"createObservabilityQuery",
-			"createSpeedInsightsToggle",
-			"createWebInsightsToggle",
-		],
+		GET: ["getDomainsRecordsByRecordId"],
+		POST: ["createApiKeys", "createSpeedInsightsToggle", "createWebInsightsToggle"],
 	},
 	domainsRegistrar: {
 		POST: [
@@ -32481,10 +32983,6 @@ export const tagDictionary = {
 		],
 		POST: ["createMicrofrontendsGroupWithApplications"],
 	},
-	observability: {
-		GET: ["getObservabilityConfigurationProjects"],
-		PUT: ["updateObservabilityConfigurationProject"],
-	},
 	organizations: {
 		POST: ["createOrganization", "addOrganizationTeam"],
 		GET: [
@@ -32519,6 +33017,7 @@ export const tagDictionary = {
 			"getProjectDomain",
 			"filterProjectEnvs",
 			"getProjectEnv",
+			"getProjectTrustedSources",
 			"listPromoteAliases",
 		],
 		POST: [
@@ -32541,6 +33040,7 @@ export const tagDictionary = {
 			"updateProjectDomain",
 			"editProjectEnv",
 			"updateProjectProtectionBypass",
+			"updateProjectTrustedSources",
 			"updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription",
 			"updateMicrofrontends",
 		],

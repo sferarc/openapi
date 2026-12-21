@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 551 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -15,6 +15,22 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. C
 | `client.api.perimeters.deletePerimeter` | `DELETE /v1/perimeters/{perimeterId}` | Delete a perimeter |
 | `client.api.perimeters.listPerimeterVersions` | `GET /v1/perimeters/{perimeterId}/versions` | List perimeter versions |
 | `client.api.perimeters.getPerimeterVersion` | `GET /v1/perimeters/{perimeterId}/versions/{number}` | Get a perimeter version |
+
+## observability
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.observability.listObservabilityMetrics` | `GET /v1/observability/metrics/schema` | List metrics |
+| `client.api.observability.queryObservabilityMetrics` | `POST /v1/observability/metrics` | Query metrics |
+| `client.api.observability.listObservabilityMetricAttributes` | `GET /v1/observability/metrics/attributes` | List custom metric attributes |
+| `client.api.observability.getObservabilityMetricMetadata` | `GET /v1/observability/metrics/metadata` | Get custom metric metadata |
+| `client.api.observability.updateObservabilityMetricMetadata` | `PUT /v1/observability/metrics/metadata` | Set custom metric metadata |
+| `client.api.observability.deleteObservabilityMetricMetadata` | `DELETE /v1/observability/metrics/metadata` | Delete custom metric metadata |
+| `client.api.observability.getObservabilityConfigurationProjects` | `GET /v1/observability/manage/configuration/projects` | Lists disabled Observability Plus projects |
+| `client.api.observability.updateObservabilityConfigurationProject` | `PUT /v1/observability/manage/configuration/projects/{projectIdOrName}` | Updates a disabled Observability Plus project setting |
+| `client.api.observability.createObservabilityQuery` | `POST /v2/observability/query` | Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics |
+| `client.api.observability.getObservabilitySchema` | `GET /v2/observability/schema` | Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema |
+| `client.api.observability.getObservabilitySchemaByMetricId` | `GET /v2/observability/schema/{metricId}` | Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail |
 
 ## accessGroups
 
@@ -214,9 +230,6 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. C
 | `client.api.default.replaceDomainsByDomainRecords` | `PUT /domains/{domain}/records` |  |
 | `client.api.default.getDomainsRecordsByRecordId` | `GET /domains/records/{recordId}` |  |
 | `client.api.default.createApiKeys` | `POST /v1/api-keys` |  |
-| `client.api.default.createObservabilityQuery` | `POST /v2/observability/query` |  |
-| `client.api.default.getObservabilitySchema` | `GET /v2/observability/schema` |  |
-| `client.api.default.getObservabilitySchemaByMetricId` | `GET /v2/observability/schema/{metricId}` |  |
 | `client.api.default.createSpeedInsightsToggle` | `POST /speed-insights/toggle` |  |
 | `client.api.default.createWebInsightsToggle` | `POST /web/insights/toggle` |  |
 
@@ -473,13 +486,6 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. C
 | `client.api.microfrontends.getMicrofrontendsConfigForProject` | `GET /v1/microfrontends/projects/{projectIdOrName}/production-mfe-config` | Get microfrontends config for a project |
 | `client.api.microfrontends.createMicrofrontendsGroupWithApplications` | `POST /v1/microfrontends/group` | Create a microfrontends group with applications |
 
-## observability
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.observability.getObservabilityConfigurationProjects` | `GET /v1/observability/manage/configuration/projects` | Lists disabled Observability Plus projects |
-| `client.api.observability.updateObservabilityConfigurationProject` | `PUT /v1/observability/manage/configuration/projects/{projectIdOrName}` | Updates a disabled Observability Plus project setting |
-
 ## organizations
 
 | Call | Request | Summary |
@@ -548,6 +554,8 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. C
 | `client.api.projects.createProjectTransferRequest` | `POST /projects/{idOrName}/transfer-request` | Create project transfer request |
 | `client.api.projects.acceptProjectTransferRequest` | `PUT /projects/transfer-request/{code}` | Accept project transfer request |
 | `client.api.projects.updateProjectProtectionBypass` | `PATCH /v1/projects/{idOrName}/protection-bypass` | Update Protection Bypass for Automation |
+| `client.api.projects.getProjectTrustedSources` | `GET /v1/projects/{idOrName}/trusted-sources` | Get Trusted Sources |
+| `client.api.projects.updateProjectTrustedSources` | `PATCH /v1/projects/{idOrName}/trusted-sources` | Update Trusted Sources |
 | `client.api.projects.requestRollback` | `POST /v1/projects/{projectId}/rollback/{deploymentId}` | Point production traffic to a previous production deployment by ID |
 | `client.api.projects.updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription` | `PATCH /v1/projects/{projectId}/rollback/{deploymentId}/update-description` | Updates the description for a rollback |
 | `client.api.projects.updateMicrofrontends` | `PATCH /v1/projects/{projectId}/microfrontends` | Update the microfrontends settings |
