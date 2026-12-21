@@ -177,6 +177,118 @@ export const perimeterVersionSchema = z.object({
 	version: z.number(),
 });
 
+export const observabilityApiErrorResponseSchema = z.object({
+	error: z.object({
+		code: z.enum([
+			"authorization_unavailable",
+			"forbidden",
+			"internal_error",
+			"invalid_request",
+			"ip_addresses_hidden",
+			"payload_too_large",
+			"payment_required",
+			"query_concurrency_limit",
+			"query_failed",
+			"query_timeout",
+			"rate_limited",
+			"result_too_large",
+			"service_not_configured",
+			"service_unavailable",
+			"unauthorized",
+			"unsupported_media_type",
+			"unsupported_query",
+		]),
+		message: z.string(),
+		reason: z
+			.enum([
+				"observability_plus_required",
+				"priority_project_required",
+				"query_bytes_limit",
+				"request_rate_limit",
+				"timeout",
+			])
+			.optional(),
+		availableFrom: z.iso.datetime({ offset: true }).optional(),
+		limit: z
+			.object({
+				total: z.number(),
+				remaining: z.number(),
+				reset: z.number(),
+			})
+			.optional(),
+		issues: z
+			.array(
+				z.object({
+					path: z.string(),
+					message: z.string(),
+				}),
+			)
+			.optional(),
+		queryId: z.string().optional(),
+	}),
+	meta: z
+		.object({
+			outputs: z.record(
+				z.string(),
+				z.discriminatedUnion("kind", [
+					z.object({
+						kind: z.enum(["metric"]),
+						metric: z.string(),
+						aggregation: z.enum([
+							"count",
+							"sum",
+							"avg",
+							"min",
+							"max",
+							"p50",
+							"p75",
+							"p90",
+							"p95",
+							"p99",
+							"stddev",
+							"unique",
+							"singleton",
+						]),
+						per: z.enum(["second"]).optional(),
+						normalize: z.enum(["percent"]).optional(),
+						unit: z.string(),
+						source: z.object({
+							event: z.string(),
+							kind: z.enum(["raw", "aggregate"]),
+							sampled: z.literal(true).optional(),
+						}),
+					}),
+					z.object({
+						kind: z.enum(["formula"]),
+						dependsOn: z.array(z.string()),
+					}),
+				]),
+			),
+			sources: z.array(
+				z.object({
+					event: z.string(),
+					kind: z.enum(["aggregate", "raw"]),
+					sampled: z.literal(true).optional(),
+				}),
+			),
+			statistics: z.object({
+				elapsedMs: z.number(),
+			}),
+			timeout: z
+				.object({
+					queryId: z.string(),
+					source: z.object({
+						event: z.string(),
+						kind: z.enum(["aggregate", "raw"]),
+						sampled: z.literal(true).optional(),
+					}),
+					resultKind: z.enum(["data", "data+summary", "summary"]),
+				})
+				.optional(),
+		})
+		.optional(),
+});
+
 export const aiGatewayEvaluationFallbackConditionSchema: z.ZodType = z.union([
 	z.strictObject({
 		confidenceBelow: z.number(),
@@ -6409,6 +6521,7 @@ export const userEventSchema = z.object({
 				id: z.string().optional(),
 				ipAddress: z.string().optional(),
 				key: z.string().optional(),
+				keys: z.array(z.string()).optional(),
 				projectId: z.string().optional(),
 				projectName: z.string().optional(),
 				source: z.string().optional(),
@@ -6422,6 +6535,7 @@ export const userEventSchema = z.object({
 				id: z.string().optional(),
 				ipAddress: z.string().optional(),
 				key: z.string().optional(),
+				keys: z.array(z.string()).optional(),
 				projectId: z.string().optional(),
 				projectName: z.string().optional(),
 				source: z.string().optional(),
@@ -6454,6 +6568,7 @@ export const userEventSchema = z.object({
 				id: z.string().optional(),
 				ipAddress: z.string().optional(),
 				key: z.string().optional(),
+				keys: z.array(z.string()).optional(),
 				projectId: z.string().optional(),
 				projectName: z.string().optional(),
 				source: z.string().optional(),
@@ -7421,6 +7536,12 @@ export const userEventSchema = z.object({
 				projectId: z.string(),
 				projectName: z.string(),
 				sourceFilesOutsideRootDirectory: z.union([z.literal(false), z.literal(true)]),
+			}),
+			z.strictObject({
+				nextArchitecture: z.enum(["arm64", "x86_64"]),
+				previousArchitecture: z.enum(["arm64", "x86_64"]),
+				projectId: z.string(),
+				projectName: z.string(),
 			}),
 			z.strictObject({
 				/**
@@ -12315,7 +12436,7 @@ export const userEventSchema = z.object({
 				subscriptionId: z.string().optional(),
 				action: z.enum(["resume_plan"]),
 				data: z.object({
-					planSlug: z.enum(["pro", "v0_business", "v0_teams"]),
+					planSlug: z.enum(["hobby", "pro", "v0_business", "v0_teams"]),
 				}),
 			}),
 			z.strictObject({
@@ -12505,9 +12626,7 @@ export const userEventSchema = z.object({
 				 * The budget that paused the project, for `BUDGET_REACHED`. Absent on older events.
 				 */
 				budgetId: z.string().optional(),
-				budgetScope: z
-					.enum(["organization", "product", "product_group", "project", "team"])
-					.optional(),
+				budgetScope: z.enum(["organization", "product", "project", "team"]).optional(),
 				projectId: z.string(),
 				/**
 				 * Display name for Activity links. Optional for events stored before it was published.
@@ -12532,11 +12651,9 @@ export const userEventSchema = z.object({
 				 * The budget that paused the product.
 				 */
 				budgetId: z.string(),
-				budgetScope: z
-					.enum(["organization", "product", "product_group", "project", "team"])
-					.optional(),
+				budgetScope: z.enum(["organization", "product", "project", "team"]).optional(),
 				/**
-				 * The budget's product group slug.
+				 * The budget's product id, such as `prod_…` or `workflow`.
 				 */
 				budgetScopeId: z.string().optional(),
 				/**
@@ -12557,11 +12674,9 @@ export const userEventSchema = z.object({
 				 * The budget whose pause was lifted.
 				 */
 				budgetId: z.string(),
-				budgetScope: z
-					.enum(["organization", "product", "product_group", "project", "team"])
-					.optional(),
+				budgetScope: z.enum(["organization", "product", "project", "team"]).optional(),
 				/**
-				 * The budget's product id or product group slug.
+				 * The budget's product id, such as `prod_…` or `workflow`.
 				 */
 				budgetScopeId: z.string().optional(),
 				/**
@@ -12604,11 +12719,9 @@ export const userEventSchema = z.object({
 						/**
 						 * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 						 */
-						scope: z
-							.enum(["organization", "product", "product_group", "project", "team"])
-							.optional(),
+						scope: z.enum(["organization", "product", "project", "team"]).optional(),
 						/**
-						 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+						 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 						 */
 						scopeId: z.string().optional(),
 						/**
@@ -12662,9 +12775,9 @@ export const userEventSchema = z.object({
 					/**
 					 * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 					 */
-					scope: z.enum(["organization", "product", "product_group", "project", "team"]).optional(),
+					scope: z.enum(["organization", "product", "project", "team"]).optional(),
 					/**
-					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 					 */
 					scopeId: z.string().optional(),
 					/**
@@ -12722,9 +12835,9 @@ export const userEventSchema = z.object({
 					/**
 					 * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 					 */
-					scope: z.enum(["organization", "product", "product_group", "project", "team"]).optional(),
+					scope: z.enum(["organization", "product", "project", "team"]).optional(),
 					/**
-					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 					 */
 					scopeId: z.string().optional(),
 					/**
@@ -12781,9 +12894,9 @@ export const userEventSchema = z.object({
 					/**
 					 * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 					 */
-					scope: z.enum(["organization", "product", "product_group", "project", "team"]).optional(),
+					scope: z.enum(["organization", "product", "project", "team"]).optional(),
 					/**
-					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+					 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 					 */
 					scopeId: z.string().optional(),
 					/**
@@ -12830,11 +12943,9 @@ export const userEventSchema = z.object({
 						/**
 						 * Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 						 */
-						scope: z
-							.enum(["organization", "product", "product_group", "project", "team"])
-							.optional(),
+						scope: z.enum(["organization", "product", "project", "team"]).optional(),
 						/**
-						 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+						 * What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 						 */
 						scopeId: z.string().optional(),
 						/**
@@ -12969,6 +13080,10 @@ export const userEventSchema = z.object({
 						)
 						.optional(),
 				}),
+			}),
+			z.strictObject({
+				groupId: z.string(),
+				projectId: z.string(),
 			}),
 			z.strictObject({
 				alertType: z.string(),
@@ -14297,6 +14412,7 @@ export const userEventSchema = z.object({
 			"alert-group-acknowledged",
 			"alert-group-detected",
 			"alert-group-investigation-completed",
+			"alert-group-investigation-requested",
 			"alert-group-mute-updated",
 			"alert-group-muted",
 			"alert-group-published",
@@ -14731,6 +14847,7 @@ export const userEventSchema = z.object({
 			"project-avatar-update",
 			"project-build-command-updated",
 			"project-build-logs-and-source-protection-updated",
+			"project-build-machine-architecture-updated",
 			"project-build-machine-updated",
 			"project-card-widget-preference-updated",
 			"project-client-cert-delete",
@@ -15329,6 +15446,7 @@ export const listEventTypeSchema = z.object({
 		"alert-group-acknowledged",
 		"alert-group-detected",
 		"alert-group-investigation-completed",
+		"alert-group-investigation-requested",
 		"alert-group-mute-updated",
 		"alert-group-muted",
 		"alert-group-published",
@@ -15763,6 +15881,7 @@ export const listEventTypeSchema = z.object({
 		"project-avatar-update",
 		"project-build-command-updated",
 		"project-build-logs-and-source-protection-updated",
+		"project-build-machine-architecture-updated",
 		"project-build-machine-updated",
 		"project-card-widget-preference-updated",
 		"project-client-cert-delete",
@@ -16247,6 +16366,7 @@ export const listEventTypeSchema = z.object({
 				"alert-group-acknowledged",
 				"alert-group-detected",
 				"alert-group-investigation-completed",
+				"alert-group-investigation-requested",
 				"alert-group-mute-updated",
 				"alert-group-muted",
 				"alert-group-published",
@@ -16681,6 +16801,7 @@ export const listEventTypeSchema = z.object({
 				"project-avatar-update",
 				"project-build-command-updated",
 				"project-build-logs-and-source-protection-updated",
+				"project-build-machine-architecture-updated",
 				"project-build-machine-updated",
 				"project-card-widget-preference-updated",
 				"project-client-cert-delete",
@@ -21548,6 +21669,1192 @@ export const getPerimeterVersionPathSchema = z.object({
 export const getPerimeterVersionQuerySchema = z.object({
 	teamId: getPerimeterVersionQueryTeamIdSchema,
 	slug: getPerimeterVersionQuerySlugSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const listObservabilityMetricsQueryTeamIdSchema = z.string().min(1).max(256);
+
+/**
+ * Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`).
+ */
+export const listObservabilityMetricsQueryProjectIdSchema = z
+	.array(z.string().min(1).max(256))
+	.max(20)
+	.optional();
+
+/**
+ * Case-insensitive substring of the metric ID, not its description.
+ * @example 'vercel.cdn_request.count'
+ */
+export const listObservabilityMetricsQuerySearchSchema = z.string().min(1).max(100).optional();
+
+/**
+ * Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows.
+ */
+export const listObservabilityMetricsQueryActiveSinceSchema = z.iso
+	.datetime({ offset: true })
+	.optional();
+
+/**
+ * Maximum number of results per page.
+ * @example 5
+ */
+export const listObservabilityMetricsQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(250)
+	.optional()
+	.default(250);
+
+/**
+ * Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`.
+ */
+export const listObservabilityMetricsQueryCursorSchema = z.string().min(1).max(4096).optional();
+
+/**
+ * Type of metrics to list. The default `all` includes both system and recently observed custom metrics. `system` skips custom metric discovery.
+ * @example 'system'
+ */
+export const listObservabilityMetricsQueryKindSchema = z
+	.enum(["all", "system", "custom"])
+	.optional()
+	.default("all");
+
+export const listObservabilityMetricsStatus200Schema = z.object({
+	/**
+	 * Metrics matching the filters on this page.
+	 */
+	metrics: z.array(
+		z.object({
+			/**
+			 * Metric identifier accepted by the `metric` field of a query.
+			 */
+			id: z.string(),
+			/**
+			 * Whether Vercel provides the metric or the team reports it.
+			 */
+			kind: z.enum(["custom", "system"]),
+			/**
+			 * What the metric measures.
+			 */
+			description: z.string(),
+			/**
+			 * Unit of the underlying metric, before aggregation or normalization.
+			 */
+			unit: z.string(),
+			/**
+			 * Calculations supported by this metric.
+			 */
+			aggregations: z.array(z.string()),
+			/**
+			 * Fields available for grouping and filtering. For custom metrics, this list combines built-in dimensions with observed attribute keys. The `/attributes` endpoint lists only the keys.
+			 */
+			dimensions: z.array(z.string()),
+		}),
+	),
+	/**
+	 * Pagination details for this page of results.
+	 */
+	pagination: z.object({
+		/**
+		 * Whether more results are available.
+		 */
+		hasMore: z.boolean(),
+		/**
+		 * Value of `cursor` for the next page, or null on the last page.
+		 */
+		nextCursor: z.string().nullable(),
+	}),
+});
+
+export const listObservabilityMetricsStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus402Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus413Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus502Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus504Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricsStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const listObservabilityMetricsResponseSchema = listObservabilityMetricsStatus200Schema;
+
+export const listObservabilityMetricsErrorSchema = z.union([
+	listObservabilityMetricsStatus400Schema,
+	listObservabilityMetricsStatus401Schema,
+	listObservabilityMetricsStatus402Schema,
+	listObservabilityMetricsStatus403Schema,
+	listObservabilityMetricsStatus413Schema,
+	listObservabilityMetricsStatus429Schema,
+	listObservabilityMetricsStatus500Schema,
+	listObservabilityMetricsStatus502Schema,
+	listObservabilityMetricsStatus503Schema,
+	listObservabilityMetricsStatus504Schema,
+]);
+
+export const listObservabilityMetricsQuerySchema = z.object({
+	teamId: listObservabilityMetricsQueryTeamIdSchema,
+	projectId: listObservabilityMetricsQueryProjectIdSchema,
+	search: listObservabilityMetricsQuerySearchSchema,
+	activeSince: listObservabilityMetricsQueryActiveSinceSchema,
+	limit: listObservabilityMetricsQueryLimitSchema,
+	cursor: listObservabilityMetricsQueryCursorSchema,
+	kind: listObservabilityMetricsQueryKindSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const queryObservabilityMetricsQueryTeamIdSchema = z.string().regex(/^team_[A-Za-z0-9]+$/);
+
+export const queryObservabilityMetricsStatus200Schema = z.object({
+	/**
+	 * Data points per group and time bucket, only for bucketed queries. In complete, fully covered buckets, gaps in `count` and `sum` use zero unless normalized to percentages. Undefined percentiles remain null. Empty buckets that are incomplete or overlap excluded intervals can contain nulls.
+	 */
+	series: z
+		.array(
+			z.object({
+				/**
+				 * Start of the time bucket in UTC.
+				 */
+				timestamp: z.iso.datetime({ offset: true }),
+				/**
+				 * Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+				 */
+				dimensions: z.record(z.string(), z.string()),
+				/**
+				 * Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+				 */
+				values: z.record(z.string(), z.number()),
+				/**
+				 * True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+				 */
+				isRemainder: z.boolean().optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Aggregated values per group over the full time range, independent of the buckets. An ungrouped count with no matches returns `summary: []`, even when `series` contains zero-filled buckets.
+	 */
+	summary: z.array(
+		z.object({
+			/**
+			 * Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+			 */
+			dimensions: z.record(z.string(), z.string()),
+			/**
+			 * Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+			 */
+			values: z.record(z.string(), z.number()),
+			/**
+			 * True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+			 */
+			isRemainder: z.boolean().optional(),
+		}),
+	),
+	/**
+	 * Pagination for summaries without `seriesSelection`. Sorting, per-group limits and percent normalization prevent cursor paging.
+	 */
+	pagination: z
+		.object({
+			/**
+			 * Whether the row limit excluded additional groups from this page.
+			 */
+			hasMore: z.boolean(),
+			/**
+			 * Opaque cursor for the next page. If `hasMore` is true and this value is null, the result is truncated and cannot be resumed.
+			 */
+			nextCursor: z.string().min(1).nullable(),
+		})
+		.optional(),
+	/**
+	 * Unique identifier for this query, used for troubleshooting.
+	 */
+	queryId: z.string().min(1),
+	/**
+	 * Information about the outputs, data sources and time range covered by the query.
+	 */
+	meta: z.object({
+		/**
+		 * Metadata for each output alias, including the unit for a metric or the inputs for a formula.
+		 */
+		outputs: z.record(
+			z.string(),
+			z.discriminatedUnion("kind", [
+				z.object({
+					kind: z.enum(["metric"]),
+					metric: z.string(),
+					aggregation: z.enum([
+						"count",
+						"sum",
+						"avg",
+						"min",
+						"max",
+						"p50",
+						"p75",
+						"p90",
+						"p95",
+						"p99",
+						"stddev",
+						"unique",
+						"singleton",
+					]),
+					per: z.enum(["second"]).optional(),
+					normalize: z.enum(["percent"]).optional(),
+					unit: z.string(),
+					source: z.object({
+						event: z.string(),
+						kind: z.enum(["raw", "aggregate"]),
+						sampled: z.literal(true).optional(),
+					}),
+				}),
+				z.object({
+					kind: z.enum(["formula"]),
+					dependsOn: z.array(z.string()),
+				}),
+			]),
+		),
+		/**
+		 * Data sources used to calculate the results. A sampled source can produce estimates.
+		 */
+		sources: z.array(
+			z.object({
+				event: z.string(),
+				kind: z.enum(["aggregate", "raw"]),
+				sampled: z.literal(true).optional(),
+				statistics: z.object({
+					elapsedMs: z.number().min(0),
+					databaseElapsedMs: z.number().min(0),
+					rowsRead: z.number().min(0),
+					bytesRead: z.number().min(0),
+				}),
+			}),
+		),
+		/**
+		 * Query duration and the number of rows and bytes read across all sources.
+		 */
+		statistics: z
+			.object({
+				elapsedMs: z.number().min(0),
+				databaseElapsedMs: z.number().min(0),
+				rowsRead: z.number().min(0),
+				bytesRead: z.number().min(0),
+			})
+			.optional(),
+		/**
+		 * IDs and names of projects identified by `projectId` or `reportingProjectId` in the result rows. Omitted if no names resolve. Grouping by `projectId` gives a project breakdown. Filtering by `scope.projectIds` alone does not.
+		 */
+		projects: z
+			.array(
+				z.object({
+					id: z.string(),
+					name: z.string(),
+				}),
+			)
+			.optional(),
+		/**
+		 * Periods within the query window excluded from the results by access restrictions.
+		 */
+		excludedIntervals: z
+			.array(
+				z.object({
+					start: z.iso.datetime({ offset: true }),
+					end: z.iso.datetime({ offset: true }),
+				}),
+			)
+			.optional(),
+		/**
+		 * Time range used to calculate the results after alignment to bucket boundaries.
+		 */
+		effectiveTimeRange: z
+			.object({
+				start: z.iso.datetime({ offset: true }),
+				end: z.iso.datetime({ offset: true }),
+			})
+			.optional(),
+	}),
+});
+
+export const queryObservabilityMetricsStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus402Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus413Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus415Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus422Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus502Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus504Schema = observabilityApiErrorResponseSchema;
+
+export const queryObservabilityMetricsStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const queryObservabilityMetricsResponseSchema = queryObservabilityMetricsStatus200Schema;
+
+export const queryObservabilityMetricsErrorSchema = z.union([
+	queryObservabilityMetricsStatus400Schema,
+	queryObservabilityMetricsStatus401Schema,
+	queryObservabilityMetricsStatus402Schema,
+	queryObservabilityMetricsStatus403Schema,
+	queryObservabilityMetricsStatus413Schema,
+	queryObservabilityMetricsStatus415Schema,
+	queryObservabilityMetricsStatus422Schema,
+	queryObservabilityMetricsStatus429Schema,
+	queryObservabilityMetricsStatus500Schema,
+	queryObservabilityMetricsStatus502Schema,
+	queryObservabilityMetricsStatus503Schema,
+	queryObservabilityMetricsStatus504Schema,
+]);
+
+/**
+ * Uncompressed UTF-8 JSON, up to 65,536 bytes.
+ */
+export const queryObservabilityMetricsBodySchema = z.strictObject({
+	/**
+	 * Duration of each time bucket in seconds, aligned to the Unix epoch. Mutually exclusive with `calendarBucket`.
+	 * @example 300
+	 */
+	bucketSeconds: z.number().min(1).max(86400).multipleOf(1).optional(),
+	/**
+	 * Groups observations into calendar intervals in a specified time zone. Incompatible with `bucketSeconds` and `per: "second"`.
+	 */
+	calendarBucket: z
+		.strictObject({
+			/**
+			 * Calendar unit that defines the bucket boundaries.
+			 */
+			unit: z.enum(["day", "month", "week", "year"]),
+			/**
+			 * Number of calendar units per bucket. Maximum: 366 days, 52 weeks, 12 months or 1 year.
+			 */
+			count: z.number().min(1).max(366).multipleOf(1),
+			/**
+			 * IANA time zone that determines local bucket boundaries.
+			 * @example 'America/New_York'
+			 */
+			timezone: z.string(),
+		})
+		.optional(),
+	/**
+	 * Dimensions that split results into a row or series per distinct combination. Unsupported dimensions may be ignored per metric, leaving nulls or totals.
+	 */
+	groupBy: z
+		.array(z.string().min(1).max(160))
+		.refine((items) => new Set(items).size === items.length, {
+			message: "Array entries must be unique",
+		})
+		.optional(),
+	/**
+	 * KQL expression that filters events for all metrics. Fields must be shared by all metrics. Values containing colons require quotes.
+	 * @example 'requestHostname:"app.example.com:443"'
+	 */
+	filter: z.string().optional(),
+	/**
+	 * Metrics to calculate, keyed by aliases used in the response. Metric and formula aliases must be unique and match `^[A-Za-z_][A-Za-z0-9_]{0,63}$`. Grouped dimensions, `timestamp`, `__series_remainder` and Object prototype names are reserved.
+	 */
+	metrics: z.pipe(
+		z.unknown().check(
+			z.refine(
+				(value) =>
+					typeof value !== "object" ||
+					value === null ||
+					Array.isArray(value) ||
+					Object.keys(value).length >= 1,
+				{ message: "Object must have at least 1 properties" },
+			),
+			z.refine(
+				(value) =>
+					typeof value !== "object" ||
+					value === null ||
+					Array.isArray(value) ||
+					Object.keys(value).length <= 30,
+				{ message: "Object must have at most 30 properties" },
+			),
+		),
+		z.record(
+			z.string(),
+			z.union([
+				z.strictObject({
+					/**
+					 * Catalog ID of the metric to aggregate.
+					 */
+					metric: z.string().min(1).max(256),
+					/**
+					 * Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+					 */
+					aggregation: z.enum([
+						"count",
+						"sum",
+						"avg",
+						"min",
+						"max",
+						"p50",
+						"p75",
+						"p90",
+						"p95",
+						"p99",
+						"stddev",
+					]),
+					/**
+					 * Converts a count or sum to a per-second rate. Incompatible with `normalize` and `calendarBucket`.
+					 */
+					per: z.enum(["second"]).optional(),
+					/**
+					 * Expresses each group as a percentage of the total, separately for each time bucket. Available for count or sum without `per`.
+					 */
+					normalize: z.enum(["percent"]).optional(),
+					/**
+					 * KQL expression that further filters events for this metric only.
+					 * @example 'httpStatus >= 500 and httpStatus < 600'
+					 */
+					filter: z.string().optional(),
+				}),
+				z.strictObject({
+					/**
+					 * Catalog ID of the metric to aggregate.
+					 */
+					metric: z.string().min(1).max(256),
+					/**
+					 * Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics).
+					 */
+					aggregation: z.enum(["unique"]),
+					/**
+					 * Fields whose combined values identify a distinct tuple, independently of `groupBy`.
+					 */
+					dimensions: z
+						.array(z.string().min(1).max(160))
+						.min(1)
+						.max(10)
+						.refine((items) => new Set(items).size === items.length, {
+							message: "Array entries must be unique",
+						}),
+					/**
+					 * KQL expression that further filters events for this metric only.
+					 * @example 'httpStatus >= 500 and httpStatus < 600'
+					 */
+					filter: z.string().optional(),
+				}),
+				z.strictObject({
+					/**
+					 * Catalog ID of the metric to aggregate.
+					 */
+					metric: z.string().min(1).max(256),
+					/**
+					 * Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics).
+					 */
+					aggregation: z.enum(["singleton"]),
+					/**
+					 * Fields whose combined values identify a distinct tuple, independently of `groupBy`.
+					 */
+					dimensions: z
+						.array(z.string().min(1).max(160))
+						.min(1)
+						.max(10)
+						.refine((items) => new Set(items).size === items.length, {
+							message: "Array entries must be unique",
+						}),
+					/**
+					 * KQL expression that further filters events for this metric only.
+					 * @example 'httpStatus >= 500 and httpStatus < 600'
+					 */
+					filter: z.string().optional(),
+				}),
+			]),
+		),
+	),
+	/**
+	 * Calculated outputs keyed by alias. Each expression combines numbers and aliases using `+`, `-`, `*`, `/` and parentheses. Missing inputs or division by zero yield null.
+	 */
+	formulas: z
+		.pipe(
+			z
+				.unknown()
+				.check(
+					z.refine(
+						(value) =>
+							typeof value !== "object" ||
+							value === null ||
+							Array.isArray(value) ||
+							Object.keys(value).length <= 10,
+						{ message: "Object must have at most 10 properties" },
+					),
+				),
+			z.record(z.string(), z.string().min(1).max(2048)),
+		)
+		.optional(),
+	/**
+	 * Metric and formula aliases to return in each row. Defaults to all aliases.
+	 */
+	outputs: z
+		.array(z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/))
+		.min(1)
+		.max(40)
+		.refine((items) => new Set(items).size === items.length, {
+			message: "Array entries must be unique",
+		})
+		.optional(),
+	/**
+	 * Maximum summary rows per page (default 1,000), not bytes scanned. Unavailable with buckets or `seriesSelection`.
+	 */
+	rowLimit: z.number().min(1).max(50000).multipleOf(1).optional(),
+	/**
+	 * Sort order for summary rows before applying row limits. Unavailable with buckets, `cursor` or `seriesSelection`.
+	 */
+	orderBy: z
+		.array(
+			z.strictObject({
+				/**
+				 * Alias whose values determine the sort order. Formula aliases are supported only without `rowLimitPerGroup`.
+				 */
+				metric: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/),
+				/**
+				 * Ascending or descending order of the summary values.
+				 */
+				direction: z.enum(["asc", "desc"]),
+			}),
+		)
+		.max(40)
+		.optional(),
+	/**
+	 * Limits sorted summary rows per group before `rowLimit`. Requires `orderBy`, one event and the same grouping across metrics.
+	 */
+	rowLimitPerGroup: z
+		.strictObject({
+			/**
+			 * Dimensions that define the groups to limit independently. Must include some but not all `groupBy` dimensions.
+			 */
+			by: z
+				.array(z.string().min(1).max(160))
+				.min(1)
+				.refine((items) => new Set(items).size === items.length, {
+					message: "Array entries must be unique",
+				}),
+			/**
+			 * Maximum rows per group.
+			 */
+			limit: z.number().min(1).max(50000).multipleOf(1),
+		})
+		.optional(),
+	/**
+	 * Selects the top or bottom groups over the full range, not per bucket. Requires one event and a shared `groupBy`. Incompatible with row limits, `orderBy` and `cursor`.
+	 */
+	seriesSelection: z
+		.strictObject({
+			/**
+			 * Maximum number of selected groups, excluding the optional remainder.
+			 */
+			limit: z.number().min(1).max(500).multipleOf(1),
+			/**
+			 * How groups are selected. Exact ranking is the default. Approximate ranking uses less memory but may select different groups and cannot include a remainder.
+			 */
+			mode: z.enum(["approximate", "exact"]).optional(),
+			/**
+			 * Combines unselected groups into one additional group marked `isRemainder`. Required for selection without a bucket.
+			 */
+			remainder: z.enum(["aggregate"]).optional(),
+			/**
+			 * Ranking criteria in priority order. Each metric alias can appear only once.
+			 */
+			rankBy: z
+				.array(
+					z.strictObject({
+						/**
+						 * Metric alias whose full-window value determines rank. Formula aliases are not supported.
+						 */
+						metric: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/),
+						/**
+						 * Descending selects the largest values first. Ascending selects the smallest.
+						 */
+						direction: z.enum(["asc", "desc"]),
+					}),
+				)
+				.min(1)
+				.max(10),
+		})
+		.optional(),
+	/**
+	 * Team and optional projects whose data the query includes.
+	 */
+	scope: z.strictObject({
+		/**
+		 * ID of the team that owns the data. Must match the `teamId` query parameter.
+		 */
+		ownerId: z.string().min(1).max(256),
+		/**
+		 * IDs of the projects included in the query. Custom metrics default to all accessible projects. Some products require a project list, such as Speed Insights, which checks Plus access per project.
+		 */
+		projectIds: z
+			.array(z.string().min(1).max(256))
+			.min(1)
+			.max(20)
+			.refine((items) => new Set(items).size === items.length, {
+				message: "Array entries must be unique",
+			})
+			.optional(),
+	}),
+	/**
+	 * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+	 */
+	timeRange: z.strictObject({
+		/**
+		 * Inclusive start, before `end`. RFC 3339 with at most millisecond precision.
+		 */
+		start: z.iso.datetime({ offset: true }),
+		/**
+		 * Exclusive end of the window. RFC 3339 with at most millisecond precision.
+		 */
+		end: z.iso.datetime({ offset: true }),
+	}),
+	/**
+	 * Opaque `pagination.nextCursor` for the next page of a grouped, single-event summary. Only `rowLimit` may change between pages.
+	 */
+	cursor: z.string().min(1).max(4096).optional(),
+});
+
+export const queryObservabilityMetricsQuerySchema = z.object({
+	teamId: queryObservabilityMetricsQueryTeamIdSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const listObservabilityMetricAttributesQueryTeamIdSchema = z.string().min(1).max(256);
+
+/**
+ * Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`).
+ */
+export const listObservabilityMetricAttributesQueryProjectIdSchema = z
+	.array(z.string().min(1).max(256))
+	.max(20)
+	.optional();
+
+/**
+ * Case-insensitive substring to match against attribute keys.
+ * @example 'plan'
+ */
+export const listObservabilityMetricAttributesQuerySearchSchema = z
+	.string()
+	.min(1)
+	.max(100)
+	.optional();
+
+/**
+ * Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows.
+ */
+export const listObservabilityMetricAttributesQueryActiveSinceSchema = z.iso
+	.datetime({ offset: true })
+	.optional();
+
+/**
+ * Maximum number of results per page.
+ * @example 5
+ */
+export const listObservabilityMetricAttributesQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(250)
+	.optional()
+	.default(100);
+
+/**
+ * Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`.
+ */
+export const listObservabilityMetricAttributesQueryCursorSchema = z
+	.string()
+	.min(1)
+	.max(4096)
+	.optional();
+
+/**
+ * Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+ * @example 'checkout.latency'
+ */
+export const listObservabilityMetricAttributesQueryMetricSchema = z.string().min(1).max(256);
+
+export const listObservabilityMetricAttributesStatus200Schema = z.object({
+	/**
+	 * Name of the custom metric.
+	 */
+	metric: z.string(),
+	/**
+	 * Attribute keys observed for the metric in the selected projects and activity window.
+	 */
+	attributes: z.array(z.string()),
+	/**
+	 * Pagination details for this page of results.
+	 */
+	pagination: z.object({
+		/**
+		 * Whether more results are available.
+		 */
+		hasMore: z.boolean(),
+		/**
+		 * Value of `cursor` for the next page, or null on the last page.
+		 */
+		nextCursor: z.string().nullable(),
+	}),
+});
+
+export const listObservabilityMetricAttributesStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus402Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus413Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus502Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus504Schema = observabilityApiErrorResponseSchema;
+
+export const listObservabilityMetricAttributesStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const listObservabilityMetricAttributesResponseSchema =
+	listObservabilityMetricAttributesStatus200Schema;
+
+export const listObservabilityMetricAttributesErrorSchema = z.union([
+	listObservabilityMetricAttributesStatus400Schema,
+	listObservabilityMetricAttributesStatus401Schema,
+	listObservabilityMetricAttributesStatus402Schema,
+	listObservabilityMetricAttributesStatus403Schema,
+	listObservabilityMetricAttributesStatus413Schema,
+	listObservabilityMetricAttributesStatus429Schema,
+	listObservabilityMetricAttributesStatus500Schema,
+	listObservabilityMetricAttributesStatus502Schema,
+	listObservabilityMetricAttributesStatus503Schema,
+	listObservabilityMetricAttributesStatus504Schema,
+]);
+
+export const listObservabilityMetricAttributesQuerySchema = z.object({
+	teamId: listObservabilityMetricAttributesQueryTeamIdSchema,
+	projectId: listObservabilityMetricAttributesQueryProjectIdSchema,
+	search: listObservabilityMetricAttributesQuerySearchSchema,
+	activeSince: listObservabilityMetricAttributesQueryActiveSinceSchema,
+	limit: listObservabilityMetricAttributesQueryLimitSchema,
+	cursor: listObservabilityMetricAttributesQueryCursorSchema,
+	metric: listObservabilityMetricAttributesQueryMetricSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getObservabilityMetricMetadataQueryTeamIdSchema = z
+	.string()
+	.regex(/^team_[A-Za-z0-9]+$/);
+
+/**
+ * Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+ */
+export const getObservabilityMetricMetadataQueryMetricSchema = z
+	.string()
+	.min(1)
+	.max(64)
+	.regex(/^[A-Za-z0-9_./-]+$/);
+
+export const getObservabilityMetricMetadataStatus200Schema = z.object({
+	/**
+	 * Team-wide metadata for the metric, or null if none is configured.
+	 */
+	metadata: z
+		.object({
+			/**
+			 * Name of the custom metric.
+			 */
+			metric: z.string(),
+			/**
+			 * Team-defined explanation of what the metric measures.
+			 */
+			description: z.string().optional(),
+			/**
+			 * Display unit for the metric.
+			 */
+			unit: z.enum([
+				"bytes",
+				"count",
+				"days",
+				"gigabyte_hour",
+				"gigabytes",
+				"hours",
+				"kilobytes",
+				"megabytes",
+				"microseconds",
+				"milliseconds",
+				"minutes",
+				"nanoseconds",
+				"percent",
+				"petabytes",
+				"seconds",
+				"terabytes",
+				"units",
+			]),
+			/**
+			 * Time the metadata was first saved.
+			 */
+			createdAt: z.string(),
+			/**
+			 * Time the metadata was last updated.
+			 */
+			updatedAt: z.string(),
+		})
+		.nullable(),
+});
+
+export const getObservabilityMetricMetadataStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const getObservabilityMetricMetadataStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const getObservabilityMetricMetadataResponseSchema =
+	getObservabilityMetricMetadataStatus200Schema;
+
+export const getObservabilityMetricMetadataErrorSchema = z.union([
+	getObservabilityMetricMetadataStatus400Schema,
+	getObservabilityMetricMetadataStatus401Schema,
+	getObservabilityMetricMetadataStatus403Schema,
+	getObservabilityMetricMetadataStatus429Schema,
+	getObservabilityMetricMetadataStatus500Schema,
+	getObservabilityMetricMetadataStatus503Schema,
+]);
+
+export const getObservabilityMetricMetadataQuerySchema = z.object({
+	teamId: getObservabilityMetricMetadataQueryTeamIdSchema,
+	metric: getObservabilityMetricMetadataQueryMetricSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const updateObservabilityMetricMetadataQueryTeamIdSchema = z
+	.string()
+	.regex(/^team_[A-Za-z0-9]+$/);
+
+/**
+ * Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+ */
+export const updateObservabilityMetricMetadataQueryMetricSchema = z
+	.string()
+	.min(1)
+	.max(64)
+	.regex(/^[A-Za-z0-9_./-]+$/);
+
+export const updateObservabilityMetricMetadataStatus200Schema = z.object({
+	/**
+	 * Team-wide metadata after the update.
+	 */
+	metadata: z.object({
+		/**
+		 * Name of the custom metric.
+		 */
+		metric: z.string(),
+		/**
+		 * Team-defined explanation of what the metric measures.
+		 */
+		description: z.string().optional(),
+		/**
+		 * Display unit for the metric.
+		 */
+		unit: z.enum([
+			"bytes",
+			"count",
+			"days",
+			"gigabyte_hour",
+			"gigabytes",
+			"hours",
+			"kilobytes",
+			"megabytes",
+			"microseconds",
+			"milliseconds",
+			"minutes",
+			"nanoseconds",
+			"percent",
+			"petabytes",
+			"seconds",
+			"terabytes",
+			"units",
+		]),
+		/**
+		 * Time the metadata was first saved.
+		 */
+		createdAt: z.string(),
+		/**
+		 * Time the metadata was last updated.
+		 */
+		updatedAt: z.string(),
+	}),
+});
+
+export const updateObservabilityMetricMetadataStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus413Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus415Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const updateObservabilityMetricMetadataStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const updateObservabilityMetricMetadataResponseSchema =
+	updateObservabilityMetricMetadataStatus200Schema;
+
+export const updateObservabilityMetricMetadataErrorSchema = z.union([
+	updateObservabilityMetricMetadataStatus400Schema,
+	updateObservabilityMetricMetadataStatus401Schema,
+	updateObservabilityMetricMetadataStatus403Schema,
+	updateObservabilityMetricMetadataStatus413Schema,
+	updateObservabilityMetricMetadataStatus415Schema,
+	updateObservabilityMetricMetadataStatus429Schema,
+	updateObservabilityMetricMetadataStatus500Schema,
+	updateObservabilityMetricMetadataStatus503Schema,
+]);
+
+/**
+ * Uncompressed UTF-8 JSON, up to 65,536 bytes.
+ */
+export const updateObservabilityMetricMetadataBodySchema = z.strictObject({
+	/**
+	 * Explanation of what the metric measures. Omitting this field clears the stored description. Text must contain 1–500 characters after trimming.
+	 */
+	description: z.string().min(1).max(500).optional(),
+	/**
+	 * Unit used to display metric values. Changing the unit does not convert existing observations.
+	 */
+	unit: z.enum([
+		"bytes",
+		"count",
+		"days",
+		"gigabyte_hour",
+		"gigabytes",
+		"hours",
+		"kilobytes",
+		"megabytes",
+		"microseconds",
+		"milliseconds",
+		"minutes",
+		"nanoseconds",
+		"percent",
+		"petabytes",
+		"seconds",
+		"terabytes",
+		"units",
+	]),
+});
+
+export const updateObservabilityMetricMetadataQuerySchema = z.object({
+	teamId: updateObservabilityMetricMetadataQueryTeamIdSchema,
+	metric: updateObservabilityMetricMetadataQueryMetricSchema,
+});
+
+/**
+ * ID of the team for this request, not its slug.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const deleteObservabilityMetricMetadataQueryTeamIdSchema = z
+	.string()
+	.regex(/^team_[A-Za-z0-9]+$/);
+
+/**
+ * Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+ */
+export const deleteObservabilityMetricMetadataQueryMetricSchema = z
+	.string()
+	.min(1)
+	.max(64)
+	.regex(/^[A-Za-z0-9_./-]+$/);
+
+export const deleteObservabilityMetricMetadataStatus200Schema = z.object({
+	/**
+	 * Whether this request removed stored metadata.
+	 */
+	deleted: z.boolean(),
+});
+
+export const deleteObservabilityMetricMetadataStatus400Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus401Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus403Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus429Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus500Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus503Schema = observabilityApiErrorResponseSchema;
+
+export const deleteObservabilityMetricMetadataStatus429HeadersSchema = z.object({
+	/**
+	 * Seconds to wait before retrying.
+	 */
+	"Retry-After": z.int().optional(),
+	/**
+	 * Request limit for this window.
+	 */
+	"X-RateLimit-Limit": z.int().optional(),
+	/**
+	 * Requests left in this window.
+	 */
+	"X-RateLimit-Remaining": z.int().optional(),
+	/**
+	 * Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset": z.int().optional(),
+});
+
+export const deleteObservabilityMetricMetadataResponseSchema =
+	deleteObservabilityMetricMetadataStatus200Schema;
+
+export const deleteObservabilityMetricMetadataErrorSchema = z.union([
+	deleteObservabilityMetricMetadataStatus400Schema,
+	deleteObservabilityMetricMetadataStatus401Schema,
+	deleteObservabilityMetricMetadataStatus403Schema,
+	deleteObservabilityMetricMetadataStatus429Schema,
+	deleteObservabilityMetricMetadataStatus500Schema,
+	deleteObservabilityMetricMetadataStatus503Schema,
+]);
+
+export const deleteObservabilityMetricMetadataQuerySchema = z.object({
+	teamId: deleteObservabilityMetricMetadataQueryTeamIdSchema,
+	metric: deleteObservabilityMetricMetadataQueryMetricSchema,
 });
 
 export const readAccessGroupPathIdOrNameSchema = z.string();
@@ -26435,6 +27742,8 @@ export const buyCreditsStatus410Schema = z.unknown();
 
 export const buyCreditsStatus500Schema = z.unknown();
 
+export const buyCreditsStatus503Schema = z.unknown();
+
 export const buyCreditsResponseSchema = buyCreditsStatus200Schema;
 
 export const buyCreditsErrorSchema = z.union([
@@ -26446,6 +27755,7 @@ export const buyCreditsErrorSchema = z.union([
 	buyCreditsStatus409Schema,
 	buyCreditsStatus410Schema,
 	buyCreditsStatus500Schema,
+	buyCreditsStatus503Schema,
 ]);
 
 export const buyCreditsBodySchema = z.object({
@@ -34279,6 +35589,7 @@ export const getDeploymentStatus200Schema = z.union([
 			framework: z
 				.enum([
 					"actix-web",
+					"adonisjs",
 					"angular",
 					"ash",
 					"astro",
@@ -34436,6 +35747,10 @@ export const getDeploymentStatus200Schema = z.union([
 								.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 								.optional(),
 							/**
+							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 */
+							architecture: z.enum(["arm64", "x86_64"]).optional(),
+							/**
 							 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 							 */
 							cores: z.number().optional(),
@@ -34470,6 +35785,10 @@ export const getDeploymentStatus200Schema = z.union([
 							 * Machine type purchased for this build.
 							 */
 							purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
+							/**
+							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 */
+							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
 							 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 							 */
@@ -38209,6 +39528,7 @@ export const createDeploymentStatus200Schema = z.union([
 			framework: z
 				.enum([
 					"actix-web",
+					"adonisjs",
 					"angular",
 					"ash",
 					"astro",
@@ -38366,6 +39686,10 @@ export const createDeploymentStatus200Schema = z.union([
 								.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 								.optional(),
 							/**
+							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 */
+							architecture: z.enum(["arm64", "x86_64"]).optional(),
+							/**
 							 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 							 */
 							cores: z.number().optional(),
@@ -38400,6 +39724,10 @@ export const createDeploymentStatus200Schema = z.union([
 							 * Machine type purchased for this build.
 							 */
 							purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
+							/**
+							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 */
+							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
 							 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 							 */
@@ -40707,6 +42035,7 @@ export const createDeploymentBodySchema = z.strictObject({
 			framework: z
 				.enum([
 					"actix-web",
+					"adonisjs",
 					"angular",
 					"ash",
 					"astro",
@@ -41922,6 +43251,7 @@ export const cancelDeploymentStatus200Schema = z.object({
 		framework: z
 			.enum([
 				"actix-web",
+				"adonisjs",
 				"angular",
 				"ash",
 				"astro",
@@ -42079,6 +43409,10 @@ export const cancelDeploymentStatus200Schema = z.object({
 							.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 							.optional(),
 						/**
+						 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+						 */
+						architecture: z.enum(["arm64", "x86_64"]).optional(),
+						/**
 						 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 						 */
 						cores: z.number().optional(),
@@ -42113,6 +43447,10 @@ export const cancelDeploymentStatus200Schema = z.object({
 						 * Machine type purchased for this build.
 						 */
 						purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
+						/**
+						 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+						 */
+						architecture: z.enum(["arm64", "x86_64"]).optional(),
 						/**
 						 * Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 						 */
@@ -45345,7 +46683,7 @@ export const buySingleDomainBodySchema = z.strictObject({
 	years: z.number(),
 	expectedPrice: z.number().min(0.01),
 	/**
-	 * The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+	 * The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
 	 */
 	contactInformation: z.strictObject({
 		/**
@@ -45407,7 +46745,11 @@ export const buySingleDomainBodySchema = z.strictObject({
 		 * A valid E.164 phone number
 		 */
 		fax: E164PhoneNumberSchema.optional(),
-		additional: z.object({}).optional(),
+		/**
+		 * TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+		 * @example {"ca":{"firstName":"Jane","lastName":"Doe","email":"jane.doe@example.com","phone":"+16135550123","address1":"123 Example Street","city":"Ottawa","state":"CA-ON","zip":"K1A 0B1","country":"CA","legal_type":"CCT","lang_pref":"EN"}}
+		 */
+		additional: z.record(z.string(), z.record(z.string(), z.string())).optional(),
 	}),
 	/**
 	 * The language code for the domain. For punycode domains, this must be provided. The list of supported language codes for a TLD can be retrieved from the [Get TLD](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-tld) endpoint.
@@ -45503,7 +46845,7 @@ export const buyDomainsBodySchema = z.strictObject({
 		)
 		.min(1),
 	/**
-	 * The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+	 * The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
 	 */
 	contactInformation: z.strictObject({
 		/**
@@ -45565,7 +46907,11 @@ export const buyDomainsBodySchema = z.strictObject({
 		 * A valid E.164 phone number
 		 */
 		fax: E164PhoneNumberSchema.optional(),
-		additional: z.object({}).optional(),
+		/**
+		 * TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+		 * @example {"ca":{"firstName":"Jane","lastName":"Doe","email":"jane.doe@example.com","phone":"+16135550123","address1":"123 Example Street","city":"Ottawa","state":"CA-ON","zip":"K1A 0B1","country":"CA","legal_type":"CCT","lang_pref":"EN"}}
+		 */
+		additional: z.record(z.string(), z.record(z.string(), z.string())).optional(),
 	}),
 });
 
@@ -47492,6 +48838,7 @@ export const getConfigurableLogDrainStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -47691,6 +49038,7 @@ export const getAllLogDrainsStatus200Schema = z.array(
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -60148,6 +61496,10 @@ export const connectIntegrationResourceToProjectBodySchema = z
 	.object({
 		projectId: z.string(),
 		/**
+		 * Custom prefix for this connection’s environment variables. For example, `MY_APP` produces `MY_APP_DATABASE_URL`. Use uppercase letters, digits and single underscores between words. Start with a letter. Omit the field or pass `null` or an empty string to keep provider defaults. If a name is reserved, retry with a different prefix on the same resource.
+		 */
+		envVarPrefix: z.string().nullish(),
+		/**
 		 * The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.
 		 */
 		envVarEnvironments: z
@@ -66688,6 +68040,7 @@ export const getMicrofrontendsGroupsStatus200Schema = z.object({
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -67524,6 +68877,11 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 			 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			 */
 			defaultResourceConfig: z.object({
+				buildMachine: z
+					.object({
+						architecture: z.enum(["arm64", "x86_64"]).optional(),
+					})
+					.optional(),
 				buildMachineElasticLastUpdated: z.number().optional(),
 				buildMachineElasticReason: z
 					.enum([
@@ -67739,6 +69097,7 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 			framework: z
 				.enum([
 					"actix-web",
+					"adonisjs",
 					"angular",
 					"ash",
 					"astro",
@@ -69766,6 +71125,11 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 			 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			 */
 			resourceConfig: z.object({
+				buildMachine: z
+					.object({
+						architecture: z.enum(["arm64", "x86_64"]).optional(),
+					})
+					.optional(),
 				buildMachineElasticLastUpdated: z.number().optional(),
 				buildMachineElasticReason: z
 					.enum([
@@ -70114,6 +71478,7 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						framework: z
 							.enum([
 								"actix-web",
+								"adonisjs",
 								"angular",
 								"ash",
 								"astro",
@@ -71097,6 +72462,18 @@ export const updateObservabilityConfigurationProjectQuerySchema = z.object({
 	slug: updateObservabilityConfigurationProjectQuerySlugSchema,
 });
 
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const createObservabilityQueryQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const createObservabilityQueryQuerySlugSchema = z.string().optional();
+
 export const createObservabilityQueryStatus200Schema = z.object({});
 
 export const createObservabilityQueryStatus400Schema = z.unknown();
@@ -71190,6 +72567,23 @@ export const createObservabilityQueryBodySchema = z
 	})
 	.optional();
 
+export const createObservabilityQueryQuerySchema = z.object({
+	teamId: createObservabilityQueryQueryTeamIdSchema,
+	slug: createObservabilityQueryQuerySlugSchema,
+});
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getObservabilitySchemaQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getObservabilitySchemaQuerySlugSchema = z.string().optional();
+
 export const getObservabilitySchemaStatus200Schema = z.object({
 	metrics: z.array(
 		z.object({
@@ -71219,7 +72613,24 @@ export const getObservabilitySchemaErrorSchema = z.union([
 	getObservabilitySchemaStatus410Schema,
 ]);
 
+export const getObservabilitySchemaQuerySchema = z.object({
+	teamId: getObservabilitySchemaQueryTeamIdSchema,
+	slug: getObservabilitySchemaQuerySlugSchema,
+});
+
 export const getObservabilitySchemaByMetricIdPathMetricIdSchema = z.string();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getObservabilitySchemaByMetricIdQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getObservabilitySchemaByMetricIdQuerySlugSchema = z.string().optional();
 
 export const getObservabilitySchemaByMetricIdStatus200Schema = z.array(
 	z.object({
@@ -71261,6 +72672,11 @@ export const getObservabilitySchemaByMetricIdErrorSchema = z.union([
 
 export const getObservabilitySchemaByMetricIdPathSchema = z.object({
 	metricId: getObservabilitySchemaByMetricIdPathMetricIdSchema,
+});
+
+export const getObservabilitySchemaByMetricIdQuerySchema = z.object({
+	teamId: getObservabilitySchemaByMetricIdQueryTeamIdSchema,
+	slug: getObservabilitySchemaByMetricIdQuerySlugSchema,
 });
 
 /**
@@ -75159,6 +76575,7 @@ export const getProjectsStatus200Schema = z.union([
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -75720,6 +77137,11 @@ export const getProjectsStatus200Schema = z.union([
 				 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 				 */
 				resourceConfig: z.object({
+					buildMachine: z
+						.object({
+							architecture: z.enum(["arm64", "x86_64"]).optional(),
+						})
+						.optional(),
 					buildMachineElasticLastUpdated: z.number().optional(),
 					buildMachineElasticReason: z
 						.enum([
@@ -76794,6 +78216,7 @@ export const getProjectsStatus200Schema = z.union([
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -77355,6 +78778,11 @@ export const getProjectsStatus200Schema = z.union([
 					 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 					 */
 					resourceConfig: z.object({
+						buildMachine: z
+							.object({
+								architecture: z.enum(["arm64", "x86_64"]).optional(),
+							})
+							.optional(),
 						buildMachineElasticLastUpdated: z.number().optional(),
 						buildMachineElasticReason: z
 							.enum([
@@ -78427,6 +79855,11 @@ export const getProjectsStatus200Schema = z.union([
 					 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 					 */
 					defaultResourceConfig: z.object({
+						buildMachine: z
+							.object({
+								architecture: z.enum(["arm64", "x86_64"]).optional(),
+							})
+							.optional(),
 						buildMachineElasticLastUpdated: z.number().optional(),
 						buildMachineElasticReason: z
 							.enum([
@@ -78778,6 +80211,7 @@ export const getProjectsStatus200Schema = z.union([
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -80811,6 +82245,11 @@ export const getProjectsStatus200Schema = z.union([
 					 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 					 */
 					resourceConfig: z.object({
+						buildMachine: z
+							.object({
+								architecture: z.enum(["arm64", "x86_64"]).optional(),
+							})
+							.optional(),
 						buildMachineElasticLastUpdated: z.number().optional(),
 						buildMachineElasticReason: z
 							.enum([
@@ -81165,6 +82604,7 @@ export const getProjectsStatus200Schema = z.union([
 								framework: z
 									.enum([
 										"actix-web",
+										"adonisjs",
 										"angular",
 										"ash",
 										"astro",
@@ -82148,6 +83588,11 @@ export const createProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -82493,6 +83938,7 @@ export const createProjectStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -84516,6 +85962,11 @@ export const createProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -84864,6 +86315,7 @@ export const createProjectStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -85326,6 +86778,8 @@ export const createProjectStatus500Schema = z.unknown();
 
 export const createProjectStatus502Schema = z.unknown();
 
+export const createProjectStatus503Schema = z.unknown();
+
 export const createProjectResponseSchema = createProjectStatus200Schema;
 
 export const createProjectErrorSchema = z.union([
@@ -85340,6 +86794,7 @@ export const createProjectErrorSchema = z.union([
 	createProjectStatus429Schema,
 	createProjectStatus500Schema,
 	createProjectStatus502Schema,
+	createProjectStatus503Schema,
 ]);
 
 export const createProjectBodySchema = z
@@ -85418,6 +86873,7 @@ export const createProjectBodySchema = z
 		framework: z
 			.enum([
 				"actix-web",
+				"adonisjs",
 				"angular",
 				"ash",
 				"astro",
@@ -85708,6 +87164,11 @@ export const createProjectBodySchema = z
 					})
 					.optional(),
 				enableFunctionsBeta: z.boolean().optional(),
+				buildMachine: z
+					.strictObject({
+						architecture: z.enum(["arm64", "x86_64"]).optional(),
+					})
+					.optional(),
 			})
 			.optional(),
 	})
@@ -86245,6 +87706,11 @@ export const getProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -86590,6 +88056,7 @@ export const getProjectStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -88634,6 +90101,11 @@ export const getProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -88982,6 +90454,7 @@ export const getProjectStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -89856,6 +91329,11 @@ export const updateProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -90201,6 +91679,7 @@ export const updateProjectStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -92224,6 +93703,11 @@ export const updateProjectStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -92572,6 +94056,7 @@ export const updateProjectStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -93074,6 +94559,7 @@ export const updateProjectBodySchema = z.strictObject({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -93242,6 +94728,11 @@ export const updateProjectBodySchema = z.strictObject({
 				.optional(),
 			isNSNBDisabled: z.boolean().optional(),
 			enableFunctionsBeta: z.boolean().optional(),
+			buildMachine: z
+				.strictObject({
+					architecture: z.enum(["arm64", "x86_64"]).optional(),
+				})
+				.optional(),
 		})
 		.optional(),
 	/**
@@ -93558,7 +95049,8 @@ export const updateProjectBodySchema = z.strictObject({
 		})
 		.nullish(),
 	/**
-	 * Deployment Protection Trusted Sources
+	 * Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.
+	 * @deprecated
 	 */
 	trustedSources: z
 		.strictObject({
@@ -94358,6 +95850,11 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -94703,6 +96200,7 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -96726,6 +98224,11 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -97074,6 +98577,7 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -97954,6 +99458,11 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -98299,6 +99808,7 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -100322,6 +101832,11 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -100670,6 +102185,7 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -107604,6 +109120,471 @@ export const updateProjectProtectionBypassQuerySchema = z.object({
 	slug: updateProjectProtectionBypassQuerySlugSchema,
 });
 
+/**
+ * The unique project identifier or the project name
+ */
+export const getProjectTrustedSourcesPathIdOrNameSchema = z.string();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getProjectTrustedSourcesQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getProjectTrustedSourcesQuerySlugSchema = z.string().optional();
+
+export const getProjectTrustedSourcesStatus200Schema = z.object({
+	trustedSources: z
+		.object({
+			/**
+			 * Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+			 */
+			enableVercelCiSameRepository: z.union([z.literal(false), z.literal(true)]).optional(),
+			oidcProviders: z
+				.record(
+					z.string(),
+					z.array(
+						z.object({
+							to: z.union([
+								z.strictObject({
+									preset: z.enum(["all-custom"]).optional(),
+									/**
+									 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: z.array(z.string()),
+								}),
+								z.strictObject({
+									preset: z.enum(["all-custom"]),
+									/**
+									 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: z.array(z.string()).optional(),
+								}),
+							]),
+							claims: z.record(z.string(), z.array(z.string())),
+							label: z.string().optional(),
+						}),
+					),
+				)
+				.optional(),
+			projects: z
+				.record(
+					z.string(),
+					z.object({
+						/**
+						 * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+						 */
+						customAllow: z
+							.array(
+								z.object({
+									from: z.union([
+										z.strictObject({
+											preset: z.enum(["all-custom"]).optional(),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()),
+										}),
+										z.strictObject({
+											preset: z.enum(["all-custom"]),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()).optional(),
+										}),
+									]),
+									to: z.union([
+										z.strictObject({
+											preset: z.enum(["all-custom"]).optional(),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()),
+										}),
+										z.strictObject({
+											preset: z.enum(["all-custom"]),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()).optional(),
+										}),
+									]),
+								}),
+							)
+							.optional(),
+						label: z.string().optional(),
+					}),
+				)
+				.optional(),
+		})
+		.nullable(),
+});
+
+export const getProjectTrustedSourcesStatus400Schema = z.unknown();
+
+export const getProjectTrustedSourcesStatus401Schema = z.unknown();
+
+export const getProjectTrustedSourcesStatus403Schema = z.unknown();
+
+export const getProjectTrustedSourcesStatus404Schema = z.unknown();
+
+export const getProjectTrustedSourcesStatus410Schema = z.unknown();
+
+export const getProjectTrustedSourcesResponseSchema = getProjectTrustedSourcesStatus200Schema;
+
+export const getProjectTrustedSourcesErrorSchema = z.union([
+	getProjectTrustedSourcesStatus400Schema,
+	getProjectTrustedSourcesStatus401Schema,
+	getProjectTrustedSourcesStatus403Schema,
+	getProjectTrustedSourcesStatus404Schema,
+	getProjectTrustedSourcesStatus410Schema,
+]);
+
+export const getProjectTrustedSourcesPathSchema = z.object({
+	idOrName: getProjectTrustedSourcesPathIdOrNameSchema,
+});
+
+export const getProjectTrustedSourcesQuerySchema = z.object({
+	teamId: getProjectTrustedSourcesQueryTeamIdSchema,
+	slug: getProjectTrustedSourcesQuerySlugSchema,
+});
+
+/**
+ * The unique project identifier or the project name
+ */
+export const updateProjectTrustedSourcesPathIdOrNameSchema = z.string();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const updateProjectTrustedSourcesQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const updateProjectTrustedSourcesQuerySlugSchema = z.string().optional();
+
+export const updateProjectTrustedSourcesStatus200Schema = z.object({
+	trustedSources: z
+		.object({
+			/**
+			 * Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+			 */
+			enableVercelCiSameRepository: z.union([z.literal(false), z.literal(true)]).optional(),
+			oidcProviders: z
+				.record(
+					z.string(),
+					z.array(
+						z.object({
+							to: z.union([
+								z.strictObject({
+									preset: z.enum(["all-custom"]).optional(),
+									/**
+									 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: z.array(z.string()),
+								}),
+								z.strictObject({
+									preset: z.enum(["all-custom"]),
+									/**
+									 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: z.array(z.string()).optional(),
+								}),
+							]),
+							claims: z.record(z.string(), z.array(z.string())),
+							label: z.string().optional(),
+						}),
+					),
+				)
+				.optional(),
+			projects: z
+				.record(
+					z.string(),
+					z.object({
+						/**
+						 * Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+						 */
+						customAllow: z
+							.array(
+								z.object({
+									from: z.union([
+										z.strictObject({
+											preset: z.enum(["all-custom"]).optional(),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()),
+										}),
+										z.strictObject({
+											preset: z.enum(["all-custom"]),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()).optional(),
+										}),
+									]),
+									to: z.union([
+										z.strictObject({
+											preset: z.enum(["all-custom"]).optional(),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()),
+										}),
+										z.strictObject({
+											preset: z.enum(["all-custom"]),
+											/**
+											 * System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+											 */
+											slugs: z.array(z.string()).optional(),
+										}),
+									]),
+								}),
+							)
+							.optional(),
+						label: z.string().optional(),
+					}),
+				)
+				.optional(),
+		})
+		.nullable(),
+});
+
+export const updateProjectTrustedSourcesStatus400Schema = z.unknown();
+
+export const updateProjectTrustedSourcesStatus401Schema = z.unknown();
+
+export const updateProjectTrustedSourcesStatus403Schema = z.unknown();
+
+export const updateProjectTrustedSourcesStatus404Schema = z.unknown();
+
+export const updateProjectTrustedSourcesStatus409Schema = z.unknown();
+
+export const updateProjectTrustedSourcesStatus410Schema = z.unknown();
+
+export const updateProjectTrustedSourcesResponseSchema = updateProjectTrustedSourcesStatus200Schema;
+
+export const updateProjectTrustedSourcesErrorSchema = z.union([
+	updateProjectTrustedSourcesStatus400Schema,
+	updateProjectTrustedSourcesStatus401Schema,
+	updateProjectTrustedSourcesStatus403Schema,
+	updateProjectTrustedSourcesStatus404Schema,
+	updateProjectTrustedSourcesStatus409Schema,
+	updateProjectTrustedSourcesStatus410Schema,
+]);
+
+export const updateProjectTrustedSourcesBodySchema = z
+	.strictObject({
+		/**
+		 * Deployment Protection Trusted Sources
+		 */
+		trustedSources: z
+			.strictObject({
+				/**
+				 * Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable.
+				 */
+				enableVercelCiSameRepository: z.boolean().optional(),
+				projects: z
+					.pipe(
+						z
+							.unknown()
+							.check(
+								z.refine(
+									(value) =>
+										typeof value !== "object" ||
+										value === null ||
+										Array.isArray(value) ||
+										Object.keys(value).length <= 100,
+									{ message: "Object must have at most 100 properties" },
+								),
+							),
+						z.record(
+							z.string(),
+							z.strictObject({
+								/**
+								 * The label or description of the trusted source
+								 */
+								label: z.string().max(100).optional(),
+								/**
+								 * Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project.
+								 */
+								customAllow: z
+									.array(
+										z.strictObject({
+											/**
+											 * A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+											 */
+											to: z
+												.union([
+													z.object({
+														slugs: z
+															.array(z.string().max(64))
+															.min(1)
+															.max(10)
+															.refine((items) => new Set(items).size === items.length, {
+																message: "Array entries must be unique",
+															}),
+													}),
+													z.object({
+														preset: z.enum(["all-custom"]),
+													}),
+												])
+												.and(
+													z.strictObject({
+														slugs: z
+															.array(z.string().max(64))
+															.min(1)
+															.max(10)
+															.refine((items) => new Set(items).size === items.length, {
+																message: "Array entries must be unique",
+															})
+															.optional(),
+														preset: z.enum(["all-custom"]).optional(),
+													}),
+												),
+											/**
+											 * A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+											 */
+											from: z
+												.union([
+													z.object({
+														slugs: z
+															.array(z.string().max(64))
+															.min(1)
+															.max(10)
+															.refine((items) => new Set(items).size === items.length, {
+																message: "Array entries must be unique",
+															}),
+													}),
+													z.object({
+														preset: z.enum(["all-custom"]),
+													}),
+												])
+												.and(
+													z.strictObject({
+														slugs: z
+															.array(z.string().max(64))
+															.min(1)
+															.max(10)
+															.refine((items) => new Set(items).size === items.length, {
+																message: "Array entries must be unique",
+															})
+															.optional(),
+														preset: z.enum(["all-custom"]).optional(),
+													}),
+												),
+										}),
+									)
+									.min(0)
+									.max(20)
+									.optional(),
+							}),
+						),
+					)
+					.optional(),
+				oidcProviders: z
+					.pipe(
+						z
+							.unknown()
+							.check(
+								z.refine(
+									(value) =>
+										typeof value !== "object" ||
+										value === null ||
+										Array.isArray(value) ||
+										Object.keys(value).length <= 50,
+									{ message: "Object must have at most 50 properties" },
+								),
+							),
+						z.record(
+							z.string(),
+							z
+								.array(
+									z.strictObject({
+										/**
+										 * The label or description of the trusted source
+										 */
+										label: z.string().max(100).optional(),
+										/**
+										 * A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+										 */
+										to: z
+											.union([
+												z.object({
+													slugs: z
+														.array(z.string().max(64))
+														.min(1)
+														.max(10)
+														.refine((items) => new Set(items).size === items.length, {
+															message: "Array entries must be unique",
+														}),
+												}),
+												z.object({
+													preset: z.enum(["all-custom"]),
+												}),
+											])
+											.and(
+												z.strictObject({
+													slugs: z
+														.array(z.string().max(64))
+														.min(1)
+														.max(10)
+														.refine((items) => new Set(items).size === items.length, {
+															message: "Array entries must be unique",
+														})
+														.optional(),
+													preset: z.enum(["all-custom"]).optional(),
+												}),
+											),
+										claims: z.pipe(
+											z.unknown().check(
+												z.refine(
+													(value) =>
+														typeof value !== "object" ||
+														value === null ||
+														Array.isArray(value) ||
+														Object.keys(value).length >= 1,
+													{ message: "Object must have at least 1 properties" },
+												),
+												z.refine(
+													(value) =>
+														typeof value !== "object" ||
+														value === null ||
+														Array.isArray(value) ||
+														Object.keys(value).length <= 20,
+													{ message: "Object must have at most 20 properties" },
+												),
+											),
+											z.record(z.string(), z.array(z.string().max(256)).min(1).max(20)),
+										),
+									}),
+								)
+								.min(1)
+								.max(10),
+						),
+					)
+					.optional(),
+			})
+			.nullable(),
+	})
+	.optional();
+
+export const updateProjectTrustedSourcesPathSchema = z.object({
+	idOrName: updateProjectTrustedSourcesPathIdOrNameSchema,
+});
+
+export const updateProjectTrustedSourcesQuerySchema = z.object({
+	teamId: updateProjectTrustedSourcesQueryTeamIdSchema,
+	slug: updateProjectTrustedSourcesQuerySlugSchema,
+});
+
 export const requestRollbackPathProjectIdSchema = z.string();
 
 /**
@@ -108132,6 +110113,11 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -108477,6 +110463,7 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 	framework: z
 		.enum([
 			"actix-web",
+			"adonisjs",
 			"angular",
 			"ash",
 			"astro",
@@ -110500,6 +112487,11 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 	 * Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: z.object({
+		buildMachine: z
+			.object({
+				architecture: z.enum(["arm64", "x86_64"]).optional(),
+			})
+			.optional(),
 		buildMachineElasticLastUpdated: z.number().optional(),
 		buildMachineElasticReason: z
 			.enum([
@@ -110848,6 +112840,7 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -133215,7 +135208,7 @@ export const getStorageStoresByIdQuerySlugSchema = z.string().optional();
 
 export const getStorageStoresByIdStatus200Schema = z.object({
 	/**
-	 * The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+	 * The requested store.
 	 */
 	store: z.object({
 		projectFilter: z
@@ -133248,6 +135241,7 @@ export const getStorageStoresByIdStatus200Schema = z.object({
 				framework: z
 					.enum([
 						"actix-web",
+						"adonisjs",
 						"angular",
 						"ash",
 						"astro",
@@ -133404,7 +135398,7 @@ export const createStorageStoresBlobQuerySlugSchema = z.string().optional();
 
 export const createStorageStoresBlobStatus200Schema = z.object({
 	/**
-	 * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+	 * The newly created Blob store.
 	 */
 	store: z
 		.object({
@@ -133441,6 +135435,7 @@ export const createStorageStoresBlobStatus200Schema = z.object({
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -133618,6 +135613,9 @@ export const createStorageStoresBlobErrorSchema = z.union([
 
 export const createStorageStoresBlobBodySchema = z
 	.object({
+		/**
+		 * Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case.
+		 */
 		name: z.string().max(70),
 		region: z
 			.enum([
@@ -133754,6 +135752,7 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",
@@ -144041,6 +146040,7 @@ export const getWebhooksStatus200Schema = z.union([
 						framework: z
 							.enum([
 								"actix-web",
+								"adonisjs",
 								"angular",
 								"ash",
 								"astro",
@@ -146582,6 +148582,7 @@ export const getDeploymentsStatus200Schema = z.object({
 					framework: z
 						.enum([
 							"actix-web",
+							"adonisjs",
 							"angular",
 							"ash",
 							"astro",

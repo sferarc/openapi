@@ -204,6 +204,159 @@ export type PerimeterVersion = {
 	version: number;
 };
 
+export const observabilityApiErrorResponseErrorCodeEnum = {
+	authorization_unavailable: "authorization_unavailable",
+	forbidden: "forbidden",
+	internal_error: "internal_error",
+	invalid_request: "invalid_request",
+	ip_addresses_hidden: "ip_addresses_hidden",
+	payload_too_large: "payload_too_large",
+	payment_required: "payment_required",
+	query_concurrency_limit: "query_concurrency_limit",
+	query_failed: "query_failed",
+	query_timeout: "query_timeout",
+	rate_limited: "rate_limited",
+	result_too_large: "result_too_large",
+	service_not_configured: "service_not_configured",
+	service_unavailable: "service_unavailable",
+	unauthorized: "unauthorized",
+	unsupported_media_type: "unsupported_media_type",
+	unsupported_query: "unsupported_query",
+} as const;
+
+export type ObservabilityApiErrorResponseErrorCodeEnumKey =
+	(typeof observabilityApiErrorResponseErrorCodeEnum)[keyof typeof observabilityApiErrorResponseErrorCodeEnum];
+
+export const observabilityApiErrorResponseErrorReasonEnum = {
+	observability_plus_required: "observability_plus_required",
+	priority_project_required: "priority_project_required",
+	query_bytes_limit: "query_bytes_limit",
+	request_rate_limit: "request_rate_limit",
+	timeout: "timeout",
+} as const;
+
+export type ObservabilityApiErrorResponseErrorReasonEnumKey =
+	(typeof observabilityApiErrorResponseErrorReasonEnum)[keyof typeof observabilityApiErrorResponseErrorReasonEnum];
+
+export const aggregationEnum = {
+	count: "count",
+	sum: "sum",
+	avg: "avg",
+	min: "min",
+	max: "max",
+	p50: "p50",
+	p75: "p75",
+	p90: "p90",
+	p95: "p95",
+	p99: "p99",
+	stddev: "stddev",
+	unique: "unique",
+	singleton: "singleton",
+} as const;
+
+export type AggregationEnumKey = (typeof aggregationEnum)[keyof typeof aggregationEnum];
+
+export const kindEnum2 = {
+	raw: "raw",
+	aggregate: "aggregate",
+} as const;
+
+export type KindEnum2Key = (typeof kindEnum2)[keyof typeof kindEnum2];
+
+export const observabilityApiErrorResponseMetaSourcesKindEnum = {
+	aggregate: "aggregate",
+	raw: "raw",
+} as const;
+
+export type ObservabilityApiErrorResponseMetaSourcesKindEnumKey =
+	(typeof observabilityApiErrorResponseMetaSourcesKindEnum)[keyof typeof observabilityApiErrorResponseMetaSourcesKindEnum];
+
+export const observabilityApiErrorResponseMetaTimeoutSourceKindEnum = {
+	aggregate: "aggregate",
+	raw: "raw",
+} as const;
+
+export type ObservabilityApiErrorResponseMetaTimeoutSourceKindEnumKey =
+	(typeof observabilityApiErrorResponseMetaTimeoutSourceKindEnum)[keyof typeof observabilityApiErrorResponseMetaTimeoutSourceKindEnum];
+
+export const observabilityApiErrorResponseMetaTimeoutResultKindEnum = {
+	data: "data",
+	"data+summary": "data+summary",
+	summary: "summary",
+} as const;
+
+export type ObservabilityApiErrorResponseMetaTimeoutResultKindEnumKey =
+	(typeof observabilityApiErrorResponseMetaTimeoutResultKindEnum)[keyof typeof observabilityApiErrorResponseMetaTimeoutResultKindEnum];
+
+export type ObservabilityApiErrorResponse = {
+	error: {
+		code: ObservabilityApiErrorResponseErrorCodeEnumKey;
+		message: string;
+		reason?: ObservabilityApiErrorResponseErrorReasonEnumKey | undefined;
+		/**
+		 * Format: `date-time`
+		 */
+		availableFrom?: string | undefined;
+		limit?:
+			| {
+					total: number;
+					remaining: number;
+					reset: number;
+			  }
+			| undefined;
+		issues?:
+			| {
+					path: string;
+					message: string;
+			  }[]
+			| undefined;
+		queryId?: string | undefined;
+	};
+	meta?:
+		| {
+				outputs: {
+					[key: string]:
+						| {
+								kind: "metric";
+								metric: string;
+								aggregation: AggregationEnumKey;
+								per?: "second" | undefined;
+								normalize?: "percent" | undefined;
+								unit: string;
+								source: {
+									event: string;
+									kind: KindEnum2Key;
+									sampled?: true | undefined;
+								};
+						  }
+						| {
+								kind: "formula";
+								dependsOn: string[];
+						  };
+				};
+				sources: {
+					event: string;
+					kind: ObservabilityApiErrorResponseMetaSourcesKindEnumKey;
+					sampled?: true | undefined;
+				}[];
+				statistics: {
+					elapsedMs: number;
+				};
+				timeout?:
+					| {
+							queryId: string;
+							source: {
+								event: string;
+								kind: ObservabilityApiErrorResponseMetaTimeoutSourceKindEnumKey;
+								sampled?: true | undefined;
+							};
+							resultKind: ObservabilityApiErrorResponseMetaTimeoutResultKindEnumKey;
+					  }
+					| undefined;
+		  }
+		| undefined;
+};
+
 export type AiGatewayEvaluationFallbackCondition =
 	| {
 			confidenceBelow: number;
@@ -5659,6 +5812,22 @@ export const userEventPayloadActionEnum8 = {
 export type UserEventPayloadActionEnum8Key =
 	(typeof userEventPayloadActionEnum8)[keyof typeof userEventPayloadActionEnum8];
 
+export const userEventPayloadNextArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UserEventPayloadNextArchitectureEnumKey =
+	(typeof userEventPayloadNextArchitectureEnum)[keyof typeof userEventPayloadNextArchitectureEnum];
+
+export const userEventPayloadPreviousArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UserEventPayloadPreviousArchitectureEnumKey =
+	(typeof userEventPayloadPreviousArchitectureEnum)[keyof typeof userEventPayloadPreviousArchitectureEnum];
+
 export const userEventPayloadWidgetEnum = {
 	alert: "alert",
 	"analytics-online": "analytics-online",
@@ -7912,6 +8081,7 @@ export type UserEventPayloadDataPlanSlugEnum2Key =
 	(typeof userEventPayloadDataPlanSlugEnum2)[keyof typeof userEventPayloadDataPlanSlugEnum2];
 
 export const userEventPayloadDataPlanSlugEnum3 = {
+	hobby: "hobby",
 	pro: "pro",
 	v0_business: "v0_business",
 	v0_teams: "v0_teams",
@@ -8008,7 +8178,6 @@ export type RoleEnum3Key = (typeof roleEnum3)[keyof typeof roleEnum3];
 export const userEventPayloadBudgetScopeEnum = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8036,7 +8205,6 @@ export type UserEventPayloadReasonCodeEnum2Key =
 export const userEventPayloadBudgetScopeEnum2 = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8047,7 +8215,6 @@ export type UserEventPayloadBudgetScopeEnum2Key =
 export const userEventPayloadBudgetScopeEnum3 = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8058,7 +8225,6 @@ export type UserEventPayloadBudgetScopeEnum3Key =
 export const userEventPayloadBudgetBudgetItemScopeEnum = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8069,7 +8235,6 @@ export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
 export const userEventPayloadBudgetScopeEnum4 = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8080,7 +8245,6 @@ export type UserEventPayloadBudgetScopeEnum4Key =
 export const userEventPayloadBudgetScopeEnum5 = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8091,7 +8255,6 @@ export type UserEventPayloadBudgetScopeEnum5Key =
 export const userEventPayloadBudgetScopeEnum6 = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8102,7 +8265,6 @@ export type UserEventPayloadBudgetScopeEnum6Key =
 export const userEventPayloadPrevBudgetScopeEnum = {
 	organization: "organization",
 	product: "product",
-	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8614,6 +8776,7 @@ export const userEventTypeEnum = {
 	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-investigation-requested": "alert-group-investigation-requested",
 	"alert-group-mute-updated": "alert-group-mute-updated",
 	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
@@ -9056,6 +9219,7 @@ export const userEventTypeEnum = {
 	"project-build-command-updated": "project-build-command-updated",
 	"project-build-logs-and-source-protection-updated":
 		"project-build-logs-and-source-protection-updated",
+	"project-build-machine-architecture-updated": "project-build-machine-architecture-updated",
 	"project-build-machine-updated": "project-build-machine-updated",
 	"project-card-widget-preference-updated": "project-card-widget-preference-updated",
 	"project-client-cert-delete": "project-client-cert-delete",
@@ -11224,6 +11388,7 @@ export type UserEvent = {
 						id?: string | undefined;
 						ipAddress?: string | undefined;
 						key?: string | undefined;
+						keys?: string[] | undefined;
 						projectId?: string | undefined;
 						projectName?: string | undefined;
 						source?: string | undefined;
@@ -11237,6 +11402,7 @@ export type UserEvent = {
 						id?: string | undefined;
 						ipAddress?: string | undefined;
 						key?: string | undefined;
+						keys?: string[] | undefined;
 						projectId?: string | undefined;
 						projectName?: string | undefined;
 						source?: string | undefined;
@@ -11273,6 +11439,7 @@ export type UserEvent = {
 						id?: string | undefined;
 						ipAddress?: string | undefined;
 						key?: string | undefined;
+						keys?: string[] | undefined;
 						projectId?: string | undefined;
 						projectName?: string | undefined;
 						source?: string | undefined;
@@ -12192,6 +12359,12 @@ export type UserEvent = {
 						projectId: string;
 						projectName: string;
 						sourceFilesOutsideRootDirectory: false | true;
+				  }
+				| {
+						nextArchitecture: UserEventPayloadNextArchitectureEnumKey;
+						previousArchitecture: UserEventPayloadPreviousArchitectureEnumKey;
+						projectId: string;
+						projectName: string;
 				  }
 				| {
 						/**
@@ -16118,7 +16291,7 @@ export type UserEvent = {
 						budgetId: string;
 						budgetScope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
 						/**
-						 * @description The budget's product group slug.
+						 * @description The budget's product id, such as `prod_…` or `workflow`.
 						 */
 						budgetScopeId?: string | undefined;
 						/**
@@ -16141,7 +16314,7 @@ export type UserEvent = {
 						budgetId: string;
 						budgetScope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
 						/**
-						 * @description The budget's product id or product group slug.
+						 * @description The budget's product id, such as `prod_…` or `workflow`.
 						 */
 						budgetScopeId?: string | undefined;
 						/**
@@ -16186,7 +16359,7 @@ export type UserEvent = {
 								 */
 								scope?: UserEventPayloadBudgetBudgetItemScopeEnumKey | undefined;
 								/**
-								 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+								 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 								 */
 								scopeId?: string | undefined;
 								/**
@@ -16242,7 +16415,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -16302,7 +16475,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum5Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -16361,7 +16534,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum6Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -16410,7 +16583,7 @@ export type UserEvent = {
 									 */
 									scope?: UserEventPayloadPrevBudgetScopeEnumKey | undefined;
 									/**
-									 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
+									 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 									 */
 									scopeId?: string | undefined;
 									/**
@@ -16536,6 +16709,10 @@ export type UserEvent = {
 								  }[]
 								| undefined;
 						};
+				  }
+				| {
+						groupId: string;
+						projectId: string;
 				  }
 				| {
 						alertType: string;
@@ -17868,6 +18045,7 @@ export const listEventTypeNameEnum = {
 	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-investigation-requested": "alert-group-investigation-requested",
 	"alert-group-mute-updated": "alert-group-mute-updated",
 	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
@@ -18310,6 +18488,7 @@ export const listEventTypeNameEnum = {
 	"project-build-command-updated": "project-build-command-updated",
 	"project-build-logs-and-source-protection-updated":
 		"project-build-logs-and-source-protection-updated",
+	"project-build-machine-architecture-updated": "project-build-machine-architecture-updated",
 	"project-build-machine-updated": "project-build-machine-updated",
 	"project-card-widget-preference-updated": "project-card-widget-preference-updated",
 	"project-client-cert-delete": "project-client-cert-delete",
@@ -18808,6 +18987,7 @@ export const listEventTypeReplacedByEnum = {
 	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-investigation-requested": "alert-group-investigation-requested",
 	"alert-group-mute-updated": "alert-group-mute-updated",
 	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
@@ -19250,6 +19430,7 @@ export const listEventTypeReplacedByEnum = {
 	"project-build-command-updated": "project-build-command-updated",
 	"project-build-logs-and-source-protection-updated":
 		"project-build-logs-and-source-protection-updated",
+	"project-build-machine-architecture-updated": "project-build-machine-architecture-updated",
 	"project-build-machine-updated": "project-build-machine-updated",
 	"project-card-widget-preference-updated": "project-card-widget-preference-updated",
 	"project-client-cert-delete": "project-client-cert-delete",
@@ -24756,6 +24937,1272 @@ export type GetPerimeterVersionResponses = {
  * @description Union of all possible responses
  */
 export type GetPerimeterVersionResponse = GetPerimeterVersionStatus200;
+
+export const listObservabilityMetricsKindEnum = {
+	all: "all",
+	system: "system",
+	custom: "custom",
+} as const;
+
+export type ListObservabilityMetricsKindEnumKey =
+	(typeof listObservabilityMetricsKindEnum)[keyof typeof listObservabilityMetricsKindEnum];
+
+export type ListObservabilityMetricsQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @minLength 1
+	 * @maxLength 256
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+	/**
+	 * @description Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`).
+	 */
+	projectId?: string[] | undefined;
+	/**
+	 * @description Case-insensitive substring of the metric ID, not its description.
+	 * @minLength 1
+	 * @maxLength 100
+	 * @example vercel.cdn_request.count
+	 */
+	search?: string | undefined;
+	/**
+	 * @description Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows.
+	 *
+	 * Format: `date-time`
+	 */
+	activeSince?: string | undefined;
+	/**
+	 * @description Maximum number of results per page.
+	 * @minimum 1
+	 * @maximum 250
+	 * @default 250
+	 * @example 5
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`.
+	 * @minLength 1
+	 * @maxLength 4096
+	 */
+	cursor?: string | undefined;
+	/**
+	 * @description Type of metrics to list. The default `all` includes both system and recently observed custom metrics. `system` skips custom metric discovery.
+	 * @default 'all'
+	 * @example system
+	 */
+	kind?: ListObservabilityMetricsKindEnumKey | undefined;
+};
+
+export const listObservabilityMetricsStatus200MetricsKindEnum = {
+	custom: "custom",
+	system: "system",
+} as const;
+
+export type ListObservabilityMetricsStatus200MetricsKindEnumKey =
+	(typeof listObservabilityMetricsStatus200MetricsKindEnum)[keyof typeof listObservabilityMetricsStatus200MetricsKindEnum];
+
+export type ListObservabilityMetricsStatus200 = {
+	/**
+	 * @description Metrics matching the filters on this page.
+	 */
+	metrics: {
+		/**
+		 * @description Metric identifier accepted by the `metric` field of a query.
+		 */
+		id: string;
+		/**
+		 * @description Whether Vercel provides the metric or the team reports it.
+		 */
+		kind: ListObservabilityMetricsStatus200MetricsKindEnumKey;
+		/**
+		 * @description What the metric measures.
+		 */
+		description: string;
+		/**
+		 * @description Unit of the underlying metric, before aggregation or normalization.
+		 */
+		unit: string;
+		/**
+		 * @description Calculations supported by this metric.
+		 */
+		aggregations: string[];
+		/**
+		 * @description Fields available for grouping and filtering. For custom metrics, this list combines built-in dimensions with observed attribute keys. The `/attributes` endpoint lists only the keys.
+		 */
+		dimensions: string[];
+	}[];
+	/**
+	 * @description Pagination details for this page of results.
+	 */
+	pagination: {
+		/**
+		 * @description Whether more results are available.
+		 */
+		hasMore: boolean;
+		/**
+		 * @description Value of `cursor` for the next page, or null on the last page.
+		 */
+		nextCursor: string | null;
+	};
+};
+
+export type ListObservabilityMetricsStatus400 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus401 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus402 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus403 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus413 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus429 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus500 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus502 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus503 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus504 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricsStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export type ListObservabilityMetricsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ListObservabilityMetricsQuery;
+	headers?: never | undefined;
+};
+
+export type ListObservabilityMetricsResponses = {
+	"200": ListObservabilityMetricsStatus200;
+	"400": ListObservabilityMetricsStatus400;
+	"401": ListObservabilityMetricsStatus401;
+	"402": ListObservabilityMetricsStatus402;
+	"403": ListObservabilityMetricsStatus403;
+	"413": ListObservabilityMetricsStatus413;
+	"429": ListObservabilityMetricsStatus429;
+	"500": ListObservabilityMetricsStatus500;
+	"502": ListObservabilityMetricsStatus502;
+	"503": ListObservabilityMetricsStatus503;
+	"504": ListObservabilityMetricsStatus504;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListObservabilityMetricsResponse = ListObservabilityMetricsStatus200;
+
+export type QueryObservabilityMetricsQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @pattern ^team_[A-Za-z0-9]+$
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+};
+
+export const aggregationEnum5 = {
+	count: "count",
+	sum: "sum",
+	avg: "avg",
+	min: "min",
+	max: "max",
+	p50: "p50",
+	p75: "p75",
+	p90: "p90",
+	p95: "p95",
+	p99: "p99",
+	stddev: "stddev",
+	unique: "unique",
+	singleton: "singleton",
+} as const;
+
+export type AggregationEnum5Key = (typeof aggregationEnum5)[keyof typeof aggregationEnum5];
+
+export const kindEnum5 = {
+	raw: "raw",
+	aggregate: "aggregate",
+} as const;
+
+export type KindEnum5Key = (typeof kindEnum5)[keyof typeof kindEnum5];
+
+export const queryObservabilityMetricsStatus200MetaSourcesKindEnum = {
+	aggregate: "aggregate",
+	raw: "raw",
+} as const;
+
+export type QueryObservabilityMetricsStatus200MetaSourcesKindEnumKey =
+	(typeof queryObservabilityMetricsStatus200MetaSourcesKindEnum)[keyof typeof queryObservabilityMetricsStatus200MetaSourcesKindEnum];
+
+export type QueryObservabilityMetricsStatus200 = {
+	/**
+	 * @description Data points per group and time bucket, only for bucketed queries. In complete, fully covered buckets, gaps in `count` and `sum` use zero unless normalized to percentages. Undefined percentiles remain null. Empty buckets that are incomplete or overlap excluded intervals can contain nulls.
+	 */
+	series?:
+		| {
+				/**
+				 * @description Start of the time bucket in UTC.
+				 *
+				 * Format: `date-time`
+				 */
+				timestamp: string;
+				/**
+				 * @description Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+				 */
+				dimensions: {
+					[key: string]: string | null;
+				};
+				/**
+				 * @description Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+				 */
+				values: {
+					[key: string]: number | null;
+				};
+				/**
+				 * @description True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+				 */
+				isRemainder?: boolean | undefined;
+		  }[]
+		| undefined;
+	/**
+	 * @description Aggregated values per group over the full time range, independent of the buckets. An ungrouped count with no matches returns `summary: []`, even when `series` contains zero-filled buckets.
+	 */
+	summary: {
+		/**
+		 * @description Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+		 */
+		dimensions: {
+			[key: string]: string | null;
+		};
+		/**
+		 * @description Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+		 */
+		values: {
+			[key: string]: number | null;
+		};
+		/**
+		 * @description True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+		 */
+		isRemainder?: boolean | undefined;
+	}[];
+	/**
+	 * @description Pagination for summaries without `seriesSelection`. Sorting, per-group limits and percent normalization prevent cursor paging.
+	 */
+	pagination?:
+		| {
+				/**
+				 * @description Whether the row limit excluded additional groups from this page.
+				 */
+				hasMore: boolean;
+				/**
+				 * @description Opaque cursor for the next page. If `hasMore` is true and this value is null, the result is truncated and cannot be resumed.
+				 * @minLength 1
+				 */
+				nextCursor: string | null;
+		  }
+		| undefined;
+	/**
+	 * @description Unique identifier for this query, used for troubleshooting.
+	 * @minLength 1
+	 */
+	queryId: string;
+	/**
+	 * @description Information about the outputs, data sources and time range covered by the query.
+	 */
+	meta: {
+		/**
+		 * @description Metadata for each output alias, including the unit for a metric or the inputs for a formula.
+		 */
+		outputs: {
+			[key: string]:
+				| {
+						kind: "metric";
+						metric: string;
+						aggregation: AggregationEnum5Key;
+						per?: "second" | undefined;
+						normalize?: "percent" | undefined;
+						unit: string;
+						source: {
+							event: string;
+							kind: KindEnum5Key;
+							sampled?: true | undefined;
+						};
+				  }
+				| {
+						kind: "formula";
+						dependsOn: string[];
+				  };
+		};
+		/**
+		 * @description Data sources used to calculate the results. A sampled source can produce estimates.
+		 */
+		sources: {
+			event: string;
+			kind: QueryObservabilityMetricsStatus200MetaSourcesKindEnumKey;
+			sampled?: true | undefined;
+			statistics: {
+				/**
+				 * @minimum 0
+				 */
+				elapsedMs: number;
+				/**
+				 * @minimum 0
+				 */
+				databaseElapsedMs: number;
+				/**
+				 * @minimum 0
+				 */
+				rowsRead: number;
+				/**
+				 * @minimum 0
+				 */
+				bytesRead: number;
+			};
+		}[];
+		/**
+		 * @description Query duration and the number of rows and bytes read across all sources.
+		 */
+		statistics?:
+			| {
+					/**
+					 * @minimum 0
+					 */
+					elapsedMs: number;
+					/**
+					 * @minimum 0
+					 */
+					databaseElapsedMs: number;
+					/**
+					 * @minimum 0
+					 */
+					rowsRead: number;
+					/**
+					 * @minimum 0
+					 */
+					bytesRead: number;
+			  }
+			| undefined;
+		/**
+		 * @description IDs and names of projects identified by `projectId` or `reportingProjectId` in the result rows. Omitted if no names resolve. Grouping by `projectId` gives a project breakdown. Filtering by `scope.projectIds` alone does not.
+		 */
+		projects?:
+			| {
+					id: string;
+					name: string;
+			  }[]
+			| undefined;
+		/**
+		 * @description Periods within the query window excluded from the results by access restrictions.
+		 */
+		excludedIntervals?:
+			| {
+					/**
+					 * Format: `date-time`
+					 */
+					start: string;
+					/**
+					 * Format: `date-time`
+					 */
+					end: string;
+			  }[]
+			| undefined;
+		/**
+		 * @description Time range used to calculate the results after alignment to bucket boundaries.
+		 */
+		effectiveTimeRange?:
+			| {
+					/**
+					 * Format: `date-time`
+					 */
+					start: string;
+					/**
+					 * Format: `date-time`
+					 */
+					end: string;
+			  }
+			| undefined;
+	};
+};
+
+export type QueryObservabilityMetricsStatus400 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus401 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus402 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus403 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus413 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus415 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus422 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus429 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus500 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus502 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus503 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus504 = ObservabilityApiErrorResponse;
+
+export type QueryObservabilityMetricsStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export const queryObservabilityMetricsRequestCalendarBucketUnitEnum = {
+	day: "day",
+	month: "month",
+	week: "week",
+	year: "year",
+} as const;
+
+export type QueryObservabilityMetricsRequestCalendarBucketUnitEnumKey =
+	(typeof queryObservabilityMetricsRequestCalendarBucketUnitEnum)[keyof typeof queryObservabilityMetricsRequestCalendarBucketUnitEnum];
+
+export const aggregationEnum2 = {
+	count: "count",
+	sum: "sum",
+	avg: "avg",
+	min: "min",
+	max: "max",
+	p50: "p50",
+	p75: "p75",
+	p90: "p90",
+	p95: "p95",
+	p99: "p99",
+	stddev: "stddev",
+} as const;
+
+export type AggregationEnum2Key = (typeof aggregationEnum2)[keyof typeof aggregationEnum2];
+
+export const queryObservabilityMetricsRequestOrderByDirectionEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type QueryObservabilityMetricsRequestOrderByDirectionEnumKey =
+	(typeof queryObservabilityMetricsRequestOrderByDirectionEnum)[keyof typeof queryObservabilityMetricsRequestOrderByDirectionEnum];
+
+export const queryObservabilityMetricsRequestSeriesSelectionModeEnum = {
+	approximate: "approximate",
+	exact: "exact",
+} as const;
+
+export type QueryObservabilityMetricsRequestSeriesSelectionModeEnumKey =
+	(typeof queryObservabilityMetricsRequestSeriesSelectionModeEnum)[keyof typeof queryObservabilityMetricsRequestSeriesSelectionModeEnum];
+
+export const queryObservabilityMetricsRequestSeriesSelectionRankByDirectionEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type QueryObservabilityMetricsRequestSeriesSelectionRankByDirectionEnumKey =
+	(typeof queryObservabilityMetricsRequestSeriesSelectionRankByDirectionEnum)[keyof typeof queryObservabilityMetricsRequestSeriesSelectionRankByDirectionEnum];
+
+/**
+ * @description Uncompressed UTF-8 JSON, up to 65,536 bytes.
+ */
+export type QueryObservabilityMetricsBody = {
+	/**
+	 * @description Duration of each time bucket in seconds, aligned to the Unix epoch. Mutually exclusive with `calendarBucket`.
+	 * @minimum 1
+	 * @maximum 86400
+	 * @example 300
+	 */
+	bucketSeconds?: number | undefined;
+	/**
+	 * @description Groups observations into calendar intervals in a specified time zone. Incompatible with `bucketSeconds` and `per: "second"`.
+	 */
+	calendarBucket?:
+		| {
+				/**
+				 * @description Calendar unit that defines the bucket boundaries.
+				 */
+				unit: QueryObservabilityMetricsRequestCalendarBucketUnitEnumKey;
+				/**
+				 * @description Number of calendar units per bucket. Maximum: 366 days, 52 weeks, 12 months or 1 year.
+				 * @minimum 1
+				 * @maximum 366
+				 */
+				count: number;
+				/**
+				 * @description IANA time zone that determines local bucket boundaries.
+				 * @example America/New_York
+				 */
+				timezone: string;
+		  }
+		| undefined;
+	/**
+	 * @description Dimensions that split results into a row or series per distinct combination. Unsupported dimensions may be ignored per metric, leaving nulls or totals.
+	 */
+	groupBy?: string[] | undefined;
+	/**
+	 * @description KQL expression that filters events for all metrics. Fields must be shared by all metrics. Values containing colons require quotes.
+	 * @example requestHostname:"app.example.com:443"
+	 */
+	filter?: string | undefined;
+	/**
+	 * @description Metrics to calculate, keyed by aliases used in the response. Metric and formula aliases must be unique and match `^[A-Za-z_][A-Za-z0-9_]{0,63}$`. Grouped dimensions, `timestamp`, `__series_remainder` and Object prototype names are reserved.
+	 */
+	metrics: {
+		[key: string]:
+			| {
+					/**
+					 * @description Catalog ID of the metric to aggregate.
+					 * @minLength 1
+					 * @maxLength 256
+					 */
+					metric: string;
+					/**
+					 * @description Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+					 */
+					aggregation: AggregationEnum2Key;
+					/**
+					 * @description Converts a count or sum to a per-second rate. Incompatible with `normalize` and `calendarBucket`.
+					 */
+					per?: "second" | undefined;
+					/**
+					 * @description Expresses each group as a percentage of the total, separately for each time bucket. Available for count or sum without `per`.
+					 */
+					normalize?: "percent" | undefined;
+					/**
+					 * @description KQL expression that further filters events for this metric only.
+					 * @example httpStatus >= 500 and httpStatus < 600
+					 */
+					filter?: string | undefined;
+			  }
+			| {
+					/**
+					 * @description Catalog ID of the metric to aggregate.
+					 * @minLength 1
+					 * @maxLength 256
+					 */
+					metric: string;
+					/**
+					 * @description Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics).
+					 */
+					aggregation: "unique";
+					/**
+					 * @description Fields whose combined values identify a distinct tuple, independently of `groupBy`.
+					 */
+					dimensions: string[];
+					/**
+					 * @description KQL expression that further filters events for this metric only.
+					 * @example httpStatus >= 500 and httpStatus < 600
+					 */
+					filter?: string | undefined;
+			  }
+			| {
+					/**
+					 * @description Catalog ID of the metric to aggregate.
+					 * @minLength 1
+					 * @maxLength 256
+					 */
+					metric: string;
+					/**
+					 * @description Counts distinct tuples (`unique`) or tuples seen exactly once (`singleton`, only on supported Web Analytics metrics).
+					 */
+					aggregation: "singleton";
+					/**
+					 * @description Fields whose combined values identify a distinct tuple, independently of `groupBy`.
+					 */
+					dimensions: string[];
+					/**
+					 * @description KQL expression that further filters events for this metric only.
+					 * @example httpStatus >= 500 and httpStatus < 600
+					 */
+					filter?: string | undefined;
+			  };
+	};
+	/**
+	 * @description Calculated outputs keyed by alias. Each expression combines numbers and aliases using `+`, `-`, `*`, `/` and parentheses. Missing inputs or division by zero yield null.
+	 */
+	formulas?:
+		| {
+				[key: string]: string;
+		  }
+		| undefined;
+	/**
+	 * @description Metric and formula aliases to return in each row. Defaults to all aliases.
+	 */
+	outputs?: string[] | undefined;
+	/**
+	 * @description Maximum summary rows per page (default 1,000), not bytes scanned. Unavailable with buckets or `seriesSelection`.
+	 * @minimum 1
+	 * @maximum 50000
+	 */
+	rowLimit?: number | undefined;
+	/**
+	 * @description Sort order for summary rows before applying row limits. Unavailable with buckets, `cursor` or `seriesSelection`.
+	 */
+	orderBy?:
+		| {
+				/**
+				 * @description Alias whose values determine the sort order. Formula aliases are supported only without `rowLimitPerGroup`.
+				 * @pattern ^[A-Za-z_][A-Za-z0-9_]{0,63}$
+				 */
+				metric: string;
+				/**
+				 * @description Ascending or descending order of the summary values.
+				 */
+				direction: QueryObservabilityMetricsRequestOrderByDirectionEnumKey;
+		  }[]
+		| undefined;
+	/**
+	 * @description Limits sorted summary rows per group before `rowLimit`. Requires `orderBy`, one event and the same grouping across metrics.
+	 */
+	rowLimitPerGroup?:
+		| {
+				/**
+				 * @description Dimensions that define the groups to limit independently. Must include some but not all `groupBy` dimensions.
+				 */
+				by: string[];
+				/**
+				 * @description Maximum rows per group.
+				 * @minimum 1
+				 * @maximum 50000
+				 */
+				limit: number;
+		  }
+		| undefined;
+	/**
+	 * @description Selects the top or bottom groups over the full range, not per bucket. Requires one event and a shared `groupBy`. Incompatible with row limits, `orderBy` and `cursor`.
+	 */
+	seriesSelection?:
+		| {
+				/**
+				 * @description Maximum number of selected groups, excluding the optional remainder.
+				 * @minimum 1
+				 * @maximum 500
+				 */
+				limit: number;
+				/**
+				 * @description How groups are selected. Exact ranking is the default. Approximate ranking uses less memory but may select different groups and cannot include a remainder.
+				 */
+				mode?: QueryObservabilityMetricsRequestSeriesSelectionModeEnumKey | undefined;
+				/**
+				 * @description Combines unselected groups into one additional group marked `isRemainder`. Required for selection without a bucket.
+				 */
+				remainder?: "aggregate" | undefined;
+				/**
+				 * @description Ranking criteria in priority order. Each metric alias can appear only once.
+				 */
+				rankBy: {
+					/**
+					 * @description Metric alias whose full-window value determines rank. Formula aliases are not supported.
+					 * @pattern ^[A-Za-z_][A-Za-z0-9_]{0,63}$
+					 */
+					metric: string;
+					/**
+					 * @description Descending selects the largest values first. Ascending selects the smallest.
+					 */
+					direction: QueryObservabilityMetricsRequestSeriesSelectionRankByDirectionEnumKey;
+				}[];
+		  }
+		| undefined;
+	/**
+	 * @description Team and optional projects whose data the query includes.
+	 */
+	scope: {
+		/**
+		 * @description ID of the team that owns the data. Must match the `teamId` query parameter.
+		 * @minLength 1
+		 * @maxLength 256
+		 */
+		ownerId: string;
+		/**
+		 * @description IDs of the projects included in the query. Custom metrics default to all accessible projects. Some products require a project list, such as Speed Insights, which checks Plus access per project.
+		 */
+		projectIds?: string[] | undefined;
+	};
+	/**
+	 * @description Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+	 */
+	timeRange: {
+		/**
+		 * @description Inclusive start, before `end`. RFC 3339 with at most millisecond precision.
+		 *
+		 * Format: `date-time`
+		 */
+		start: string;
+		/**
+		 * @description Exclusive end of the window. RFC 3339 with at most millisecond precision.
+		 *
+		 * Format: `date-time`
+		 */
+		end: string;
+	};
+	/**
+	 * @description Opaque `pagination.nextCursor` for the next page of a grouped, single-event summary. Only `rowLimit` may change between pages.
+	 * @minLength 1
+	 * @maxLength 4096
+	 */
+	cursor?: string | undefined;
+};
+
+export type QueryObservabilityMetricsOptions = {
+	body: QueryObservabilityMetricsBody;
+	path?: never | undefined;
+	query: QueryObservabilityMetricsQuery;
+	headers?: never | undefined;
+};
+
+export type QueryObservabilityMetricsResponses = {
+	"200": QueryObservabilityMetricsStatus200;
+	"400": QueryObservabilityMetricsStatus400;
+	"401": QueryObservabilityMetricsStatus401;
+	"402": QueryObservabilityMetricsStatus402;
+	"403": QueryObservabilityMetricsStatus403;
+	"413": QueryObservabilityMetricsStatus413;
+	"415": QueryObservabilityMetricsStatus415;
+	"422": QueryObservabilityMetricsStatus422;
+	"429": QueryObservabilityMetricsStatus429;
+	"500": QueryObservabilityMetricsStatus500;
+	"502": QueryObservabilityMetricsStatus502;
+	"503": QueryObservabilityMetricsStatus503;
+	"504": QueryObservabilityMetricsStatus504;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type QueryObservabilityMetricsResponse = QueryObservabilityMetricsStatus200;
+
+export type ListObservabilityMetricAttributesQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @minLength 1
+	 * @maxLength 256
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+	/**
+	 * @description Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`).
+	 */
+	projectId?: string[] | undefined;
+	/**
+	 * @description Case-insensitive substring to match against attribute keys.
+	 * @minLength 1
+	 * @maxLength 100
+	 * @example plan
+	 */
+	search?: string | undefined;
+	/**
+	 * @description Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows.
+	 *
+	 * Format: `date-time`
+	 */
+	activeSince?: string | undefined;
+	/**
+	 * @description Maximum number of results per page.
+	 * @minimum 1
+	 * @maximum 250
+	 * @default 100
+	 * @example 5
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Opaque `pagination.nextCursor` from the previous page. It preserves the discovery window and is valid only for the same query, except for `limit`.
+	 * @minLength 1
+	 * @maxLength 4096
+	 */
+	cursor?: string | undefined;
+	/**
+	 * @description Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+	 * @minLength 1
+	 * @maxLength 256
+	 * @example checkout.latency
+	 */
+	metric: string;
+};
+
+export type ListObservabilityMetricAttributesStatus200 = {
+	/**
+	 * @description Name of the custom metric.
+	 */
+	metric: string;
+	/**
+	 * @description Attribute keys observed for the metric in the selected projects and activity window.
+	 */
+	attributes: string[];
+	/**
+	 * @description Pagination details for this page of results.
+	 */
+	pagination: {
+		/**
+		 * @description Whether more results are available.
+		 */
+		hasMore: boolean;
+		/**
+		 * @description Value of `cursor` for the next page, or null on the last page.
+		 */
+		nextCursor: string | null;
+	};
+};
+
+export type ListObservabilityMetricAttributesStatus400 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus401 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus402 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus403 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus413 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus429 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus500 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus502 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus503 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus504 = ObservabilityApiErrorResponse;
+
+export type ListObservabilityMetricAttributesStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export type ListObservabilityMetricAttributesOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ListObservabilityMetricAttributesQuery;
+	headers?: never | undefined;
+};
+
+export type ListObservabilityMetricAttributesResponses = {
+	"200": ListObservabilityMetricAttributesStatus200;
+	"400": ListObservabilityMetricAttributesStatus400;
+	"401": ListObservabilityMetricAttributesStatus401;
+	"402": ListObservabilityMetricAttributesStatus402;
+	"403": ListObservabilityMetricAttributesStatus403;
+	"413": ListObservabilityMetricAttributesStatus413;
+	"429": ListObservabilityMetricAttributesStatus429;
+	"500": ListObservabilityMetricAttributesStatus500;
+	"502": ListObservabilityMetricAttributesStatus502;
+	"503": ListObservabilityMetricAttributesStatus503;
+	"504": ListObservabilityMetricAttributesStatus504;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListObservabilityMetricAttributesResponse = ListObservabilityMetricAttributesStatus200;
+
+export type GetObservabilityMetricMetadataQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @pattern ^team_[A-Za-z0-9]+$
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+	/**
+	 * @description Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+	 * @minLength 1
+	 * @maxLength 64
+	 * @pattern ^[A-Za-z0-9_./-]+$
+	 */
+	metric: string;
+};
+
+export const getObservabilityMetricMetadataStatus200MetadataUnitEnum = {
+	bytes: "bytes",
+	count: "count",
+	days: "days",
+	gigabyte_hour: "gigabyte_hour",
+	gigabytes: "gigabytes",
+	hours: "hours",
+	kilobytes: "kilobytes",
+	megabytes: "megabytes",
+	microseconds: "microseconds",
+	milliseconds: "milliseconds",
+	minutes: "minutes",
+	nanoseconds: "nanoseconds",
+	percent: "percent",
+	petabytes: "petabytes",
+	seconds: "seconds",
+	terabytes: "terabytes",
+	units: "units",
+} as const;
+
+export type GetObservabilityMetricMetadataStatus200MetadataUnitEnumKey =
+	(typeof getObservabilityMetricMetadataStatus200MetadataUnitEnum)[keyof typeof getObservabilityMetricMetadataStatus200MetadataUnitEnum];
+
+export type GetObservabilityMetricMetadataStatus200 = {
+	/**
+	 * @description Team-wide metadata for the metric, or null if none is configured.
+	 */
+	metadata: {
+		/**
+		 * @description Name of the custom metric.
+		 */
+		metric: string;
+		/**
+		 * @description Team-defined explanation of what the metric measures.
+		 */
+		description?: string | undefined;
+		/**
+		 * @description Display unit for the metric.
+		 */
+		unit: GetObservabilityMetricMetadataStatus200MetadataUnitEnumKey;
+		/**
+		 * @description Time the metadata was first saved.
+		 */
+		createdAt: string;
+		/**
+		 * @description Time the metadata was last updated.
+		 */
+		updatedAt: string;
+	} | null;
+};
+
+export type GetObservabilityMetricMetadataStatus400 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus401 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus403 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus429 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus500 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus503 = ObservabilityApiErrorResponse;
+
+export type GetObservabilityMetricMetadataStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export type GetObservabilityMetricMetadataOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: GetObservabilityMetricMetadataQuery;
+	headers?: never | undefined;
+};
+
+export type GetObservabilityMetricMetadataResponses = {
+	"200": GetObservabilityMetricMetadataStatus200;
+	"400": GetObservabilityMetricMetadataStatus400;
+	"401": GetObservabilityMetricMetadataStatus401;
+	"403": GetObservabilityMetricMetadataStatus403;
+	"429": GetObservabilityMetricMetadataStatus429;
+	"500": GetObservabilityMetricMetadataStatus500;
+	"503": GetObservabilityMetricMetadataStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetObservabilityMetricMetadataResponse = GetObservabilityMetricMetadataStatus200;
+
+export type UpdateObservabilityMetricMetadataQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @pattern ^team_[A-Za-z0-9]+$
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+	/**
+	 * @description Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+	 * @minLength 1
+	 * @maxLength 64
+	 * @pattern ^[A-Za-z0-9_./-]+$
+	 */
+	metric: string;
+};
+
+export const updateObservabilityMetricMetadataStatus200MetadataUnitEnum = {
+	bytes: "bytes",
+	count: "count",
+	days: "days",
+	gigabyte_hour: "gigabyte_hour",
+	gigabytes: "gigabytes",
+	hours: "hours",
+	kilobytes: "kilobytes",
+	megabytes: "megabytes",
+	microseconds: "microseconds",
+	milliseconds: "milliseconds",
+	minutes: "minutes",
+	nanoseconds: "nanoseconds",
+	percent: "percent",
+	petabytes: "petabytes",
+	seconds: "seconds",
+	terabytes: "terabytes",
+	units: "units",
+} as const;
+
+export type UpdateObservabilityMetricMetadataStatus200MetadataUnitEnumKey =
+	(typeof updateObservabilityMetricMetadataStatus200MetadataUnitEnum)[keyof typeof updateObservabilityMetricMetadataStatus200MetadataUnitEnum];
+
+export type UpdateObservabilityMetricMetadataStatus200 = {
+	/**
+	 * @description Team-wide metadata after the update.
+	 */
+	metadata: {
+		/**
+		 * @description Name of the custom metric.
+		 */
+		metric: string;
+		/**
+		 * @description Team-defined explanation of what the metric measures.
+		 */
+		description?: string | undefined;
+		/**
+		 * @description Display unit for the metric.
+		 */
+		unit: UpdateObservabilityMetricMetadataStatus200MetadataUnitEnumKey;
+		/**
+		 * @description Time the metadata was first saved.
+		 */
+		createdAt: string;
+		/**
+		 * @description Time the metadata was last updated.
+		 */
+		updatedAt: string;
+	};
+};
+
+export type UpdateObservabilityMetricMetadataStatus400 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus401 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus403 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus413 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus415 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus429 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus500 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus503 = ObservabilityApiErrorResponse;
+
+export type UpdateObservabilityMetricMetadataStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export const updateObservabilityMetricMetadataRequestUnitEnum = {
+	bytes: "bytes",
+	count: "count",
+	days: "days",
+	gigabyte_hour: "gigabyte_hour",
+	gigabytes: "gigabytes",
+	hours: "hours",
+	kilobytes: "kilobytes",
+	megabytes: "megabytes",
+	microseconds: "microseconds",
+	milliseconds: "milliseconds",
+	minutes: "minutes",
+	nanoseconds: "nanoseconds",
+	percent: "percent",
+	petabytes: "petabytes",
+	seconds: "seconds",
+	terabytes: "terabytes",
+	units: "units",
+} as const;
+
+export type UpdateObservabilityMetricMetadataRequestUnitEnumKey =
+	(typeof updateObservabilityMetricMetadataRequestUnitEnum)[keyof typeof updateObservabilityMetricMetadataRequestUnitEnum];
+
+/**
+ * @description Uncompressed UTF-8 JSON, up to 65,536 bytes.
+ */
+export type UpdateObservabilityMetricMetadataBody = {
+	/**
+	 * @description Explanation of what the metric measures. Omitting this field clears the stored description. Text must contain 1–500 characters after trimming.
+	 * @minLength 1
+	 * @maxLength 500
+	 */
+	description?: string | undefined;
+	/**
+	 * @description Unit used to display metric values. Changing the unit does not convert existing observations.
+	 */
+	unit: UpdateObservabilityMetricMetadataRequestUnitEnumKey;
+};
+
+export type UpdateObservabilityMetricMetadataOptions = {
+	body: UpdateObservabilityMetricMetadataBody;
+	path?: never | undefined;
+	query: UpdateObservabilityMetricMetadataQuery;
+	headers?: never | undefined;
+};
+
+export type UpdateObservabilityMetricMetadataResponses = {
+	"200": UpdateObservabilityMetricMetadataStatus200;
+	"400": UpdateObservabilityMetricMetadataStatus400;
+	"401": UpdateObservabilityMetricMetadataStatus401;
+	"403": UpdateObservabilityMetricMetadataStatus403;
+	"413": UpdateObservabilityMetricMetadataStatus413;
+	"415": UpdateObservabilityMetricMetadataStatus415;
+	"429": UpdateObservabilityMetricMetadataStatus429;
+	"500": UpdateObservabilityMetricMetadataStatus500;
+	"503": UpdateObservabilityMetricMetadataStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateObservabilityMetricMetadataResponse = UpdateObservabilityMetricMetadataStatus200;
+
+export type DeleteObservabilityMetricMetadataQuery = {
+	/**
+	 * @description ID of the team for this request, not its slug.
+	 * @pattern ^team_[A-Za-z0-9]+$
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId: string;
+	/**
+	 * @description Name of the custom metric. The `vercel.` prefix is reserved for system metrics.
+	 * @minLength 1
+	 * @maxLength 64
+	 * @pattern ^[A-Za-z0-9_./-]+$
+	 */
+	metric: string;
+};
+
+export type DeleteObservabilityMetricMetadataStatus200 = {
+	/**
+	 * @description Whether this request removed stored metadata.
+	 */
+	deleted: boolean;
+};
+
+export type DeleteObservabilityMetricMetadataStatus400 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus401 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus403 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus429 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus500 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus503 = ObservabilityApiErrorResponse;
+
+export type DeleteObservabilityMetricMetadataStatus429Headers = {
+	/**
+	 * @description Seconds to wait before retrying.
+	 */
+	"Retry-After"?: number | undefined;
+	/**
+	 * @description Request limit for this window.
+	 */
+	"X-RateLimit-Limit"?: number | undefined;
+	/**
+	 * @description Requests left in this window.
+	 */
+	"X-RateLimit-Remaining"?: number | undefined;
+	/**
+	 * @description Request limit reset time in Unix seconds.
+	 */
+	"X-RateLimit-Reset"?: number | undefined;
+};
+
+export type DeleteObservabilityMetricMetadataOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: DeleteObservabilityMetricMetadataQuery;
+	headers?: never | undefined;
+};
+
+export type DeleteObservabilityMetricMetadataResponses = {
+	"200": DeleteObservabilityMetricMetadataStatus200;
+	"400": DeleteObservabilityMetricMetadataStatus400;
+	"401": DeleteObservabilityMetricMetadataStatus401;
+	"403": DeleteObservabilityMetricMetadataStatus403;
+	"429": DeleteObservabilityMetricMetadataStatus429;
+	"500": DeleteObservabilityMetricMetadataStatus500;
+	"503": DeleteObservabilityMetricMetadataStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteObservabilityMetricMetadataResponse = DeleteObservabilityMetricMetadataStatus200;
 
 export type ReadAccessGroupPath = {
 	/**
@@ -30359,6 +31806,8 @@ export type BuyCreditsStatus410 = unknown;
 
 export type BuyCreditsStatus500 = unknown;
 
+export type BuyCreditsStatus503 = unknown;
+
 export const buyCreditsRequestItemCreditTypeEnum = {
 	agent: "agent",
 	gateway: "gateway",
@@ -30403,6 +31852,7 @@ export type BuyCreditsResponses = {
 	"409": BuyCreditsStatus409;
 	"410": BuyCreditsStatus410;
 	"500": BuyCreditsStatus500;
+	"503": BuyCreditsStatus503;
 };
 
 /**
@@ -38601,6 +40051,7 @@ export type GetDeploymentStatus200PlatformOriginTypeEnumKey =
 
 export const getDeploymentStatus200ProjectSettingsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -38728,6 +40179,14 @@ export const getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum = 
 export type GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey =
 	(typeof getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum)[keyof typeof getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum];
 
+export const getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const getDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum = {
 	basic: "basic",
 	enhanced: "enhanced",
@@ -38759,6 +40218,14 @@ export const getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2 =
 
 export type GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key =
 	(typeof getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2)[keyof typeof getDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2];
+
+export const getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2 = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key =
+	(typeof getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2)[keyof typeof getDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2];
 
 export const getDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum2 = {
 	basic: "basic",
@@ -40428,6 +41895,12 @@ export type GetDeploymentStatus200 =
 												| GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 												| undefined;
 											/**
+											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 */
+											architecture?:
+												| GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
+												| undefined;
+											/**
 											 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 											 */
 											cores?: number | undefined;
@@ -40458,6 +41931,12 @@ export type GetDeploymentStatus200 =
 											 */
 											purchaseType?:
 												| GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
+												| undefined;
+											/**
+											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 */
+											architecture?:
+												| GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
 												| undefined;
 											/**
 											 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -43270,6 +44749,7 @@ export type CreateDeploymentStatus200PlatformOriginTypeEnumKey =
 
 export const createDeploymentStatus200ProjectSettingsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -43397,6 +44877,14 @@ export const createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum
 export type CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey =
 	(typeof createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum)[keyof typeof createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum];
 
+export const createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const createDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum = {
 	basic: "basic",
 	enhanced: "enhanced",
@@ -43428,6 +44916,14 @@ export const createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum
 
 export type CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key =
 	(typeof createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2)[keyof typeof createDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2];
+
+export const createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2 = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key =
+	(typeof createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2)[keyof typeof createDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2];
 
 export const createDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum2 = {
 	basic: "basic",
@@ -44947,6 +46443,12 @@ export type CreateDeploymentStatus200 =
 												| CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 												| undefined;
 											/**
+											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 */
+											architecture?:
+												| CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
+												| undefined;
+											/**
 											 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 											 */
 											cores?: number | undefined;
@@ -44977,6 +46479,12 @@ export type CreateDeploymentStatus200 =
 											 */
 											purchaseType?:
 												| CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
+												| undefined;
+											/**
+											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 */
+											architecture?:
+												| CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
 												| undefined;
 											/**
 											 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -46835,6 +48343,7 @@ export type CreateDeploymentRequestFilesEncodingEnumKey =
 
 export const createDeploymentRequestProjectSettingsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -47676,6 +49185,7 @@ export type CancelDeploymentStatus200PlatformOriginTypeEnumKey =
 
 export const cancelDeploymentStatus200ProjectSettingsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -47803,6 +49313,14 @@ export const cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum
 export type CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey =
 	(typeof cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum)[keyof typeof cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum];
 
+export const cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const cancelDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum = {
 	basic: "basic",
 	enhanced: "enhanced",
@@ -47834,6 +49352,14 @@ export const cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum
 
 export type CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key =
 	(typeof cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2)[keyof typeof cancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2];
+
+export const cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2 = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key =
+	(typeof cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2)[keyof typeof cancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2];
 
 export const cancelDeploymentStatus200ResourceConfigBuildMachineDefaultPurchaseTypeEnum2 = {
 	basic: "basic",
@@ -49284,6 +50810,12 @@ export type CancelDeploymentStatus200 = {
 										| CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 										| undefined;
 									/**
+									 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+									 */
+									architecture?:
+										| CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
+										| undefined;
+									/**
 									 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
 									 */
 									cores?: number | undefined;
@@ -49314,6 +50846,12 @@ export type CancelDeploymentStatus200 = {
 									 */
 									purchaseType?:
 										| CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
+										| undefined;
+									/**
+									 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+									 */
+									architecture?:
+										| CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
 										| undefined;
 									/**
 									 * @description Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -52732,7 +54270,7 @@ export type BuySingleDomainBody = {
 	 */
 	expectedPrice: number;
 	/**
-	 * @description The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+	 * @description The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
 	 */
 	contactInformation: {
 		/**
@@ -52804,7 +54342,17 @@ export type BuySingleDomainBody = {
 		 * @pattern ^(?=(?:\D*\d){8,15}$)\+[1-9]\d{0,2}\.?\d+$
 		 */
 		fax?: E164PhoneNumber | undefined;
-		additional?: object | undefined;
+		/**
+		 * @description TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+		 * @example {"ca":{"firstName":"Jane","lastName":"Doe","email":"jane.doe@example.com","phone":"+16135550123","address1":"123 Example Street","city":"Ottawa","state":"CA-ON","zip":"K1A 0B1","country":"CA","legal_type":"CCT","lang_pref":"EN"}}
+		 */
+		additional?:
+			| {
+					[key: string]: {
+						[key: string]: string;
+					};
+			  }
+			| undefined;
 	};
 	/**
 	 * @description The language code for the domain. For punycode domains, this must be provided. The list of supported language codes for a TLD can be retrieved from the [Get TLD](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-tld) endpoint.
@@ -52909,7 +54457,7 @@ export type BuyDomainsBody = {
 		languageCode?: string | undefined;
 	}[];
 	/**
-	 * @description The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
+	 * @description The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields.
 	 */
 	contactInformation: {
 		/**
@@ -52981,7 +54529,17 @@ export type BuyDomainsBody = {
 		 * @pattern ^(?=(?:\D*\d){8,15}$)\+[1-9]\d{0,2}\.?\d+$
 		 */
 		fax?: E164PhoneNumber | undefined;
-		additional?: object | undefined;
+		/**
+		 * @description TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+		 * @example {"ca":{"firstName":"Jane","lastName":"Doe","email":"jane.doe@example.com","phone":"+16135550123","address1":"123 Example Street","city":"Ottawa","state":"CA-ON","zip":"K1A 0B1","country":"CA","legal_type":"CCT","lang_pref":"EN"}}
+		 */
+		additional?:
+			| {
+					[key: string]: {
+						[key: string]: string;
+					};
+			  }
+			| undefined;
 	};
 };
 
@@ -55183,6 +56741,7 @@ export type GetConfigurableLogDrainQuery = {
 
 export const getConfigurableLogDrainStatus200ProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -55392,6 +56951,7 @@ export type GetAllLogDrainsQuery = {
 
 export const getAllLogDrainsStatus200ProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -69556,6 +71116,10 @@ export type ConnectIntegrationResourceToProjectBody =
 	| {
 			projectId: string;
 			/**
+			 * @description Custom prefix for this connection’s environment variables. For example, `MY_APP` produces `MY_APP_DATABASE_URL`. Use uppercase letters, digits and single underscores between words. Start with a letter. Omit the field or pass `null` or an empty string to keep provider defaults. If a name is reserved, retry with a different prefix on the same resource.
+			 */
+			envVarPrefix?: (string | null) | undefined;
+			/**
 			 * @description The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.
 			 */
 			envVarEnvironments?:
@@ -77182,6 +78746,7 @@ export type GetMicrofrontendsGroupsQuery = {
 
 export const getMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -77903,6 +79468,15 @@ export const getMicrofrontendsInGroupStatus200ProjectsCustomEnvironmentsTypeEnum
 export type GetMicrofrontendsInGroupStatus200ProjectsCustomEnvironmentsTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsCustomEnvironmentsTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsCustomEnvironmentsTypeEnum];
 
+export const getMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum =
+	{
+		arm64: "arm64",
+		x86_64: "x86_64",
+	} as const;
+
+export type GetMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const getMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineElasticReasonEnum =
 	{
 		"basic-floor": "basic-floor",
@@ -78045,6 +79619,7 @@ export type GetMicrofrontendsInGroupStatus200ProjectsDismissedToastsValueKey =
 
 export const getMicrofrontendsInGroupStatus200ProjectsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -78261,6 +79836,14 @@ export const getMicrofrontendsInGroupStatus200ProjectsPasswordProtectionDeployme
 export type GetMicrofrontendsInGroupStatus200ProjectsPasswordProtectionDeploymentTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsPasswordProtectionDeploymentTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsPasswordProtectionDeploymentTypeEnum];
 
+export const getMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineArchitectureEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineArchitectureEnum];
+
 export const getMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineElasticReasonEnum =
 	{
 		"basic-floor": "basic-floor",
@@ -78453,6 +80036,7 @@ export type AlgoEnumKey = (typeof algoEnum)[keyof typeof algoEnum];
 
 export const getMicrofrontendsInGroupStatus200ProjectsServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -79058,6 +80642,13 @@ export type GetMicrofrontendsInGroupStatus200 = {
 		 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		 */
 		defaultResourceConfig: {
+			buildMachine?:
+				| {
+						architecture?:
+							| GetMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnumKey
+							| undefined;
+				  }
+				| undefined;
 			buildMachineElasticLastUpdated?: number | undefined;
 			buildMachineElasticReason?:
 				| GetMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -81152,6 +82743,13 @@ export type GetMicrofrontendsInGroupStatus200 = {
 		 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		 */
 		resourceConfig: {
+			buildMachine?:
+				| {
+						architecture?:
+							| GetMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineArchitectureEnumKey
+							| undefined;
+				  }
+				| undefined;
 			buildMachineElasticLastUpdated?: number | undefined;
 			buildMachineElasticReason?:
 				| GetMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachineElasticReasonEnumKey
@@ -82322,6 +83920,19 @@ export type UpdateObservabilityConfigurationProjectResponses = {
 export type UpdateObservabilityConfigurationProjectResponse =
 	UpdateObservabilityConfigurationProjectStatus200;
 
+export type CreateObservabilityQueryQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
 export type CreateObservabilityQueryStatus200 = object;
 
 export type CreateObservabilityQueryStatus400 = unknown;
@@ -82408,10 +84019,13 @@ export type CreateObservabilityQueryBody =
 	  }
 	| undefined;
 
+/**
+ * @deprecated
+ */
 export type CreateObservabilityQueryOptions = {
 	body?: CreateObservabilityQueryBody | undefined;
 	path?: never | undefined;
-	query?: never | undefined;
+	query?: CreateObservabilityQueryQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -82435,6 +84049,19 @@ export type CreateObservabilityQueryResponses = {
  */
 export type CreateObservabilityQueryResponse = CreateObservabilityQueryStatus200;
 
+export type GetObservabilitySchemaQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
 export type GetObservabilitySchemaStatus200 = {
 	metrics: {
 		description: string;
@@ -82452,10 +84079,13 @@ export type GetObservabilitySchemaStatus404 = unknown;
 
 export type GetObservabilitySchemaStatus410 = unknown;
 
+/**
+ * @deprecated
+ */
 export type GetObservabilitySchemaOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
-	query?: never | undefined;
+	query?: GetObservabilitySchemaQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -82475,6 +84105,19 @@ export type GetObservabilitySchemaResponse = GetObservabilitySchemaStatus200;
 
 export type GetObservabilitySchemaByMetricIdPath = {
 	metricId: string;
+};
+
+export type GetObservabilitySchemaByMetricIdQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
 };
 
 export type GetObservabilitySchemaByMetricIdStatus200 = {
@@ -82500,10 +84143,13 @@ export type GetObservabilitySchemaByMetricIdStatus404 = unknown;
 
 export type GetObservabilitySchemaByMetricIdStatus410 = unknown;
 
+/**
+ * @deprecated
+ */
 export type GetObservabilitySchemaByMetricIdOptions = {
 	body?: never | undefined;
 	path: GetObservabilitySchemaByMetricIdPath;
-	query?: never | undefined;
+	query?: GetObservabilitySchemaByMetricIdQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -86809,6 +88455,7 @@ export type GetProjectsStatus200EnvVisibilityEnumKey =
 
 export const getProjectsStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -86995,6 +88642,14 @@ export const getProjectsStatus200PassportDeploymentTypeEnum = {
 
 export type GetProjectsStatus200PassportDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200PassportDeploymentTypeEnum)[keyof typeof getProjectsStatus200PassportDeploymentTypeEnum];
+
+export const getProjectsStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectsStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getProjectsStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof getProjectsStatus200ResourceConfigBuildMachineArchitectureEnum];
 
 export const getProjectsStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
@@ -87452,6 +89107,7 @@ export type GetProjectsStatus200ProjectsEnvVisibilityEnumKey =
 
 export const getProjectsStatus200ProjectsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -87638,6 +89294,14 @@ export const getProjectsStatus200ProjectsPassportDeploymentTypeEnum = {
 
 export type GetProjectsStatus200ProjectsPassportDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsPassportDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsPassportDeploymentTypeEnum];
+
+export const getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum)[keyof typeof getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum];
 
 export const getProjectsStatus200ProjectsResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
@@ -88094,6 +89758,14 @@ export const getProjectsStatus200ProjectsCustomEnvironmentsTypeEnum = {
 export type GetProjectsStatus200ProjectsCustomEnvironmentsTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsCustomEnvironmentsTypeEnum)[keyof typeof getProjectsStatus200ProjectsCustomEnvironmentsTypeEnum];
 
+export const getProjectsStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectsStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getProjectsStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof getProjectsStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const getProjectsStatus200ProjectsDefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -88265,6 +89937,7 @@ export type GetProjectsStatus200ProjectsEnvVisibilityEnum2Key =
 
 export const getProjectsStatus200ProjectsFrameworkEnum2 = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -88481,6 +90154,14 @@ export const getProjectsStatus200ProjectsPasswordProtectionDeploymentTypeEnum = 
 export type GetProjectsStatus200ProjectsPasswordProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsPasswordProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsPasswordProtectionDeploymentTypeEnum];
 
+export const getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum2 = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum2Key =
+	(typeof getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum2)[keyof typeof getProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum2];
+
 export const getProjectsStatus200ProjectsResourceConfigBuildMachineElasticReasonEnum2 = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -88669,6 +90350,7 @@ export type AlgoEnum4Key = (typeof algoEnum4)[keyof typeof algoEnum4];
 
 export const getProjectsStatus200ProjectsServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -89701,6 +91383,13 @@ export type GetProjectsStatus200 =
 					 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 					 */
 					resourceConfig: {
+						buildMachine?:
+							| {
+									architecture?:
+										| GetProjectsStatus200ResourceConfigBuildMachineArchitectureEnumKey
+										| undefined;
+							  }
+							| undefined;
 						buildMachineElasticLastUpdated?: number | undefined;
 						buildMachineElasticReason?:
 							| GetProjectsStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -91101,6 +92790,13 @@ export type GetProjectsStatus200 =
 						 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 						 */
 						resourceConfig: {
+							buildMachine?:
+								| {
+										architecture?:
+											| GetProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnumKey
+											| undefined;
+								  }
+								| undefined;
 							buildMachineElasticLastUpdated?: number | undefined;
 							buildMachineElasticReason?:
 								| GetProjectsStatus200ProjectsResourceConfigBuildMachineElasticReasonEnumKey
@@ -92058,6 +93754,13 @@ export type GetProjectsStatus200 =
 						 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 						 */
 						defaultResourceConfig: {
+							buildMachine?:
+								| {
+										architecture?:
+											| GetProjectsStatus200ProjectsDefaultResourceConfigBuildMachineArchitectureEnumKey
+											| undefined;
+								  }
+								| undefined;
 							buildMachineElasticLastUpdated?: number | undefined;
 							buildMachineElasticReason?:
 								| GetProjectsStatus200ProjectsDefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -94277,6 +95980,13 @@ export type GetProjectsStatus200 =
 						 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 						 */
 						resourceConfig: {
+							buildMachine?:
+								| {
+										architecture?:
+											| GetProjectsStatus200ProjectsResourceConfigBuildMachineArchitectureEnum2Key
+											| undefined;
+								  }
+								| undefined;
 							buildMachineElasticLastUpdated?: number | undefined;
 							buildMachineElasticReason?:
 								| GetProjectsStatus200ProjectsResourceConfigBuildMachineElasticReasonEnum2Key
@@ -95178,6 +96888,14 @@ export const createProjectStatus200CustomEnvironmentsTypeEnum = {
 export type CreateProjectStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof createProjectStatus200CustomEnvironmentsTypeEnum)[keyof typeof createProjectStatus200CustomEnvironmentsTypeEnum];
 
+export const createProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CreateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof createProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof createProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const createProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -95349,6 +97067,7 @@ export type CreateProjectStatus200EnvVisibilityEnumKey =
 
 export const createProjectStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -95565,6 +97284,14 @@ export const createProjectStatus200PasswordProtectionDeploymentTypeEnum = {
 export type CreateProjectStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof createProjectStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof createProjectStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const createProjectStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CreateProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof createProjectStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof createProjectStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const createProjectStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -95752,6 +97479,7 @@ export type AlgoEnum5Key = (typeof algoEnum5)[keyof typeof algoEnum5];
 
 export const createProjectStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -96340,6 +98068,13 @@ export type CreateProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| CreateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| CreateProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -98547,6 +100282,13 @@ export type CreateProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| CreateProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| CreateProjectStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -99169,6 +100911,8 @@ export type CreateProjectStatus500 = unknown;
 
 export type CreateProjectStatus502 = unknown;
 
+export type CreateProjectStatus503 = unknown;
+
 export const createProjectRequestExpirationTimeframeEnum = {
 	"1-day": "1-day",
 	"1-hour": "1-hour",
@@ -99210,6 +100954,7 @@ export type CreateProjectRequestEnvironmentVariablesTypeEnumKey =
 
 export const createProjectRequestFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -99430,6 +101175,14 @@ export const createProjectRequestResourceConfigBuildQueueConfigurationEnum = {
 
 export type CreateProjectRequestResourceConfigBuildQueueConfigurationEnumKey =
 	(typeof createProjectRequestResourceConfigBuildQueueConfigurationEnum)[keyof typeof createProjectRequestResourceConfigBuildQueueConfigurationEnum];
+
+export const createProjectRequestResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type CreateProjectRequestResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof createProjectRequestResourceConfigBuildMachineArchitectureEnum)[keyof typeof createProjectRequestResourceConfigBuildMachineArchitectureEnum];
 
 export type CreateProjectBody =
 	| {
@@ -99660,6 +101413,13 @@ export type CreateProjectBody =
 							  }
 							| undefined;
 						enableFunctionsBeta?: boolean | undefined;
+						buildMachine?:
+							| {
+									architecture?:
+										| CreateProjectRequestResourceConfigBuildMachineArchitectureEnumKey
+										| undefined;
+							  }
+							| undefined;
 				  }
 				| undefined;
 	  }
@@ -99685,6 +101445,7 @@ export type CreateProjectResponses = {
 	"429": CreateProjectStatus429;
 	"500": CreateProjectStatus500;
 	"502": CreateProjectStatus502;
+	"503": CreateProjectStatus503;
 };
 
 /**
@@ -99989,6 +101750,14 @@ export const getProjectStatus200CustomEnvironmentsTypeEnum = {
 export type GetProjectStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof getProjectStatus200CustomEnvironmentsTypeEnum)[keyof typeof getProjectStatus200CustomEnvironmentsTypeEnum];
 
+export const getProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof getProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const getProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -100159,6 +101928,7 @@ export type GetProjectStatus200EnvVisibilityEnumKey =
 
 export const getProjectStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -100375,6 +102145,14 @@ export const getProjectStatus200PasswordProtectionDeploymentTypeEnum = {
 export type GetProjectStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof getProjectStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof getProjectStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const getProjectStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type GetProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof getProjectStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof getProjectStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const getProjectStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -100562,6 +102340,7 @@ export type AlgoEnum6Key = (typeof algoEnum6)[keyof typeof algoEnum6];
 
 export const getProjectStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -101149,6 +102928,13 @@ export type GetProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| GetProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| GetProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -103369,6 +105155,13 @@ export type GetProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| GetProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| GetProjectStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -104157,6 +105950,14 @@ export const updateProjectStatus200CustomEnvironmentsTypeEnum = {
 export type UpdateProjectStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof updateProjectStatus200CustomEnvironmentsTypeEnum)[keyof typeof updateProjectStatus200CustomEnvironmentsTypeEnum];
 
+export const updateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UpdateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof updateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof updateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const updateProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -104328,6 +106129,7 @@ export type UpdateProjectStatus200EnvVisibilityEnumKey =
 
 export const updateProjectStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -104544,6 +106346,14 @@ export const updateProjectStatus200PasswordProtectionDeploymentTypeEnum = {
 export type UpdateProjectStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof updateProjectStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof updateProjectStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const updateProjectStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UpdateProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof updateProjectStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof updateProjectStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const updateProjectStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -104731,6 +106541,7 @@ export type AlgoEnum7Key = (typeof algoEnum7)[keyof typeof algoEnum7];
 
 export const updateProjectStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -105319,6 +107130,13 @@ export type UpdateProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UpdateProjectStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UpdateProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -107526,6 +109344,13 @@ export type UpdateProjectStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UpdateProjectStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UpdateProjectStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -108148,6 +109973,7 @@ export type UpdateProjectStatus503 = unknown;
 
 export const updateProjectRequestFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -108302,6 +110128,14 @@ export const updateProjectRequestResourceConfigBuildMachineElasticTransitionDire
 
 export type UpdateProjectRequestResourceConfigBuildMachineElasticTransitionDirectionEnumKey =
 	(typeof updateProjectRequestResourceConfigBuildMachineElasticTransitionDirectionEnum)[keyof typeof updateProjectRequestResourceConfigBuildMachineElasticTransitionDirectionEnum];
+
+export const updateProjectRequestResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UpdateProjectRequestResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof updateProjectRequestResourceConfigBuildMachineArchitectureEnum)[keyof typeof updateProjectRequestResourceConfigBuildMachineArchitectureEnum];
 
 export const updateProjectRequestTracingSamplingRulesEnvEnum = {
 	preview: "preview",
@@ -108588,6 +110422,13 @@ export type UpdateProjectBody = {
 					| undefined;
 				isNSNBDisabled?: boolean | undefined;
 				enableFunctionsBeta?: boolean | undefined;
+				buildMachine?:
+					| {
+							architecture?:
+								| UpdateProjectRequestResourceConfigBuildMachineArchitectureEnumKey
+								| undefined;
+					  }
+					| undefined;
 		  }
 		| undefined;
 	/**
@@ -108837,7 +110678,8 @@ export type UpdateProjectBody = {
 		  } | null)
 		| undefined;
 	/**
-	 * @description Deployment Protection Trusted Sources
+	 * @description Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.
+	 * @deprecated
 	 */
 	trustedSources?:
 		| ({
@@ -109289,6 +111131,14 @@ export const uploadProjectAvatarStatus200CustomEnvironmentsTypeEnum = {
 export type UploadProjectAvatarStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200CustomEnvironmentsTypeEnum)[keyof typeof uploadProjectAvatarStatus200CustomEnvironmentsTypeEnum];
 
+export const uploadProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UploadProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof uploadProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof uploadProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const uploadProjectAvatarStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -109460,6 +111310,7 @@ export type UploadProjectAvatarStatus200EnvVisibilityEnumKey =
 
 export const uploadProjectAvatarStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -109676,6 +111527,14 @@ export const uploadProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum = 
 export type UploadProjectAvatarStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof uploadProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const uploadProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UploadProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof uploadProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof uploadProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const uploadProjectAvatarStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -109864,6 +111723,7 @@ export type AlgoEnum8Key = (typeof algoEnum8)[keyof typeof algoEnum8];
 
 export const uploadProjectAvatarStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -110456,6 +112316,13 @@ export type UploadProjectAvatarStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UploadProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UploadProjectAvatarStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -112668,6 +114535,13 @@ export type UploadProjectAvatarStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UploadProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UploadProjectAvatarStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -113473,6 +115347,14 @@ export const deleteProjectAvatarStatus200CustomEnvironmentsTypeEnum = {
 export type DeleteProjectAvatarStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200CustomEnvironmentsTypeEnum)[keyof typeof deleteProjectAvatarStatus200CustomEnvironmentsTypeEnum];
 
+export const deleteProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type DeleteProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof deleteProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof deleteProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const deleteProjectAvatarStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -113644,6 +115526,7 @@ export type DeleteProjectAvatarStatus200EnvVisibilityEnumKey =
 
 export const deleteProjectAvatarStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -113860,6 +115743,14 @@ export const deleteProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum = 
 export type DeleteProjectAvatarStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof deleteProjectAvatarStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const deleteProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type DeleteProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof deleteProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof deleteProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const deleteProjectAvatarStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -114048,6 +115939,7 @@ export type AlgoEnum9Key = (typeof algoEnum9)[keyof typeof algoEnum9];
 
 export const deleteProjectAvatarStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -114640,6 +116532,13 @@ export type DeleteProjectAvatarStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| DeleteProjectAvatarStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| DeleteProjectAvatarStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -116852,6 +118751,13 @@ export type DeleteProjectAvatarStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| DeleteProjectAvatarStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| DeleteProjectAvatarStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -125116,6 +127022,355 @@ export type UpdateProjectProtectionBypassResponses = {
  */
 export type UpdateProjectProtectionBypassResponse = UpdateProjectProtectionBypassStatus200;
 
+export type GetProjectTrustedSourcesPath = {
+	/**
+	 * @description The unique project identifier or the project name
+	 */
+	idOrName: string;
+};
+
+export type GetProjectTrustedSourcesQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetProjectTrustedSourcesStatus200 = {
+	trustedSources: {
+		/**
+		 * @description Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+		 */
+		enableVercelCiSameRepository?: (false | true) | undefined;
+		oidcProviders?:
+			| {
+					[key: string]: {
+						to:
+							| {
+									preset?: "all-custom" | undefined;
+									/**
+									 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: string[];
+							  }
+							| {
+									preset: "all-custom";
+									/**
+									 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs?: string[] | undefined;
+							  };
+						claims: {
+							[key: string]: string[];
+						};
+						label?: string | undefined;
+					}[];
+			  }
+			| undefined;
+		projects?:
+			| {
+					[key: string]: {
+						/**
+						 * @description Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+						 */
+						customAllow?:
+							| {
+									from:
+										| {
+												preset?: "all-custom" | undefined;
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs: string[];
+										  }
+										| {
+												preset: "all-custom";
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs?: string[] | undefined;
+										  };
+									to:
+										| {
+												preset?: "all-custom" | undefined;
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs: string[];
+										  }
+										| {
+												preset: "all-custom";
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs?: string[] | undefined;
+										  };
+							  }[]
+							| undefined;
+						label?: string | undefined;
+					};
+			  }
+			| undefined;
+	} | null;
+};
+
+export type GetProjectTrustedSourcesStatus400 = unknown;
+
+export type GetProjectTrustedSourcesStatus401 = unknown;
+
+export type GetProjectTrustedSourcesStatus403 = unknown;
+
+export type GetProjectTrustedSourcesStatus404 = unknown;
+
+export type GetProjectTrustedSourcesStatus410 = unknown;
+
+export type GetProjectTrustedSourcesOptions = {
+	body?: never | undefined;
+	path: GetProjectTrustedSourcesPath;
+	query?: GetProjectTrustedSourcesQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetProjectTrustedSourcesResponses = {
+	"200": GetProjectTrustedSourcesStatus200;
+	"400": GetProjectTrustedSourcesStatus400;
+	"401": GetProjectTrustedSourcesStatus401;
+	"403": GetProjectTrustedSourcesStatus403;
+	"404": GetProjectTrustedSourcesStatus404;
+	"410": GetProjectTrustedSourcesStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetProjectTrustedSourcesResponse = GetProjectTrustedSourcesStatus200;
+
+export type UpdateProjectTrustedSourcesPath = {
+	/**
+	 * @description The unique project identifier or the project name
+	 */
+	idOrName: string;
+};
+
+export type UpdateProjectTrustedSourcesQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type UpdateProjectTrustedSourcesStatus200 = {
+	trustedSources: {
+		/**
+		 * @description Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+		 */
+		enableVercelCiSameRepository?: (false | true) | undefined;
+		oidcProviders?:
+			| {
+					[key: string]: {
+						to:
+							| {
+									preset?: "all-custom" | undefined;
+									/**
+									 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs: string[];
+							  }
+							| {
+									preset: "all-custom";
+									/**
+									 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+									 */
+									slugs?: string[] | undefined;
+							  };
+						claims: {
+							[key: string]: string[];
+						};
+						label?: string | undefined;
+					}[];
+			  }
+			| undefined;
+		projects?:
+			| {
+					[key: string]: {
+						/**
+						 * @description Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+						 */
+						customAllow?:
+							| {
+									from:
+										| {
+												preset?: "all-custom" | undefined;
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs: string[];
+										  }
+										| {
+												preset: "all-custom";
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs?: string[] | undefined;
+										  };
+									to:
+										| {
+												preset?: "all-custom" | undefined;
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs: string[];
+										  }
+										| {
+												preset: "all-custom";
+												/**
+												 * @description System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+												 */
+												slugs?: string[] | undefined;
+										  };
+							  }[]
+							| undefined;
+						label?: string | undefined;
+					};
+			  }
+			| undefined;
+	} | null;
+};
+
+export type UpdateProjectTrustedSourcesStatus400 = unknown;
+
+export type UpdateProjectTrustedSourcesStatus401 = unknown;
+
+export type UpdateProjectTrustedSourcesStatus403 = unknown;
+
+export type UpdateProjectTrustedSourcesStatus404 = unknown;
+
+export type UpdateProjectTrustedSourcesStatus409 = unknown;
+
+export type UpdateProjectTrustedSourcesStatus410 = unknown;
+
+export type UpdateProjectTrustedSourcesBody =
+	| {
+			/**
+			 * @description Deployment Protection Trusted Sources
+			 */
+			trustedSources: {
+				/**
+				 * @description Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable.
+				 */
+				enableVercelCiSameRepository?: boolean | undefined;
+				projects?:
+					| {
+							[key: string]: {
+								/**
+								 * @description The label or description of the trusted source
+								 * @maxLength 100
+								 */
+								label?: string | undefined;
+								/**
+								 * @description Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project.
+								 */
+								customAllow?:
+									| {
+											/**
+											 * @description A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+											 */
+											to: (
+												| {
+														slugs: string[];
+												  }
+												| {
+														preset: "all-custom";
+												  }
+											) & {
+												slugs?: string[] | undefined;
+												preset?: "all-custom" | undefined;
+											};
+											/**
+											 * @description A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+											 */
+											from: (
+												| {
+														slugs: string[];
+												  }
+												| {
+														preset: "all-custom";
+												  }
+											) & {
+												slugs?: string[] | undefined;
+												preset?: "all-custom" | undefined;
+											};
+									  }[]
+									| undefined;
+							};
+					  }
+					| undefined;
+				oidcProviders?:
+					| {
+							[key: string]: {
+								/**
+								 * @description The label or description of the trusted source
+								 * @maxLength 100
+								 */
+								label?: string | undefined;
+								/**
+								 * @description A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
+								 */
+								to: (
+									| {
+											slugs: string[];
+									  }
+									| {
+											preset: "all-custom";
+									  }
+								) & {
+									slugs?: string[] | undefined;
+									preset?: "all-custom" | undefined;
+								};
+								claims: {
+									[key: string]: string[];
+								};
+							}[];
+					  }
+					| undefined;
+			} | null;
+	  }
+	| undefined;
+
+export type UpdateProjectTrustedSourcesOptions = {
+	body?: UpdateProjectTrustedSourcesBody | undefined;
+	path: UpdateProjectTrustedSourcesPath;
+	query?: UpdateProjectTrustedSourcesQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type UpdateProjectTrustedSourcesResponses = {
+	"200": UpdateProjectTrustedSourcesStatus200;
+	"400": UpdateProjectTrustedSourcesStatus400;
+	"401": UpdateProjectTrustedSourcesStatus401;
+	"403": UpdateProjectTrustedSourcesStatus403;
+	"404": UpdateProjectTrustedSourcesStatus404;
+	"409": UpdateProjectTrustedSourcesStatus409;
+	"410": UpdateProjectTrustedSourcesStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateProjectTrustedSourcesResponse = UpdateProjectTrustedSourcesStatus200;
+
 export type RequestRollbackPath = {
 	projectId: string;
 	/**
@@ -125398,6 +127653,14 @@ export const updateMicrofrontendsStatus200CustomEnvironmentsTypeEnum = {
 export type UpdateMicrofrontendsStatus200CustomEnvironmentsTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200CustomEnvironmentsTypeEnum)[keyof typeof updateMicrofrontendsStatus200CustomEnvironmentsTypeEnum];
 
+export const updateMicrofrontendsStatus200DefaultResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UpdateMicrofrontendsStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof updateMicrofrontendsStatus200DefaultResourceConfigBuildMachineArchitectureEnum)[keyof typeof updateMicrofrontendsStatus200DefaultResourceConfigBuildMachineArchitectureEnum];
+
 export const updateMicrofrontendsStatus200DefaultResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -125570,6 +127833,7 @@ export type UpdateMicrofrontendsStatus200EnvVisibilityEnumKey =
 
 export const updateMicrofrontendsStatus200FrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -125786,6 +128050,14 @@ export const updateMicrofrontendsStatus200PasswordProtectionDeploymentTypeEnum =
 export type UpdateMicrofrontendsStatus200PasswordProtectionDeploymentTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200PasswordProtectionDeploymentTypeEnum)[keyof typeof updateMicrofrontendsStatus200PasswordProtectionDeploymentTypeEnum];
 
+export const updateMicrofrontendsStatus200ResourceConfigBuildMachineArchitectureEnum = {
+	arm64: "arm64",
+	x86_64: "x86_64",
+} as const;
+
+export type UpdateMicrofrontendsStatus200ResourceConfigBuildMachineArchitectureEnumKey =
+	(typeof updateMicrofrontendsStatus200ResourceConfigBuildMachineArchitectureEnum)[keyof typeof updateMicrofrontendsStatus200ResourceConfigBuildMachineArchitectureEnum];
+
 export const updateMicrofrontendsStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"basic-floor": "basic-floor",
 	"build-timeout-failure": "build-timeout-failure",
@@ -125974,6 +128246,7 @@ export type AlgoEnum10Key = (typeof algoEnum10)[keyof typeof algoEnum10];
 
 export const updateMicrofrontendsStatus200ServicesFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -126566,6 +128839,13 @@ export type UpdateMicrofrontendsStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	defaultResourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UpdateMicrofrontendsStatus200DefaultResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UpdateMicrofrontendsStatus200DefaultResourceConfigBuildMachineElasticReasonEnumKey
@@ -128778,6 +131058,13 @@ export type UpdateMicrofrontendsStatus200 = {
 	 * @description Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	 */
 	resourceConfig: {
+		buildMachine?:
+			| {
+					architecture?:
+						| UpdateMicrofrontendsStatus200ResourceConfigBuildMachineArchitectureEnumKey
+						| undefined;
+			  }
+			| undefined;
 		buildMachineElasticLastUpdated?: number | undefined;
 		buildMachineElasticReason?:
 			| UpdateMicrofrontendsStatus200ResourceConfigBuildMachineElasticReasonEnumKey
@@ -157739,6 +160026,7 @@ export type GetStorageStoresByIdStatus200StoreProjectFilterGitProvidersEnumKey =
 
 export const getStorageStoresByIdStatus200StoreProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -157852,7 +160140,7 @@ export type GetStorageStoresByIdStatus200StoreTypeEnumKey =
 
 export type GetStorageStoresByIdStatus200 = {
 	/**
-	 * @description The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+	 * @description The requested store.
 	 */
 	store: {
 		projectFilter?:
@@ -157963,6 +160251,7 @@ export type CreateStorageStoresBlobStatus200StoreProjectFilterGitProvidersEnumKe
 
 export const createStorageStoresBlobStatus200StoreProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -158107,7 +160396,7 @@ export type CreateStorageStoresBlobStatus200StoreBillingStateEnumKey =
 
 export type CreateStorageStoresBlobStatus200 = {
 	/**
-	 * @description OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+	 * @description The newly created Blob store.
 	 */
 	store: {
 		projectFilter?:
@@ -158229,6 +160518,7 @@ export type CreateStorageStoresBlobRequestAccessEnumKey =
 export type CreateStorageStoresBlobBody =
 	| {
 			/**
+			 * @description Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case.
 			 * @maxLength 70
 			 */
 			name: string;
@@ -158348,6 +160638,7 @@ export type CreateIntegrationStoreDirectStatus200StoreProjectFilterGitProvidersE
 
 export const createIntegrationStoreDirectStatus200StoreProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -169066,6 +171357,7 @@ export type GetWebhooksStatus200EventsEnumKey =
 
 export const getWebhooksStatus200ProjectsMetadataFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
@@ -171264,6 +173556,7 @@ export type GetDeploymentsStatus200DeploymentsPlatformOriginTypeEnumKey =
 
 export const getDeploymentsStatus200DeploymentsProjectSettingsFrameworkEnum = {
 	"actix-web": "actix-web",
+	adonisjs: "adonisjs",
 	angular: "angular",
 	ash: "ash",
 	astro: "astro",
