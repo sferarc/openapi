@@ -20,7 +20,8 @@ catalog:
   '@types/react-dom': 19.3.0
   ai: 7.1.15
   better-auth: 1.7.31
-  bunchee: 7.2.0
+  # bunchee 7.2.0 overflows the stack in createChunkSourcemap when building litellm-api.
+  bunchee: 7.1.1
   case: 1.6.3
   class-variance-authority: 0.7.1
   clsx: 2.1.1
