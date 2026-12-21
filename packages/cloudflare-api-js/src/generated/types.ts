@@ -15410,7 +15410,8 @@ export type AnalyticsSqlIntrospectionDataset = {
    */
   columns?: AnalyticsSqlIntrospectionColumn[] | undefined;
   /**
-   * @description Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`.
+   * @description Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.
+   * @deprecated
    */
   custom_attributes?: AnalyticsSqlCustomAttribute[] | undefined;
   /**
@@ -15464,8 +15465,9 @@ export type AnalyticsSqlLogExplorerQueryResponse = {
 
 export type AnalyticsSqlSqlQueryAccountScope = {
   /**
-   * @description Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.
+   * @description Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.
    *
+   * @deprecated
    * @pattern ^[0-9a-f]{32}$
    * @example 0123456789abcdef0123456789abcdef
    */
@@ -32829,7 +32831,6 @@ export type CustomPagesStateKey = (typeof customPagesState)[keyof typeof customP
 /**
  * @description The URL associated with the custom page.
  * Format: `uri`
- * @default ''
  */
 export type CustomPagesUrl = string
 
@@ -32869,7 +32870,6 @@ export type CustomPagesCustomPage = {
    * @description The URL associated with the custom page.
    *
    * Format: `uri`
-   * @default ''
    * @example http://www.example.com
    */
   url?: CustomPagesUrl | undefined;
@@ -131405,6 +131405,9 @@ export type SqlApiQueryGetStatus429Headers = {
   'Retry-After'?: number | undefined;
 }
 
+/**
+ * @deprecated
+ */
 export type SqlApiQueryGetOptions = {
   body?: never | undefined;
   path?: never | undefined;
@@ -131470,6 +131473,9 @@ export type SqlApiQueryPostStatus429Headers = {
 
 export type SqlApiQueryPostBody = AnalyticsSqlSqlQueryRequest
 
+/**
+ * @deprecated
+ */
 export type SqlApiQueryPostOptions = {
   body: SqlApiQueryPostBody;
   path?: never | undefined;
@@ -131513,8 +131519,9 @@ export type SqlApiIntrospectionQuery = {
    */
   include_columns?: boolean | undefined;
   /**
-   * @description Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.
+   * @description Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
    *
+   * @deprecated
    * @default false
    */
   include_custom_attributes?: boolean | undefined;
@@ -131558,6 +131565,9 @@ export type SqlApiIntrospectionStatus500 = string
 
 export type SqlApiIntrospectionStatus503 = string
 
+/**
+ * @deprecated
+ */
 export type SqlApiIntrospectionOptions = {
   body?: never | undefined;
   path?: never | undefined;
@@ -256000,8 +256010,10 @@ export type SqlApiIntrospectionAccountScopedQuery = {
    */
   include_columns?: boolean | undefined;
   /**
-   * @description Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.
+   * @description Deprecated. Use `include_attributes` instead.
+   * Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
    *
+   * @deprecated
    * @default false
    */
   include_custom_attributes?: boolean | undefined;
@@ -323408,7 +323420,6 @@ export type CustomPagesForAnAccountUpdateACustomPageBody = {
    * @description The URL associated with the custom page.
    *
    * Format: `uri`
-   * @default ''
    * @example http://www.example.com
    */
   url: CustomPagesUrl;
@@ -371331,6 +371342,12 @@ export type AgentsTracesListQuery = {
    */
   agent?: string | undefined;
   /**
+   * @description Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.
+   * @minLength 1
+   * @maxLength 512
+   */
+  conversation_id?: string | undefined;
+  /**
    * @description Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
    * @minimum 0
    */
@@ -416800,6 +416817,17 @@ export type SharedQueryPostStatus401 = {
   success: false;
 }
 
+export type SharedQueryPostStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
 export type SharedQueryPostStatus429 = {
   errors: {
     detail?: string | undefined;
@@ -417185,6 +417213,7 @@ export type SharedQueryPostResponses = {
   '200': SharedQueryPostStatus200;
   '400': SharedQueryPostStatus400;
   '401': SharedQueryPostStatus401;
+  '403': SharedQueryPostStatus403;
   '429': SharedQueryPostStatus429;
   '500': SharedQueryPostStatus500;
 }
@@ -417656,6 +417685,17 @@ export type TelemetryLiveTailHeartbeatGetStatus401 = {
   success: false;
 }
 
+export type TelemetryLiveTailHeartbeatGetStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
 export type TelemetryLiveTailHeartbeatGetStatus500 = {
   errors: {
     detail?: string | undefined;
@@ -417684,6 +417724,7 @@ export type TelemetryLiveTailHeartbeatGetOptions = {
 export type TelemetryLiveTailHeartbeatGetResponses = {
   '200': TelemetryLiveTailHeartbeatGetStatus200;
   '401': TelemetryLiveTailHeartbeatGetStatus401;
+  '403': TelemetryLiveTailHeartbeatGetStatus403;
   '500': TelemetryLiveTailHeartbeatGetStatus500;
 }
 
@@ -447392,7 +447433,6 @@ export type CustomPagesForAZoneUpdateACustomPageBody = {
    * @description The URL associated with the custom page.
    *
    * Format: `uri`
-   * @default ''
    * @example http://www.example.com
    */
   url: CustomPagesUrl;
@@ -474114,7 +474154,6 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdCustomPagesIdentifierBody = 
    * @description The URL associated with the custom page.
    *
    * Format: `uri`
-   * @default ''
    * @example http://www.example.com
    */
   url: CustomPagesUrl;
