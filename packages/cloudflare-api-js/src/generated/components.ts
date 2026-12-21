@@ -13970,6 +13970,7 @@ import type {
 	SharedQueryPostResponse,
 	SharedQueryPostStatus400,
 	SharedQueryPostStatus401,
+	SharedQueryPostStatus403,
 	SharedQueryPostStatus429,
 	SharedQueryPostStatus500,
 	ShareExcludedRecipientCreateBody,
@@ -14840,6 +14841,7 @@ import type {
 	TelemetryLiveTailHeartbeatGetPath,
 	TelemetryLiveTailHeartbeatGetResponse,
 	TelemetryLiveTailHeartbeatGetStatus401,
+	TelemetryLiveTailHeartbeatGetStatus403,
 	TelemetryLiveTailHeartbeatGetStatus500,
 	TelemetryLiveTailPostBody,
 	TelemetryLiveTailPostPath,
@@ -17696,6 +17698,7 @@ export async function aiModelCatalogGetModelSchema(
 /**
  * @summary Query analytics datasets
  * @description Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named `param_<name>`, such as `param_status=404` for `$status`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
+ * @deprecated
  * @link /analytics/sql
  */
 export async function sqlApiQueryGet(
@@ -17739,6 +17742,7 @@ export async function sqlApiQueryGet(
 /**
  * @summary Query analytics datasets
  * @description Executes a SQL query against the analytics datasets available to the caller. Send either raw SQL or a JSON object containing the query and optional positional or named parameters, time range, and account or zone scope. Raw SQL placeholders can also be bound with query parameters named `param_<name>`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
+ * @deprecated
  * @link /analytics/sql
  */
 export async function sqlApiQueryPost(
@@ -17785,6 +17789,7 @@ export async function sqlApiQueryPost(
  * The catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.
  * Workers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them.
  * Log Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.
+ * @deprecated
  * @link /analytics/sql/introspection
  */
 export async function sqlApiIntrospection(
@@ -46632,7 +46637,7 @@ export async function sqlApiQueryGetAccountScoped(
 
 /**
  * @summary Query analytics datasets
- * @description Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+ * @description Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
  * @link /accounts/{accountId}/analytics/sql
  */
 export async function sqlApiQueryPostAccountScoped(
@@ -46680,7 +46685,7 @@ export async function sqlApiQueryPostAccountScoped(
 
 /**
  * @summary List available analytics datasets
- * @description Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+ * @description Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
  * @link /accounts/{accountId}/analytics/sql/introspection
  */
 export async function sqlApiIntrospectionAccountScoped(
@@ -115697,7 +115702,7 @@ export async function agentsSessionsList(
 
 /**
  * @summary List Agent Traces
- * @description Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
+ * @description Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
  * @link /accounts/{accountId}/observability/agents/traces
  */
 export async function agentsTracesList(
@@ -146028,7 +146033,7 @@ export async function durableObjectsNamespaceListNamespaces(
 
 /**
  * @summary Export a Durable Object's SQLite database
- * @description Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+ * @description Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction. Export requires edit access to the Worker that owns the namespace.
  * @link /accounts/{accountId}/workers/durable_objects/namespaces/{id}/export
  */
 export async function durableObjectsNamespaceExport(
@@ -147372,6 +147377,7 @@ export async function sharedQueryPost(
 		ErrorWrapper<
 			| SharedQueryPostStatus400
 			| SharedQueryPostStatus401
+			| SharedQueryPostStatus403
 			| SharedQueryPostStatus429
 			| SharedQueryPostStatus500
 		>,
@@ -147550,7 +147556,11 @@ export async function telemetryLiveTailHeartbeatGet(
 	}
 	const data = await request<
 		TelemetryLiveTailHeartbeatGetResponse,
-		ErrorWrapper<TelemetryLiveTailHeartbeatGetStatus401 | TelemetryLiveTailHeartbeatGetStatus500>,
+		ErrorWrapper<
+			| TelemetryLiveTailHeartbeatGetStatus401
+			| TelemetryLiveTailHeartbeatGetStatus403
+			| TelemetryLiveTailHeartbeatGetStatus500
+		>,
 		TelemetryLiveTailHeartbeatGetBody,
 		Record<string, string>,
 		Record<string, string>,
