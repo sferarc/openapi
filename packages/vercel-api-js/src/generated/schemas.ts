@@ -21704,7 +21704,7 @@ export const listObservabilityMetricsQueryProjectIdSchema = z
 	.optional();
 
 /**
- * Case-insensitive substring of the metric ID, not its description.
+ * Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).
  * @example 'vercel.cdn_request.count'
  */
 export const listObservabilityMetricsQuerySearchSchema = z.string().min(1).max(100).optional();
@@ -49480,7 +49480,7 @@ export const createDrainStatus200Schema = z.union([
 		teamId: z.string().nullish(),
 		updatedAt: z.number(),
 		/**
-		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 		 */
 		deliveryStats: z
 			.object({
@@ -49748,7 +49748,7 @@ export const createDrainStatus200Schema = z.union([
 		teamId: z.string().nullish(),
 		updatedAt: z.number(),
 		/**
-		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 		 */
 		deliveryStats: z
 			.object({
@@ -50274,7 +50274,7 @@ export const getDrainsStatus200Schema = z.object({
 				teamId: z.string().nullish(),
 				updatedAt: z.number(),
 				/**
-				 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+				 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 				 */
 				deliveryStats: z
 					.object({
@@ -50544,7 +50544,7 @@ export const getDrainsStatus200Schema = z.object({
 				teamId: z.string().nullish(),
 				updatedAt: z.number(),
 				/**
-				 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+				 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 				 */
 				deliveryStats: z
 					.object({
@@ -50935,7 +50935,7 @@ export const getDrainStatus200Schema = z.object({
 	teamId: z.string().nullish(),
 	updatedAt: z.number(),
 	/**
-	 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	 */
 	deliveryStats: z
 		.object({
@@ -51251,7 +51251,7 @@ export const updateDrainStatus200Schema = z.union([
 		teamId: z.string().nullish(),
 		updatedAt: z.number(),
 		/**
-		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 		 */
 		deliveryStats: z
 			.object({
@@ -51519,7 +51519,7 @@ export const updateDrainStatus200Schema = z.union([
 		teamId: z.string().nullish(),
 		updatedAt: z.number(),
 		/**
-		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 		 */
 		deliveryStats: z
 			.object({
