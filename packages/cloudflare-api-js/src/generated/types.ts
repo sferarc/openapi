@@ -106176,6 +106176,24 @@ export type TlsCertificatesAndHostnamesFallbackOriginResponse = TlsCertificatesA
 }
 
 /**
+ * @description Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses.
+ */
+export type TlsCertificatesAndHostnamesGeoKeyPolicy = {
+  /**
+   * @description Region to restrict the private key to. Use a `region_key` returned by the [List Zero Trust regions endpoint](/api/resources/zero_trust/subresources/regions/methods/list/).
+   * @minLength 1
+   * @example ca
+   */
+  region: string;
+  /**
+   * @description Use-case identifier for the key-wrapping policy. Use `gateway` for a Gateway inspection CA.
+   * @minLength 1
+   * @example gateway
+   */
+  use_case: string;
+}
+
+/**
  * @description The hostname for which the tls settings are set.
  */
 export type TlsCertificatesAndHostnamesHostname3 = string
@@ -106706,7 +106724,7 @@ export type TlsCertificatesAndHostnamesPolicy = string
 export type TlsCertificatesAndHostnamesPrivateKey = string
 
 /**
- * @description The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page.
+ * @description The private key for the certificate. Required for leaf certificates (`ca: false`) and whenever `geo_key_policy` is provided. Also needed for specific use cases such as using a custom certificate with Zero Trust's block page.
  */
 export type TlsCertificatesAndHostnamesPrivateKey4 = string
 
@@ -131641,9 +131659,9 @@ export type OriginCaListCertificatesQuery = {
 
 export type OriginCaListCertificatesStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection2
 
-export type OriginCaListCertificatesStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaListCertificatesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
-export type OriginCaListCertificatesStatus500 = TlsCertificatesAndHostnamesCertificateResponseCollection2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaListCertificatesStatus500 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type OriginCaListCertificatesOptions = {
   body?: never | undefined;
@@ -131665,9 +131683,9 @@ export type OriginCaListCertificatesResponse = OriginCaListCertificatesStatus200
 
 export type OriginCaCreateCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle2
 
-export type OriginCaCreateCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaCreateCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
-export type OriginCaCreateCertificateStatus500 = TlsCertificatesAndHostnamesCertificateResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaCreateCertificateStatus500 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type OriginCaCreateCertificateBody = {
   /**
@@ -322851,7 +322869,7 @@ export type CustomCsrsForAnAccountListCustomCsrsQuery = {
 
 export type CustomCsrsForAnAccountListCustomCsrsStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseCollection2
 
-export type CustomCsrsForAnAccountListCustomCsrsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseCollection2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAnAccountListCustomCsrsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAnAccountListCustomCsrsOptions = {
   body?: never | undefined;
@@ -322881,7 +322899,7 @@ export type CustomCsrsForAnAccountCreateCustomCsrPath = {
 
 export type CustomCsrsForAnAccountCreateCustomCsrStatus201 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2
 
-export type CustomCsrsForAnAccountCreateCustomCsrStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAnAccountCreateCustomCsrStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 /**
  * @description Request body for creating a custom CSR.
@@ -322922,7 +322940,7 @@ export type CustomCsrsForAnAccountDeleteCustomCsrPath = {
 
 export type CustomCsrsForAnAccountDeleteCustomCsrStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly
 
-export type CustomCsrsForAnAccountDeleteCustomCsrStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAnAccountDeleteCustomCsrStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAnAccountDeleteCustomCsrOptions = {
   body?: never | undefined;
@@ -322958,7 +322976,7 @@ export type CustomCsrsForAnAccountCustomCsrDetailsPath = {
 
 export type CustomCsrsForAnAccountCustomCsrDetailsStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2
 
-export type CustomCsrsForAnAccountCustomCsrDetailsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAnAccountCustomCsrDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAnAccountCustomCsrDetailsOptions = {
   body?: never | undefined;
@@ -370603,7 +370621,7 @@ export type MTlsCertificateManagementListMTlsCertificatesQuery = {
 
 export type MTlsCertificateManagementListMTlsCertificatesStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection5
 
-export type MTlsCertificateManagementListMTlsCertificatesStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection5 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type MTlsCertificateManagementListMTlsCertificatesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type MTlsCertificateManagementListMTlsCertificatesOptions = {
   body?: never | undefined;
@@ -370633,7 +370651,7 @@ export type MTlsCertificateManagementUploadMTlsCertificatePath = {
 
 export type MTlsCertificateManagementUploadMTlsCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSinglePost
 
-export type MTlsCertificateManagementUploadMTlsCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSinglePost & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type MTlsCertificateManagementUploadMTlsCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type MTlsCertificateManagementUploadMTlsCertificateBody = {
   /**
@@ -370668,12 +370686,16 @@ export type MTlsCertificateManagementUploadMTlsCertificateBody = {
    */
   certificates: TlsCertificatesAndHostnamesCertificates2;
   /**
+   * @description Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses.
+   */
+  geo_key_policy?: TlsCertificatesAndHostnamesGeoKeyPolicy | undefined;
+  /**
    * @description Optional unique name for the certificate. Only used for human readability.
    * @example example_ca_cert
    */
   name?: TlsCertificatesAndHostnamesName2 | undefined;
   /**
-   * @description The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page.
+   * @description The private key for the certificate. Required for leaf certificates (`ca: false`) and whenever `geo_key_policy` is provided. Also needed for specific use cases such as using a custom certificate with Zero Trust's block page.
    * @example -----BEGIN PRIVATE KEY-----
    * MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDEXDkcICRU3XBv
    * 9hiiPnBWIjgTQyowmVFxDr11mONgZB/cMYjE/OvQjvnpwNcOaSK16MOpAjNbELKR
@@ -370740,7 +370762,7 @@ export type MTlsCertificateManagementDeleteMTlsCertificatePath = {
 
 export type MTlsCertificateManagementDeleteMTlsCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle5
 
-export type MTlsCertificateManagementDeleteMTlsCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle5 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type MTlsCertificateManagementDeleteMTlsCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type MTlsCertificateManagementDeleteMTlsCertificateOptions = {
   body?: never | undefined;
@@ -370776,7 +370798,7 @@ export type MTlsCertificateManagementGetMTlsCertificatePath = {
 
 export type MTlsCertificateManagementGetMTlsCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle5
 
-export type MTlsCertificateManagementGetMTlsCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle5 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type MTlsCertificateManagementGetMTlsCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type MTlsCertificateManagementGetMTlsCertificateOptions = {
   body?: never | undefined;
@@ -370812,7 +370834,7 @@ export type MTlsCertificateManagementListMTlsCertificateAssociationsPath = {
 
 export type MTlsCertificateManagementListMTlsCertificateAssociationsStatus200 = TlsCertificatesAndHostnamesAssociationResponseCollection
 
-export type MTlsCertificateManagementListMTlsCertificateAssociationsStatus400 = TlsCertificatesAndHostnamesAssociationResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type MTlsCertificateManagementListMTlsCertificateAssociationsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type MTlsCertificateManagementListMTlsCertificateAssociationsOptions = {
   body?: never | undefined;
@@ -427412,9 +427434,9 @@ export type OriginCaGetCertificatePath = {
 
 export type OriginCaGetCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle2
 
-export type OriginCaGetCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaGetCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
-export type OriginCaGetCertificateStatus500 = TlsCertificatesAndHostnamesCertificateResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type OriginCaGetCertificateStatus500 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type OriginCaGetCertificateOptions = {
   body?: never | undefined;
@@ -441188,7 +441210,7 @@ export type CustomOriginTrustStoreListDetailsQuery = {
 
 export type CustomOriginTrustStoreListDetailsStatus200 = TlsCertificatesAndHostnamesCustomTrustStoreResponseCollection
 
-export type CustomOriginTrustStoreListDetailsStatus400 = TlsCertificatesAndHostnamesCustomTrustStoreResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomOriginTrustStoreListDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomOriginTrustStoreListDetailsOptions = {
   body?: never | undefined;
@@ -441218,7 +441240,7 @@ export type CustomOriginTrustStoreCreatePath = {
 
 export type CustomOriginTrustStoreCreateStatus200 = TlsCertificatesAndHostnamesCustomTrustStoreResponseSingle
 
-export type CustomOriginTrustStoreCreateStatus400 = TlsCertificatesAndHostnamesCustomTrustStoreResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomOriginTrustStoreCreateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomOriginTrustStoreCreateBody = {
   /**
@@ -441265,7 +441287,7 @@ export type CustomOriginTrustStoreDeletePath = {
 
 export type CustomOriginTrustStoreDeleteStatus200 = TlsCertificatesAndHostnamesCustomTrustStoreResponseIdOnly
 
-export type CustomOriginTrustStoreDeleteStatus400 = TlsCertificatesAndHostnamesCustomTrustStoreResponseIdOnly & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomOriginTrustStoreDeleteStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomOriginTrustStoreDeleteOptions = {
   body?: never | undefined;
@@ -441301,7 +441323,7 @@ export type CustomOriginTrustStoreDetailsPath = {
 
 export type CustomOriginTrustStoreDetailsStatus200 = TlsCertificatesAndHostnamesCustomTrustStoreResponseSingle
 
-export type CustomOriginTrustStoreDetailsStatus400 = TlsCertificatesAndHostnamesCustomTrustStoreResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomOriginTrustStoreDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomOriginTrustStoreDetailsOptions = {
   body?: never | undefined;
@@ -441331,7 +441353,7 @@ export type TotalTlsTotalTlsSettingsDetailsPath = {
 
 export type TotalTlsTotalTlsSettingsDetailsStatus200 = TlsCertificatesAndHostnamesTotalTlsSettingsResponse
 
-export type TotalTlsTotalTlsSettingsDetailsStatus400 = TlsCertificatesAndHostnamesTotalTlsSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type TotalTlsTotalTlsSettingsDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type TotalTlsTotalTlsSettingsDetailsOptions = {
   body?: never | undefined;
@@ -441361,7 +441383,7 @@ export type TotalTlsEnableOrDisableTotalTlsPath = {
 
 export type TotalTlsEnableOrDisableTotalTlsStatus200 = TlsCertificatesAndHostnamesTotalTlsSettingsResponse
 
-export type TotalTlsEnableOrDisableTotalTlsStatus400 = TlsCertificatesAndHostnamesTotalTlsSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type TotalTlsEnableOrDisableTotalTlsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type TotalTlsEnableOrDisableTotalTlsBody = {
   /**
@@ -445190,7 +445212,7 @@ export type ClientCertificateForAZoneCreateClientCertificatePath = {
 
 export type ClientCertificateForAZoneCreateClientCertificateStatus200 = TlsCertificatesAndHostnamesClientCertificateResponseSingle
 
-export type ClientCertificateForAZoneCreateClientCertificateStatus400 = TlsCertificatesAndHostnamesClientCertificateResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ClientCertificateForAZoneCreateClientCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ClientCertificateForAZoneCreateClientCertificateBody = {
   /**
@@ -445721,7 +445743,7 @@ export type CtAlertingGetSubscriptionPath = {
 
 export type CtAlertingGetSubscriptionStatus200 = TlsCertificatesAndHostnamesCtAlertingSubscriptionResponseSingle
 
-export type CtAlertingGetSubscriptionStatus400 = TlsCertificatesAndHostnamesCtAlertingSubscriptionResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CtAlertingGetSubscriptionStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CtAlertingGetSubscriptionOptions = {
   body?: never | undefined;
@@ -445751,7 +445773,7 @@ export type CtAlertingUpdateSubscriptionPath = {
 
 export type CtAlertingUpdateSubscriptionStatus200 = TlsCertificatesAndHostnamesCtAlertingSubscriptionResponseSingle
 
-export type CtAlertingUpdateSubscriptionStatus400 = TlsCertificatesAndHostnamesCtAlertingSubscriptionResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CtAlertingUpdateSubscriptionStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 /**
  * @description Request body for updating CT alerting subscription settings.
@@ -445829,7 +445851,7 @@ export type CustomSslForAZoneListSslConfigurationsQuery = {
 
 export type CustomSslForAZoneListSslConfigurationsStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection
 
-export type CustomSslForAZoneListSslConfigurationsStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneListSslConfigurationsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneListSslConfigurationsOptions = {
   body?: never | undefined;
@@ -445859,7 +445881,7 @@ export type CustomSslForAZoneCreateSslConfigurationPath = {
 
 export type CustomSslForAZoneCreateSslConfigurationStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle
 
-export type CustomSslForAZoneCreateSslConfigurationStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneCreateSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneCreateSslConfigurationBody = {
   /**
@@ -445984,7 +446006,7 @@ export type CustomSslForAZoneRePrioritizeSslCertificatesPath = {
 
 export type CustomSslForAZoneRePrioritizeSslCertificatesStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection
 
-export type CustomSslForAZoneRePrioritizeSslCertificatesStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneRePrioritizeSslCertificatesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneRePrioritizeSslCertificatesBody = {
   /**
@@ -446040,7 +446062,7 @@ export type CustomSslForAZoneDeleteSslConfigurationPath = {
 
 export type CustomSslForAZoneDeleteSslConfigurationStatus200 = TlsCertificatesAndHostnamesCertificateResponseIdOnly
 
-export type CustomSslForAZoneDeleteSslConfigurationStatus400 = TlsCertificatesAndHostnamesCertificateResponseIdOnly & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneDeleteSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneDeleteSslConfigurationOptions = {
   body?: never | undefined;
@@ -446076,7 +446098,7 @@ export type CustomSslForAZoneSslConfigurationDetailsPath = {
 
 export type CustomSslForAZoneSslConfigurationDetailsStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle
 
-export type CustomSslForAZoneSslConfigurationDetailsStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneSslConfigurationDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneSslConfigurationDetailsOptions = {
   body?: never | undefined;
@@ -446112,7 +446134,7 @@ export type CustomSslForAZoneEditSslConfigurationPath = {
 
 export type CustomSslForAZoneEditSslConfigurationStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle
 
-export type CustomSslForAZoneEditSslConfigurationStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomSslForAZoneEditSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomSslForAZoneEditSslConfigurationBody = {
   /**
@@ -446247,7 +446269,7 @@ export type CustomCsrsForAZoneListCustomCsrsQuery = {
 
 export type CustomCsrsForAZoneListCustomCsrsStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseCollection
 
-export type CustomCsrsForAZoneListCustomCsrsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAZoneListCustomCsrsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAZoneListCustomCsrsOptions = {
   body?: never | undefined;
@@ -446277,7 +446299,7 @@ export type CustomCsrsForAZoneCreateCustomCsrPath = {
 
 export type CustomCsrsForAZoneCreateCustomCsrStatus201 = TlsCertificatesAndHostnamesCustomCsrResponseSingle
 
-export type CustomCsrsForAZoneCreateCustomCsrStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAZoneCreateCustomCsrStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 /**
  * @description Request body for creating a custom CSR.
@@ -446318,7 +446340,7 @@ export type CustomCsrsForAZoneDeleteCustomCsrPath = {
 
 export type CustomCsrsForAZoneDeleteCustomCsrStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly
 
-export type CustomCsrsForAZoneDeleteCustomCsrStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAZoneDeleteCustomCsrStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAZoneDeleteCustomCsrOptions = {
   body?: never | undefined;
@@ -446354,7 +446376,7 @@ export type CustomCsrsForAZoneCustomCsrDetailsPath = {
 
 export type CustomCsrsForAZoneCustomCsrDetailsStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseSingle
 
-export type CustomCsrsForAZoneCustomCsrDetailsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomCsrsForAZoneCustomCsrDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomCsrsForAZoneCustomCsrDetailsOptions = {
   body?: never | undefined;
@@ -446548,7 +446570,7 @@ export type CustomHostnameForAZoneListCustomHostnamesQuery = {
 
 export type CustomHostnameForAZoneListCustomHostnamesStatus200 = TlsCertificatesAndHostnamesCustomHostnameResponseCollection
 
-export type CustomHostnameForAZoneListCustomHostnamesStatus400 = TlsCertificatesAndHostnamesCustomHostnameResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameForAZoneListCustomHostnamesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameForAZoneListCustomHostnamesOptions = {
   body?: never | undefined;
@@ -446578,7 +446600,7 @@ export type CustomHostnameForAZoneCreateCustomHostnamePath = {
 
 export type CustomHostnameForAZoneCreateCustomHostnameStatus200 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle
 
-export type CustomHostnameForAZoneCreateCustomHostnameStatus400 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameForAZoneCreateCustomHostnameStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameForAZoneCreateCustomHostnameBody = {
   /**
@@ -446635,7 +446657,7 @@ export type CustomHostnameFallbackOriginForAZoneDeleteFallbackOriginForCustomHos
 
 export type CustomHostnameFallbackOriginForAZoneDeleteFallbackOriginForCustomHostnamesStatus200 = TlsCertificatesAndHostnamesFallbackOriginResponse
 
-export type CustomHostnameFallbackOriginForAZoneDeleteFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesFallbackOriginResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameFallbackOriginForAZoneDeleteFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameFallbackOriginForAZoneDeleteFallbackOriginForCustomHostnamesOptions = {
   body?: never | undefined;
@@ -446665,7 +446687,7 @@ export type CustomHostnameFallbackOriginForAZoneGetFallbackOriginForCustomHostna
 
 export type CustomHostnameFallbackOriginForAZoneGetFallbackOriginForCustomHostnamesStatus200 = TlsCertificatesAndHostnamesFallbackOriginResponse
 
-export type CustomHostnameFallbackOriginForAZoneGetFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesFallbackOriginResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameFallbackOriginForAZoneGetFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameFallbackOriginForAZoneGetFallbackOriginForCustomHostnamesOptions = {
   body?: never | undefined;
@@ -446695,7 +446717,7 @@ export type CustomHostnameFallbackOriginForAZoneUpdateFallbackOriginForCustomHos
 
 export type CustomHostnameFallbackOriginForAZoneUpdateFallbackOriginForCustomHostnamesStatus200 = TlsCertificatesAndHostnamesFallbackOriginResponse
 
-export type CustomHostnameFallbackOriginForAZoneUpdateFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesFallbackOriginResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameFallbackOriginForAZoneUpdateFallbackOriginForCustomHostnamesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameFallbackOriginForAZoneUpdateFallbackOriginForCustomHostnamesBody = {
   /**
@@ -446824,7 +446846,7 @@ export type CustomHostnameForAZoneCustomHostnameDetailsPath = {
 
 export type CustomHostnameForAZoneCustomHostnameDetailsStatus200 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle
 
-export type CustomHostnameForAZoneCustomHostnameDetailsStatus400 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameForAZoneCustomHostnameDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameForAZoneCustomHostnameDetailsOptions = {
   body?: never | undefined;
@@ -446861,7 +446883,7 @@ export type CustomHostnameForAZoneEditCustomHostnamePath = {
 
 export type CustomHostnameForAZoneEditCustomHostnameStatus200 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle
 
-export type CustomHostnameForAZoneEditCustomHostnameStatus400 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameForAZoneEditCustomHostnameStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameForAZoneEditCustomHostnameBody = {
   /**
@@ -447000,7 +447022,7 @@ export type CustomHostnameForAZoneEditCustomCertificateCustomHostnamePath = {
 
 export type CustomHostnameForAZoneEditCustomCertificateCustomHostnameStatus202 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle
 
-export type CustomHostnameForAZoneEditCustomCertificateCustomHostnameStatus400 = TlsCertificatesAndHostnamesCustomHostnameResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CustomHostnameForAZoneEditCustomCertificateCustomHostnameStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CustomHostnameForAZoneEditCustomCertificateCustomHostnameBody = TlsCertificatesAndHostnamesCustomCertAndKey
 
@@ -447471,7 +447493,7 @@ export type DcvDelegationUuidGetPath = {
 
 export type DcvDelegationUuidGetStatus200 = TlsCertificatesAndHostnamesDcvDelegationResponse
 
-export type DcvDelegationUuidGetStatus400 = TlsCertificatesAndHostnamesDcvDelegationResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type DcvDelegationUuidGetStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type DcvDelegationUuidGetOptions = {
   body?: never | undefined;
@@ -453492,7 +453514,7 @@ export type PerHostnameTlsSettingsListQuery = {
 
 export type PerHostnameTlsSettingsListStatus200 = TlsCertificatesAndHostnamesPerHostnameSettingsResponseCollection
 
-export type PerHostnameTlsSettingsListStatus400 = TlsCertificatesAndHostnamesPerHostnameSettingsResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameTlsSettingsListStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameTlsSettingsListOptions = {
   body?: never | undefined;
@@ -453535,7 +453557,7 @@ export type PerHostnameTlsSettingsDeletePath = {
 
 export type PerHostnameTlsSettingsDeleteStatus200 = TlsCertificatesAndHostnamesPerHostnameSettingsResponseDelete
 
-export type PerHostnameTlsSettingsDeleteStatus400 = TlsCertificatesAndHostnamesPerHostnameSettingsResponseDelete & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameTlsSettingsDeleteStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameTlsSettingsDeleteOptions = {
   body?: never | undefined;
@@ -453578,7 +453600,7 @@ export type PerHostnameTlsSettingsGetPath = {
 
 export type PerHostnameTlsSettingsGetStatus200 = TlsCertificatesAndHostnamesPerHostnameSettingsResponse
 
-export type PerHostnameTlsSettingsGetStatus400 = TlsCertificatesAndHostnamesPerHostnameSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameTlsSettingsGetStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameTlsSettingsGetOptions = {
   body?: never | undefined;
@@ -453621,7 +453643,7 @@ export type PerHostnameTlsSettingsPutPath = {
 
 export type PerHostnameTlsSettingsPutStatus200 = TlsCertificatesAndHostnamesPerHostnameSettingsResponse
 
-export type PerHostnameTlsSettingsPutStatus400 = TlsCertificatesAndHostnamesPerHostnameSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameTlsSettingsPutStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameTlsSettingsPutBody = {
   /**
@@ -454066,7 +454088,7 @@ export type KeylessSslForAZoneListKeylessSslConfigurationsQuery = {
 
 export type KeylessSslForAZoneListKeylessSslConfigurationsStatus200 = TlsCertificatesAndHostnamesKeylessResponseCollection
 
-export type KeylessSslForAZoneListKeylessSslConfigurationsStatus400 = TlsCertificatesAndHostnamesKeylessResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type KeylessSslForAZoneListKeylessSslConfigurationsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type KeylessSslForAZoneListKeylessSslConfigurationsOptions = {
   body?: never | undefined;
@@ -454096,7 +454118,7 @@ export type KeylessSslForAZoneCreateKeylessSslConfigurationPath = {
 
 export type KeylessSslForAZoneCreateKeylessSslConfigurationStatus200 = TlsCertificatesAndHostnamesKeylessResponseSingle
 
-export type KeylessSslForAZoneCreateKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesKeylessResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type KeylessSslForAZoneCreateKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type KeylessSslForAZoneCreateKeylessSslConfigurationBody = {
   /**
@@ -454191,7 +454213,7 @@ export type KeylessSslForAZoneDeleteKeylessSslConfigurationPath = {
 
 export type KeylessSslForAZoneDeleteKeylessSslConfigurationStatus200 = TlsCertificatesAndHostnamesKeylessResponseSingleId
 
-export type KeylessSslForAZoneDeleteKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesKeylessResponseSingleId & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type KeylessSslForAZoneDeleteKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type KeylessSslForAZoneDeleteKeylessSslConfigurationOptions = {
   body?: never | undefined;
@@ -454227,7 +454249,7 @@ export type KeylessSslForAZoneGetKeylessSslConfigurationPath = {
 
 export type KeylessSslForAZoneGetKeylessSslConfigurationStatus200 = TlsCertificatesAndHostnamesKeylessResponseSingle
 
-export type KeylessSslForAZoneGetKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesKeylessResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type KeylessSslForAZoneGetKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type KeylessSslForAZoneGetKeylessSslConfigurationOptions = {
   body?: never | undefined;
@@ -454263,7 +454285,7 @@ export type KeylessSslForAZoneEditKeylessSslConfigurationPath = {
 
 export type KeylessSslForAZoneEditKeylessSslConfigurationStatus200 = TlsCertificatesAndHostnamesKeylessResponseSingle
 
-export type KeylessSslForAZoneEditKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesKeylessResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type KeylessSslForAZoneEditKeylessSslConfigurationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type KeylessSslForAZoneEditKeylessSslConfigurationBody = {
   /**
@@ -457950,7 +457972,7 @@ export type ZoneLevelAuthenticatedOriginPullsListCertificatesQuery = {
 
 export type ZoneLevelAuthenticatedOriginPullsListCertificatesStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection3
 
-export type ZoneLevelAuthenticatedOriginPullsListCertificatesStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection3 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsListCertificatesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsListCertificatesOptions = {
   body?: never | undefined;
@@ -457980,7 +458002,7 @@ export type ZoneLevelAuthenticatedOriginPullsUploadCertificatePath = {
 
 export type ZoneLevelAuthenticatedOriginPullsUploadCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle3
 
-export type ZoneLevelAuthenticatedOriginPullsUploadCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle3 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsUploadCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsUploadCertificateBody = {
   /**
@@ -458105,7 +458127,7 @@ export type PerHostnameAuthenticatedOriginPullListHostnameAssociationsQuery = {
 
 export type PerHostnameAuthenticatedOriginPullListHostnameAssociationsStatus200 = TlsCertificatesAndHostnamesHostnameAssocResponseCollection
 
-export type PerHostnameAuthenticatedOriginPullListHostnameAssociationsStatus400 = TlsCertificatesAndHostnamesHostnameAssocResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullListHostnameAssociationsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullListHostnameAssociationsOptions = {
   body?: never | undefined;
@@ -458135,7 +458157,7 @@ export type PerHostnameAuthenticatedOriginPullEnableOrDisableAHostnameForClientA
 
 export type PerHostnameAuthenticatedOriginPullEnableOrDisableAHostnameForClientAuthenticationStatus200 = TlsCertificatesAndHostnamesHostnameAopResponseCollection
 
-export type PerHostnameAuthenticatedOriginPullEnableOrDisableAHostnameForClientAuthenticationStatus400 = TlsCertificatesAndHostnamesHostnameAopResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullEnableOrDisableAHostnameForClientAuthenticationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullEnableOrDisableAHostnameForClientAuthenticationBody = {
   config: TlsCertificatesAndHostnamesConfig;
@@ -458194,7 +458216,7 @@ export type PerHostnameAuthenticatedOriginPullListCertificatesQuery = {
 
 export type PerHostnameAuthenticatedOriginPullListCertificatesStatus200 = TlsCertificatesAndHostnamesCertificateResponseCollection4
 
-export type PerHostnameAuthenticatedOriginPullListCertificatesStatus400 = TlsCertificatesAndHostnamesCertificateResponseCollection4 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullListCertificatesStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullListCertificatesOptions = {
   body?: never | undefined;
@@ -458224,7 +458246,7 @@ export type PerHostnameAuthenticatedOriginPullUploadAHostnameClientCertificatePa
 
 export type PerHostnameAuthenticatedOriginPullUploadAHostnameClientCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle4
 
-export type PerHostnameAuthenticatedOriginPullUploadAHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle4 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullUploadAHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullUploadAHostnameClientCertificateBody = {
   /**
@@ -458322,7 +458344,7 @@ export type PerHostnameAuthenticatedOriginPullDeleteHostnameClientCertificatePat
 
 export type PerHostnameAuthenticatedOriginPullDeleteHostnameClientCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle4
 
-export type PerHostnameAuthenticatedOriginPullDeleteHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle4 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullDeleteHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullDeleteHostnameClientCertificateOptions = {
   body?: never | undefined;
@@ -458358,7 +458380,7 @@ export type PerHostnameAuthenticatedOriginPullGetTheHostnameClientCertificatePat
 
 export type PerHostnameAuthenticatedOriginPullGetTheHostnameClientCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle4
 
-export type PerHostnameAuthenticatedOriginPullGetTheHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle4 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullGetTheHostnameClientCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullGetTheHostnameClientCertificateOptions = {
   body?: never | undefined;
@@ -458394,7 +458416,7 @@ export type PerHostnameAuthenticatedOriginPullGetTheHostnameStatusForClientAuthe
 
 export type PerHostnameAuthenticatedOriginPullGetTheHostnameStatusForClientAuthenticationStatus200 = TlsCertificatesAndHostnamesHostnameAopSingleResponse
 
-export type PerHostnameAuthenticatedOriginPullGetTheHostnameStatusForClientAuthenticationStatus400 = TlsCertificatesAndHostnamesHostnameAopSingleResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type PerHostnameAuthenticatedOriginPullGetTheHostnameStatusForClientAuthenticationStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type PerHostnameAuthenticatedOriginPullGetTheHostnameStatusForClientAuthenticationOptions = {
   body?: never | undefined;
@@ -458424,7 +458446,7 @@ export type ZoneLevelAuthenticatedOriginPullsGetEnablementSettingForZonePath = {
 
 export type ZoneLevelAuthenticatedOriginPullsGetEnablementSettingForZoneStatus200 = TlsCertificatesAndHostnamesEnabledResponse
 
-export type ZoneLevelAuthenticatedOriginPullsGetEnablementSettingForZoneStatus400 = TlsCertificatesAndHostnamesEnabledResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsGetEnablementSettingForZoneStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsGetEnablementSettingForZoneOptions = {
   body?: never | undefined;
@@ -458454,7 +458476,7 @@ export type ZoneLevelAuthenticatedOriginPullsSetEnablementForZonePath = {
 
 export type ZoneLevelAuthenticatedOriginPullsSetEnablementForZoneStatus200 = TlsCertificatesAndHostnamesEnabledResponse
 
-export type ZoneLevelAuthenticatedOriginPullsSetEnablementForZoneStatus400 = TlsCertificatesAndHostnamesEnabledResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsSetEnablementForZoneStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsSetEnablementForZoneBody = {
   /**
@@ -458498,7 +458520,7 @@ export type ZoneLevelAuthenticatedOriginPullsDeleteCertificatePath = {
 
 export type ZoneLevelAuthenticatedOriginPullsDeleteCertificateStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle3
 
-export type ZoneLevelAuthenticatedOriginPullsDeleteCertificateStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle3 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsDeleteCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsDeleteCertificateOptions = {
   body?: never | undefined;
@@ -458534,7 +458556,7 @@ export type ZoneLevelAuthenticatedOriginPullsGetCertificateDetailsPath = {
 
 export type ZoneLevelAuthenticatedOriginPullsGetCertificateDetailsStatus200 = TlsCertificatesAndHostnamesCertificateResponseSingle3
 
-export type ZoneLevelAuthenticatedOriginPullsGetCertificateDetailsStatus400 = TlsCertificatesAndHostnamesCertificateResponseSingle3 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type ZoneLevelAuthenticatedOriginPullsGetCertificateDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type ZoneLevelAuthenticatedOriginPullsGetCertificateDetailsOptions = {
   body?: never | undefined;
@@ -467388,7 +467410,7 @@ export type AnalyzeCertificateAnalyzeCertificatePath = {
 
 export type AnalyzeCertificateAnalyzeCertificateStatus200 = TlsCertificatesAndHostnamesCertificateAnalyzeResponse
 
-export type AnalyzeCertificateAnalyzeCertificateStatus400 = TlsCertificatesAndHostnamesCertificateAnalyzeResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type AnalyzeCertificateAnalyzeCertificateStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type AnalyzeCertificateAnalyzeCertificateBody = {
   /**
@@ -467486,7 +467508,7 @@ export type CertificatePacksListCertificatePacksQuery = {
 
 export type CertificatePacksListCertificatePacksStatus200 = TlsCertificatesAndHostnamesCertificatePackResponseCollection
 
-export type CertificatePacksListCertificatePacksStatus400 = TlsCertificatesAndHostnamesCertificatePackResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksListCertificatePacksStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksListCertificatePacksOptions = {
   body?: never | undefined;
@@ -467516,7 +467538,7 @@ export type CertificatePacksOrderAdvancedCertificateManagerCertificatePackPath =
 
 export type CertificatePacksOrderAdvancedCertificateManagerCertificatePackStatus200 = TlsCertificatesAndHostnamesCertificatePackOrderResponseSingle
 
-export type CertificatePacksOrderAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesCertificatePackOrderResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksOrderAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksOrderAdvancedCertificateManagerCertificatePackBody = {
   /**
@@ -467578,7 +467600,7 @@ export type CertificatePacksGetCertificatePackQuotasPath = {
 
 export type CertificatePacksGetCertificatePackQuotasStatus200 = TlsCertificatesAndHostnamesCertificatePackQuotaResponse
 
-export type CertificatePacksGetCertificatePackQuotasStatus400 = TlsCertificatesAndHostnamesCertificatePackQuotaResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksGetCertificatePackQuotasStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksGetCertificatePackQuotasOptions = {
   body?: never | undefined;
@@ -467613,7 +467635,7 @@ export type CertificatePacksDeleteAdvancedCertificateManagerCertificatePackPath 
 
 export type CertificatePacksDeleteAdvancedCertificateManagerCertificatePackStatus200 = TlsCertificatesAndHostnamesDeleteAdvancedCertificatePackResponseSingle
 
-export type CertificatePacksDeleteAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesDeleteAdvancedCertificatePackResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksDeleteAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksDeleteAdvancedCertificateManagerCertificatePackOptions = {
   body?: never | undefined;
@@ -467648,7 +467670,7 @@ export type CertificatePacksGetCertificatePackPath = {
 
 export type CertificatePacksGetCertificatePackStatus200 = TlsCertificatesAndHostnamesCertificatePackResponseSingle
 
-export type CertificatePacksGetCertificatePackStatus400 = TlsCertificatesAndHostnamesCertificatePackResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksGetCertificatePackStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksGetCertificatePackOptions = {
   body?: never | undefined;
@@ -467683,7 +467705,7 @@ export type CertificatePacksRestartValidationForAdvancedCertificateManagerCertif
 
 export type CertificatePacksRestartValidationForAdvancedCertificateManagerCertificatePackStatus200 = TlsCertificatesAndHostnamesAdvancedCertificatePackResponseSingle
 
-export type CertificatePacksRestartValidationForAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesAdvancedCertificatePackResponseSingle & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type CertificatePacksRestartValidationForAdvancedCertificateManagerCertificatePackStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type CertificatePacksRestartValidationForAdvancedCertificateManagerCertificatePackBody = {
   /**
@@ -467753,7 +467775,7 @@ export type UniversalSslSettingsForAZoneUniversalSslSettingsDetailsPath = {
 
 export type UniversalSslSettingsForAZoneUniversalSslSettingsDetailsStatus200 = TlsCertificatesAndHostnamesSslUniversalSettingsResponse
 
-export type UniversalSslSettingsForAZoneUniversalSslSettingsDetailsStatus400 = TlsCertificatesAndHostnamesSslUniversalSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type UniversalSslSettingsForAZoneUniversalSslSettingsDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type UniversalSslSettingsForAZoneUniversalSslSettingsDetailsOptions = {
   body?: never | undefined;
@@ -467783,7 +467805,7 @@ export type UniversalSslSettingsForAZoneEditUniversalSslSettingsPath = {
 
 export type UniversalSslSettingsForAZoneEditUniversalSslSettingsStatus200 = TlsCertificatesAndHostnamesSslUniversalSettingsResponse
 
-export type UniversalSslSettingsForAZoneEditUniversalSslSettingsStatus400 = TlsCertificatesAndHostnamesSslUniversalSettingsResponse & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type UniversalSslSettingsForAZoneEditUniversalSslSettingsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type UniversalSslSettingsForAZoneEditUniversalSslSettingsBody = TlsCertificatesAndHostnamesUniversal
 
@@ -467823,7 +467845,7 @@ export type SslVerificationSslVerificationDetailsQuery = {
 
 export type SslVerificationSslVerificationDetailsStatus200 = TlsCertificatesAndHostnamesSslVerificationResponseCollection
 
-export type SslVerificationSslVerificationDetailsStatus400 = TlsCertificatesAndHostnamesSslVerificationResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type SslVerificationSslVerificationDetailsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type SslVerificationSslVerificationDetailsOptions = {
   body?: never | undefined;
@@ -467858,7 +467880,7 @@ export type SslVerificationEditSslCertificatePackValidationMethodPath = {
 
 export type SslVerificationEditSslCertificatePackValidationMethodStatus200 = TlsCertificatesAndHostnamesSslValidationMethodResponseCollection
 
-export type SslVerificationEditSslCertificatePackValidationMethodStatus400 = TlsCertificatesAndHostnamesSslValidationMethodResponseCollection & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type SslVerificationEditSslCertificatePackValidationMethodStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 /**
  * @description SSL validation settings. Omit validation_method to use the current or default method.
@@ -473468,7 +473490,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsQuery = {
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseCollection2
 
-export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseCollection2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsOptions = {
   body?: never | undefined;
@@ -473509,7 +473531,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdCustomCsrsPath = {
 
 export type GeneratedPostAccountOrZoneAccountOrZoneIdCustomCsrsStatus201 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2
 
-export type GeneratedPostAccountOrZoneAccountOrZoneIdCustomCsrsStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type GeneratedPostAccountOrZoneAccountOrZoneIdCustomCsrsStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 /**
  * @description Request body for creating a custom CSR.
@@ -473561,7 +473583,7 @@ export type GeneratedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdPath
 
 export type GeneratedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly
 
-export type GeneratedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseIdOnly & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type GeneratedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type GeneratedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdOptions = {
   body?: never | undefined;
@@ -473608,7 +473630,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdPath = 
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus200 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2
 
-export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus400 = TlsCertificatesAndHostnamesCustomCsrResponseSingle2 & TlsCertificatesAndHostnamesApiResponseCommonFailure
+export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdStatus400 = TlsCertificatesAndHostnamesApiResponseCommonFailure
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrIdOptions = {
   body?: never | undefined;
