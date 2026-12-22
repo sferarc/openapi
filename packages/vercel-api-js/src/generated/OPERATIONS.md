@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 551 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 552 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -205,6 +205,7 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 551 operations. C
 | `client.api.integrations.updateIntegrationDeploymentAction` | `PATCH /v1/deployments/{deploymentId}/integrations/{integrationConfigurationId}/resources/{resourceId}/actions/{action}` | Update deployment integration action |
 | `client.api.integrations.gitNamespaces` | `GET /v1/integrations/git-namespaces` | List git namespaces by provider |
 | `client.api.integrations.searchRepo` | `GET /v1/integrations/search-repo` | List git repositories linked to namespace by provider |
+| `client.api.integrations.mintIntegrationResourceToken` | `POST /v1/integrations/resources/{resource}/token` | Mint an integration resource token |
 | `client.api.integrations.getBillingPlans` | `GET /v1/integrations/integration/{integrationIdOrSlug}/products/{productIdOrSlug}/plans` | List integration billing plans |
 | `client.api.integrations.connectIntegrationResourceToProject` | `POST /v1/integrations/installations/{integrationConfigurationId}/resources/{resourceId}/connections` | Connect integration resource to project |
 | `client.api.integrations.getConfigurations` | `GET /v1/integrations/configurations` | Get configurations for the authenticated user or team |
