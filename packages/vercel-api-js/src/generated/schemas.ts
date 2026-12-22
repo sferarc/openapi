@@ -9931,6 +9931,20 @@ export const userEventSchema = z.object({
 				}),
 			}),
 			z.strictObject({
+				branch: z.string().optional(),
+				databaseId: z.string(),
+				environment: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+				region: z.string(),
+				next: z.object({
+					connections: z.number(),
+				}),
+				previous: z.object({
+					connections: z.number(),
+				}),
+			}),
+			z.strictObject({
 				projectId: z.string(),
 				projectName: z.string(),
 				srcImages: z.array(z.string()),
@@ -15196,6 +15210,7 @@ export const userEventSchema = z.object({
 			"vercel-ci-run-approved",
 			"vercel-ci-run-canceled",
 			"vercel-ci-task-analysis-created",
+			"vercel-postgres-connection-limit-changed",
 			"vercel-postgres-database-created",
 			"vercel-postgres-database-deleted",
 			"vercel-postgres-database-token-created",
@@ -16230,6 +16245,7 @@ export const listEventTypeSchema = z.object({
 		"vercel-ci-run-approved",
 		"vercel-ci-run-canceled",
 		"vercel-ci-task-analysis-created",
+		"vercel-postgres-connection-limit-changed",
 		"vercel-postgres-database-created",
 		"vercel-postgres-database-deleted",
 		"vercel-postgres-database-token-created",
@@ -17150,6 +17166,7 @@ export const listEventTypeSchema = z.object({
 				"vercel-ci-run-approved",
 				"vercel-ci-run-canceled",
 				"vercel-ci-task-analysis-created",
+				"vercel-postgres-connection-limit-changed",
 				"vercel-postgres-database-created",
 				"vercel-postgres-database-deleted",
 				"vercel-postgres-database-token-created",
@@ -18724,7 +18741,8 @@ export const teamSchema = z.looseObject({
 			.nullish(),
 	}),
 	/**
-	 * Default deployment expiration settings for this team
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	defaultExpirationSettings: z
 		.object({
@@ -35393,6 +35411,10 @@ export const getDeploymentStatus200Schema = z.union([
 			.object({
 				claimedAt: z.number().optional(),
 				completedAt: z.number().optional(),
+				/**
+				 * Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+				 */
+				envVarWarning: z.string().optional(),
 				skippedAt: z.number().optional(),
 				skippedBy: z.string().optional(),
 				startedAt: z.number(),
@@ -35747,7 +35769,7 @@ export const getDeploymentStatus200Schema = z.union([
 								.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 								.optional(),
 							/**
-							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 							 */
 							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
@@ -35786,7 +35808,7 @@ export const getDeploymentStatus200Schema = z.union([
 							 */
 							purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
 							/**
-							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 							 */
 							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
@@ -39332,6 +39354,10 @@ export const createDeploymentStatus200Schema = z.union([
 			.object({
 				claimedAt: z.number().optional(),
 				completedAt: z.number().optional(),
+				/**
+				 * Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+				 */
+				envVarWarning: z.string().optional(),
 				skippedAt: z.number().optional(),
 				skippedBy: z.string().optional(),
 				startedAt: z.number(),
@@ -39686,7 +39712,7 @@ export const createDeploymentStatus200Schema = z.union([
 								.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 								.optional(),
 							/**
-							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 							 */
 							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
@@ -39725,7 +39751,7 @@ export const createDeploymentStatus200Schema = z.union([
 							 */
 							purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
 							/**
-							 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+							 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 							 */
 							architecture: z.enum(["arm64", "x86_64"]).optional(),
 							/**
@@ -43055,6 +43081,10 @@ export const cancelDeploymentStatus200Schema = z.object({
 		.object({
 			claimedAt: z.number().optional(),
 			completedAt: z.number().optional(),
+			/**
+			 * Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+			 */
+			envVarWarning: z.string().optional(),
 			skippedAt: z.number().optional(),
 			skippedBy: z.string().optional(),
 			startedAt: z.number(),
@@ -43409,7 +43439,7 @@ export const cancelDeploymentStatus200Schema = z.object({
 							.enum(["14cpu-28gb", "basic", "enhanced", "standard", "turbo"])
 							.optional(),
 						/**
-						 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+						 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 						 */
 						architecture: z.enum(["arm64", "x86_64"]).optional(),
 						/**
@@ -43448,7 +43478,7 @@ export const cancelDeploymentStatus200Schema = z.object({
 						 */
 						purchaseType: z.enum(["basic", "enhanced", "standard", "turbo"]).optional(),
 						/**
-						 * Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+						 * Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 						 */
 						architecture: z.enum(["arm64", "x86_64"]).optional(),
 						/**
@@ -61338,6 +61368,84 @@ export const searchRepoQuerySchema = z.object({
 	slug: searchRepoQuerySlugSchema,
 });
 
+/**
+ * A resource id, or the URL-encoded `{product-alias}[/{prefix}]` of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}` of a resource of that product, instead.
+ */
+export const mintIntegrationResourceTokenPathResourceSchema = z.string().max(256);
+
+/**
+ * One of the roles the resource defines. Defaults to the resource’s default role.
+ */
+export const mintIntegrationResourceTokenQueryRoleSchema = z.string().max(32).optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const mintIntegrationResourceTokenQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const mintIntegrationResourceTokenQuerySlugSchema = z.string().optional();
+
+export const mintIntegrationResourceTokenStatus200Schema = z.object({
+	/**
+	 * When the token expires, in milliseconds since the Unix epoch.
+	 */
+	expiresAt: z.number(),
+	/**
+	 * Seconds until the token expires.
+	 */
+	expiresIn: z.number(),
+	/**
+	 * The signed JWT to send to the resource's provider.
+	 */
+	token: z.string(),
+	tokenType: z.enum(["bearer"]),
+});
+
+export const mintIntegrationResourceTokenStatus400Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus401Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus403Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus404Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus409Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus410Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus429Schema = z.unknown();
+
+export const mintIntegrationResourceTokenStatus503Schema = z.unknown();
+
+export const mintIntegrationResourceTokenResponseSchema =
+	mintIntegrationResourceTokenStatus200Schema;
+
+export const mintIntegrationResourceTokenErrorSchema = z.union([
+	mintIntegrationResourceTokenStatus400Schema,
+	mintIntegrationResourceTokenStatus401Schema,
+	mintIntegrationResourceTokenStatus403Schema,
+	mintIntegrationResourceTokenStatus404Schema,
+	mintIntegrationResourceTokenStatus409Schema,
+	mintIntegrationResourceTokenStatus410Schema,
+	mintIntegrationResourceTokenStatus429Schema,
+	mintIntegrationResourceTokenStatus503Schema,
+]);
+
+export const mintIntegrationResourceTokenPathSchema = z.object({
+	resource: mintIntegrationResourceTokenPathResourceSchema,
+});
+
+export const mintIntegrationResourceTokenQuerySchema = z.object({
+	role: mintIntegrationResourceTokenQueryRoleSchema,
+	teamId: mintIntegrationResourceTokenQueryTeamIdSchema,
+	slug: mintIntegrationResourceTokenQuerySlugSchema,
+});
+
 export const getBillingPlansPathIntegrationIdOrSlugSchema = z.string();
 
 export const getBillingPlansQueryIntegrationConfigurationIdSchema = z.string().optional();
@@ -68948,7 +69056,8 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 				buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 			}),
 			/**
-			 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			 * Deprecated. Use /v1/settings/deployment-retention instead.
+			 * @deprecated
 			 */
 			deploymentExpiration: z.object({
 				/**
@@ -76396,7 +76505,8 @@ export const getProjectsStatus200Schema = z.union([
 					.optional(),
 				customerSupportCodeVisibility: z.union([z.literal(false), z.literal(true)]).optional(),
 				/**
-				 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+				 * Deprecated. Use /v1/settings/deployment-retention instead.
+				 * @deprecated
 				 */
 				deploymentExpiration: z.object({
 					/**
@@ -78037,7 +78147,8 @@ export const getProjectsStatus200Schema = z.union([
 						.optional(),
 					customerSupportCodeVisibility: z.union([z.literal(false), z.literal(true)]).optional(),
 					/**
-					 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+					 * Deprecated. Use /v1/settings/deployment-retention instead.
+					 * @deprecated
 					 */
 					deploymentExpiration: z.object({
 						/**
@@ -79930,7 +80041,8 @@ export const getProjectsStatus200Schema = z.union([
 							.optional(),
 					}),
 					/**
-					 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+					 * Deprecated. Use /v1/settings/deployment-retention instead.
+					 * @deprecated
 					 */
 					deploymentExpiration: z.object({
 						/**
@@ -83659,7 +83771,8 @@ export const createProjectStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -87777,7 +87890,8 @@ export const getProjectStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -91400,7 +91514,8 @@ export const updateProjectStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -95921,7 +96036,8 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -99529,7 +99645,8 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -110184,7 +110301,8 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 		buildMachineType: z.enum(["basic", "elastic", "enhanced", "standard", "turbo"]).optional(),
 	}),
 	/**
-	 * Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: z.object({
 		/**
@@ -137057,6 +137175,11 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 					icon: z.string(),
 					id: z.string(),
 					name: z.string(),
+					oidcResourceTokens: z
+						.object({
+							beta: z.literal(true),
+						})
+						.optional(),
 					slug: z.string(),
 					supportsInstallationBillingPlans: z.union([z.literal(false), z.literal(true)]).optional(),
 				}),
@@ -138519,6 +138642,10 @@ export const patchTeamBodySchema = z.strictObject({
 				.default("all"),
 		})
 		.nullish(),
+	/**
+	 * Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
+	 */
 	defaultExpirationSettings: z
 		.strictObject({
 			/**

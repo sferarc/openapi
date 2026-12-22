@@ -9577,6 +9577,7 @@ export const userEventTypeEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-connection-limit-changed": "vercel-postgres-connection-limit-changed",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
 	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
@@ -14447,6 +14448,20 @@ export type UserEvent = {
 						};
 				  }
 				| {
+						branch?: string | undefined;
+						databaseId: string;
+						environment: string;
+						projectId: string;
+						projectName: string;
+						region: string;
+						next: {
+							connections: number;
+						};
+						previous: {
+							connections: number;
+						};
+				  }
+				| {
 						projectId: string;
 						projectName: string;
 						srcImages: string[];
@@ -18846,6 +18861,7 @@ export const listEventTypeNameEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-connection-limit-changed": "vercel-postgres-connection-limit-changed",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
 	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
@@ -19788,6 +19804,7 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-connection-limit-changed": "vercel-postgres-connection-limit-changed",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
 	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
@@ -21943,7 +21960,8 @@ export type Team = {
 			| undefined;
 	};
 	/**
-	 * @description Default deployment expiration settings for this team
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	defaultExpirationSettings?:
 		| {
@@ -41627,6 +41645,10 @@ export type GetDeploymentStatus200 =
 				| {
 						claimedAt?: number | undefined;
 						completedAt?: number | undefined;
+						/**
+						 * @description Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+						 */
+						envVarWarning?: string | undefined;
 						skippedAt?: number | undefined;
 						skippedBy?: string | undefined;
 						startedAt: number;
@@ -41895,7 +41917,7 @@ export type GetDeploymentStatus200 =
 												| GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 												| undefined;
 											/**
-											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 											 */
 											architecture?:
 												| GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
@@ -41933,7 +41955,7 @@ export type GetDeploymentStatus200 =
 												| GetDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
 												| undefined;
 											/**
-											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 											 */
 											architecture?:
 												| GetDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
@@ -46175,6 +46197,10 @@ export type CreateDeploymentStatus200 =
 				| {
 						claimedAt?: number | undefined;
 						completedAt?: number | undefined;
+						/**
+						 * @description Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+						 */
+						envVarWarning?: string | undefined;
 						skippedAt?: number | undefined;
 						skippedBy?: string | undefined;
 						startedAt: number;
@@ -46443,7 +46469,7 @@ export type CreateDeploymentStatus200 =
 												| CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 												| undefined;
 											/**
-											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 											 */
 											architecture?:
 												| CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
@@ -46481,7 +46507,7 @@ export type CreateDeploymentStatus200 =
 												| CreateDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
 												| undefined;
 											/**
-											 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+											 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 											 */
 											architecture?:
 												| CreateDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
@@ -50542,6 +50568,10 @@ export type CancelDeploymentStatus200 = {
 		| {
 				claimedAt?: number | undefined;
 				completedAt?: number | undefined;
+				/**
+				 * @description Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+				 */
+				envVarWarning?: string | undefined;
 				skippedAt?: number | undefined;
 				skippedBy?: string | undefined;
 				startedAt: number;
@@ -50810,7 +50840,7 @@ export type CancelDeploymentStatus200 = {
 										| CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnumKey
 										| undefined;
 									/**
-									 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+									 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 									 */
 									architecture?:
 										| CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnumKey
@@ -50848,7 +50878,7 @@ export type CancelDeploymentStatus200 = {
 										| CancelDeploymentStatus200ResourceConfigBuildMachinePurchaseTypeEnum2Key
 										| undefined;
 									/**
-									 * @description Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+									 * @description Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 									 */
 									architecture?:
 										| CancelDeploymentStatus200ResourceConfigBuildMachineArchitectureEnum2Key
@@ -70950,6 +70980,88 @@ export type SearchRepoResponses = {
  */
 export type SearchRepoResponse = SearchRepoStatus200;
 
+export type MintIntegrationResourceTokenPath = {
+	/**
+	 * @description A resource id, or the URL-encoded `{product-alias}[/{prefix}]` of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}` of a resource of that product, instead.
+	 * @maxLength 256
+	 */
+	resource: string;
+};
+
+export type MintIntegrationResourceTokenQuery = {
+	/**
+	 * @description One of the roles the resource defines. Defaults to the resource’s default role.
+	 * @maxLength 32
+	 */
+	role?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type MintIntegrationResourceTokenStatus200 = {
+	/**
+	 * @description When the token expires, in milliseconds since the Unix epoch.
+	 */
+	expiresAt: number;
+	/**
+	 * @description Seconds until the token expires.
+	 */
+	expiresIn: number;
+	/**
+	 * @description The signed JWT to send to the resource's provider.
+	 */
+	token: string;
+	tokenType: "bearer";
+};
+
+export type MintIntegrationResourceTokenStatus400 = unknown;
+
+export type MintIntegrationResourceTokenStatus401 = unknown;
+
+export type MintIntegrationResourceTokenStatus403 = unknown;
+
+export type MintIntegrationResourceTokenStatus404 = unknown;
+
+export type MintIntegrationResourceTokenStatus409 = unknown;
+
+export type MintIntegrationResourceTokenStatus410 = unknown;
+
+export type MintIntegrationResourceTokenStatus429 = unknown;
+
+export type MintIntegrationResourceTokenStatus503 = unknown;
+
+export type MintIntegrationResourceTokenOptions = {
+	body?: never | undefined;
+	path: MintIntegrationResourceTokenPath;
+	query?: MintIntegrationResourceTokenQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type MintIntegrationResourceTokenResponses = {
+	"200": MintIntegrationResourceTokenStatus200;
+	"400": MintIntegrationResourceTokenStatus400;
+	"401": MintIntegrationResourceTokenStatus401;
+	"403": MintIntegrationResourceTokenStatus403;
+	"404": MintIntegrationResourceTokenStatus404;
+	"409": MintIntegrationResourceTokenStatus409;
+	"410": MintIntegrationResourceTokenStatus410;
+	"429": MintIntegrationResourceTokenStatus429;
+	"503": MintIntegrationResourceTokenStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type MintIntegrationResourceTokenResponse = MintIntegrationResourceTokenStatus200;
+
 export type GetBillingPlansPath = {
 	integrationIdOrSlug: string;
 	productIdOrSlug: string;
@@ -80709,7 +80821,8 @@ export type GetMicrofrontendsInGroupStatus200 = {
 				| undefined;
 		};
 		/**
-		 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+		 * @deprecated
 		 */
 		deploymentExpiration: {
 			/**
@@ -90776,7 +90889,8 @@ export type GetProjectsStatus200 =
 						| undefined;
 					customerSupportCodeVisibility?: (false | true) | undefined;
 					/**
-					 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+					 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+					 * @deprecated
 					 */
 					deploymentExpiration: {
 						/**
@@ -92173,7 +92287,8 @@ export type GetProjectsStatus200 =
 							| undefined;
 						customerSupportCodeVisibility?: (false | true) | undefined;
 						/**
-						 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+						 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+						 * @deprecated
 						 */
 						deploymentExpiration: {
 							/**
@@ -93821,7 +93936,8 @@ export type GetProjectsStatus200 =
 								| undefined;
 						};
 						/**
-						 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+						 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+						 * @deprecated
 						 */
 						deploymentExpiration: {
 							/**
@@ -98135,7 +98251,8 @@ export type CreateProjectStatus200 = {
 			| undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -102993,7 +103110,8 @@ export type GetProjectStatus200 = {
 		buildMachineType?: GetProjectStatus200DefaultResourceConfigBuildMachineTypeEnumKey | undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -107197,7 +107315,8 @@ export type UpdateProjectStatus200 = {
 			| undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -112383,7 +112502,8 @@ export type UploadProjectAvatarStatus200 = {
 			| undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -116599,7 +116719,8 @@ export type DeleteProjectAvatarStatus200 = {
 			| undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -128906,7 +129027,8 @@ export type UpdateMicrofrontendsStatus200 = {
 			| undefined;
 	};
 	/**
-	 * @description Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
 	 */
 	deploymentExpiration: {
 		/**
@@ -162123,6 +162245,11 @@ export type CreateIntegrationStoreDirectStatus200 = {
 				icon: string;
 				id: string;
 				name: string;
+				oidcResourceTokens?:
+					| {
+							beta: true;
+					  }
+					| undefined;
 				slug: string;
 				supportsInstallationBillingPlans?: (false | true) | undefined;
 			};
@@ -163802,6 +163929,10 @@ export type PatchTeamBody = {
 				deploymentType?: PatchTeamRequestDefaultPassportDeploymentTypeEnumKey | undefined;
 		  } | null)
 		| undefined;
+	/**
+	 * @description Deprecated. Use /v1/settings/deployment-retention instead.
+	 * @deprecated
+	 */
 	defaultExpirationSettings?:
 		| {
 				/**
