@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 552 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 554 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -741,6 +741,8 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 552 operations. C
 | `client.api.vercelCi.getVercelCiInvocationTree` | `GET /v1/vercel-ci/invocations/{invocationId}/tree` | Get an invocation with its jobs and tasks |
 | `client.api.vercelCi.getVercelCiInvocation` | `GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}` | Get a specific invocation attempt |
 | `client.api.vercelCi.retryVercelCiInvocation` | `POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/retry` | Retry a terminal Vercel CI invocation attempt |
+| `client.api.vercelCi.cancelVercelCiInvocation` | `POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel` | Cancel an in-progress Vercel CI invocation attempt |
+| `client.api.vercelCi.stopVercelCiInvocation` | `POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop` | Stop an in-progress Vercel CI invocation attempt |
 | `client.api.vercelCi.listVercelCiJobDefinitions` | `GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions` | List job definitions for an invocation attempt |
 | `client.api.vercelCi.getVercelCiJobDefinition` | `GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}` | Get a specific job definition |
 | `client.api.vercelCi.listVercelCiJobRuns` | `GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}/runs` | List all runs for a job definition |

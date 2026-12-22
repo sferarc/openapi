@@ -9573,7 +9573,6 @@ export const userEventTypeEnum = {
 	"vercel-app-uninstalled": "vercel-app-uninstalled",
 	"vercel-ci-repository-github-runners-updated": "vercel-ci-repository-github-runners-updated",
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
-	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
@@ -13692,12 +13691,6 @@ export type UserEvent = {
 						ciEnabled: false | true;
 						organizationId: string;
 						repository: string;
-				  }
-				| {
-						/**
-						 * @description When the pause would have ended on its own, in epoch milliseconds.
-						 */
-						blockedUntil: number;
 				  }
 				| {
 						cadence: UserEventPayloadCadenceEnumKey;
@@ -18857,7 +18850,6 @@ export const listEventTypeNameEnum = {
 	"vercel-app-uninstalled": "vercel-app-uninstalled",
 	"vercel-ci-repository-github-runners-updated": "vercel-ci-repository-github-runners-updated",
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
-	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
@@ -19800,7 +19792,6 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-app-uninstalled": "vercel-app-uninstalled",
 	"vercel-ci-repository-github-runners-updated": "vercel-ci-repository-github-runners-updated",
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
-	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
@@ -20495,7 +20486,7 @@ export type APIKey = {
 	/**
 	 * @description Generic metadata attached to the API key.
 	 *
-	 * The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`.
+	 * The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets.
 	 */
 	metadata?:
 		| {
@@ -76198,7 +76189,7 @@ export type CreateApiKeysBody =
 				  }
 				| undefined;
 			/**
-			 * @description Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`.
+			 * @description Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true.
 			 */
 			metadata?:
 				| {
@@ -167681,6 +167672,8 @@ export type CreateVercelCiTaskAnalysisStatus401 = {
 	};
 };
 
+export type CreateVercelCiTaskAnalysisStatus402 = unknown;
+
 export type CreateVercelCiTaskAnalysisStatus403 = {
 	error: {
 		code: string;
@@ -167736,6 +167729,7 @@ export type CreateVercelCiTaskAnalysisResponses = {
 	"202": CreateVercelCiTaskAnalysisStatus202;
 	"400": CreateVercelCiTaskAnalysisStatus400;
 	"401": CreateVercelCiTaskAnalysisStatus401;
+	"402": CreateVercelCiTaskAnalysisStatus402;
 	"403": CreateVercelCiTaskAnalysisStatus403;
 	"404": CreateVercelCiTaskAnalysisStatus404;
 	"409": CreateVercelCiTaskAnalysisStatus409;
@@ -168868,6 +168862,8 @@ export type RetryVercelCiInvocationStatus401 = {
 	};
 };
 
+export type RetryVercelCiInvocationStatus402 = unknown;
+
 export type RetryVercelCiInvocationStatus403 = {
 	error: {
 		code: string;
@@ -168908,6 +168904,7 @@ export type RetryVercelCiInvocationResponses = {
 	"200": RetryVercelCiInvocationStatus200;
 	"400": RetryVercelCiInvocationStatus400;
 	"401": RetryVercelCiInvocationStatus401;
+	"402": RetryVercelCiInvocationStatus402;
 	"403": RetryVercelCiInvocationStatus403;
 	"404": RetryVercelCiInvocationStatus404;
 	"409": RetryVercelCiInvocationStatus409;
@@ -168920,6 +168917,262 @@ export type RetryVercelCiInvocationResponses = {
  * @description Union of all possible responses
  */
 export type RetryVercelCiInvocationResponse = RetryVercelCiInvocationStatus200;
+
+export type CancelVercelCiInvocationPath = {
+	/**
+	 * @description Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+	 */
+	invocationId: string;
+	/**
+	 * @pattern ^[1-9][0-9]*$
+	 */
+	attempt: string;
+};
+
+export type CancelVercelCiInvocationQuery = {
+	/**
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+};
+
+export type CancelVercelCiInvocationStatus200 = {
+	invocationId: string;
+	attempt: number;
+	/**
+	 * @description Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	 */
+	cancellation: {
+		/**
+		 * @description "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		 */
+		mode: "cancel" | "stop";
+		requestedAt: number;
+		/**
+		 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		 */
+		requestedBy:
+			| {
+					userId: string;
+			  }
+			| {
+					staff: true;
+			  };
+		/**
+		 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		 */
+		raisedToStop?:
+			| {
+					raisedAt: number;
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					raisedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
+			  }
+			| undefined;
+	};
+};
+
+export type CancelVercelCiInvocationStatus400 = unknown;
+
+export type CancelVercelCiInvocationStatus401 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type CancelVercelCiInvocationStatus403 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type CancelVercelCiInvocationStatus404 = unknown;
+
+export type CancelVercelCiInvocationStatus409 = unknown;
+
+export type CancelVercelCiInvocationStatus410 = unknown;
+
+export type CancelVercelCiInvocationStatus429 = {
+	error: {
+		code: string;
+		name: string;
+		message: string;
+		limit: number;
+	};
+};
+
+export type CancelVercelCiInvocationStatus500 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type CancelVercelCiInvocationOptions = {
+	body?: never | undefined;
+	path: CancelVercelCiInvocationPath;
+	query?: CancelVercelCiInvocationQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type CancelVercelCiInvocationResponses = {
+	"200": CancelVercelCiInvocationStatus200;
+	"400": CancelVercelCiInvocationStatus400;
+	"401": CancelVercelCiInvocationStatus401;
+	"403": CancelVercelCiInvocationStatus403;
+	"404": CancelVercelCiInvocationStatus404;
+	"409": CancelVercelCiInvocationStatus409;
+	"410": CancelVercelCiInvocationStatus410;
+	"429": CancelVercelCiInvocationStatus429;
+	"500": CancelVercelCiInvocationStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CancelVercelCiInvocationResponse = CancelVercelCiInvocationStatus200;
+
+export type StopVercelCiInvocationPath = {
+	/**
+	 * @description Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+	 */
+	invocationId: string;
+	/**
+	 * @pattern ^[1-9][0-9]*$
+	 */
+	attempt: string;
+};
+
+export type StopVercelCiInvocationQuery = {
+	/**
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+};
+
+export type StopVercelCiInvocationStatus200 = {
+	invocationId: string;
+	attempt: number;
+	/**
+	 * @description Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	 */
+	cancellation: {
+		/**
+		 * @description "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		 */
+		mode: "cancel" | "stop";
+		requestedAt: number;
+		/**
+		 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		 */
+		requestedBy:
+			| {
+					userId: string;
+			  }
+			| {
+					staff: true;
+			  };
+		/**
+		 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		 */
+		raisedToStop?:
+			| {
+					raisedAt: number;
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					raisedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
+			  }
+			| undefined;
+	};
+};
+
+export type StopVercelCiInvocationStatus400 = unknown;
+
+export type StopVercelCiInvocationStatus401 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type StopVercelCiInvocationStatus403 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type StopVercelCiInvocationStatus404 = unknown;
+
+export type StopVercelCiInvocationStatus409 = unknown;
+
+export type StopVercelCiInvocationStatus410 = unknown;
+
+export type StopVercelCiInvocationStatus429 = {
+	error: {
+		code: string;
+		name: string;
+		message: string;
+		limit: number;
+	};
+};
+
+export type StopVercelCiInvocationStatus500 = {
+	error: {
+		code: string;
+		message: string;
+	};
+};
+
+export type StopVercelCiInvocationOptions = {
+	body?: never | undefined;
+	path: StopVercelCiInvocationPath;
+	query?: StopVercelCiInvocationQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type StopVercelCiInvocationResponses = {
+	"200": StopVercelCiInvocationStatus200;
+	"400": StopVercelCiInvocationStatus400;
+	"401": StopVercelCiInvocationStatus401;
+	"403": StopVercelCiInvocationStatus403;
+	"404": StopVercelCiInvocationStatus404;
+	"409": StopVercelCiInvocationStatus409;
+	"410": StopVercelCiInvocationStatus410;
+	"429": StopVercelCiInvocationStatus429;
+	"500": StopVercelCiInvocationStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type StopVercelCiInvocationResponse = StopVercelCiInvocationStatus200;
 
 export type ListVercelCiJobDefinitionsPath = {
 	/**
