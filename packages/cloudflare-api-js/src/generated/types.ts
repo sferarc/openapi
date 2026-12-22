@@ -114005,6 +114005,11 @@ export type WorkersObservabilityAgentSession = {
 
 export type WorkersObservabilityTraceSummary = {
   /**
+   * @description Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.
+   * @minimum 0
+   */
+  cachedInputTokens?: (number | null) | undefined;
+  /**
    * @description Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.
    * @minimum 0
    */
