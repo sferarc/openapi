@@ -24978,7 +24978,7 @@ export type ListObservabilityMetricsQuery = {
 	 */
 	projectId?: string[] | undefined;
 	/**
-	 * @description Case-insensitive substring of the metric ID, not its description.
+	 * @description Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).
 	 * @minLength 1
 	 * @maxLength 100
 	 * @example vercel.cdn_request.count
@@ -57697,7 +57697,7 @@ export type CreateDrainStatus200 =
 			teamId?: (string | null) | undefined;
 			updatedAt: number;
 			/**
-			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 			 */
 			deliveryStats?:
 				| {
@@ -57935,7 +57935,7 @@ export type CreateDrainStatus200 =
 			teamId?: (string | null) | undefined;
 			updatedAt: number;
 			/**
-			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 			 */
 			deliveryStats?:
 				| {
@@ -58808,7 +58808,7 @@ export type GetDrainsStatus200 = {
 				teamId?: (string | null) | undefined;
 				updatedAt: number;
 				/**
-				 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+				 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 				 */
 				deliveryStats?:
 					| {
@@ -59048,7 +59048,7 @@ export type GetDrainsStatus200 = {
 				teamId?: (string | null) | undefined;
 				updatedAt: number;
 				/**
-				 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+				 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 				 */
 				deliveryStats?:
 					| {
@@ -59548,7 +59548,7 @@ export type GetDrainStatus200 = {
 	teamId?: (string | null) | undefined;
 	updatedAt: number;
 	/**
-	 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	 */
 	deliveryStats?:
 		| {
@@ -60118,7 +60118,7 @@ export type UpdateDrainStatus200 =
 			teamId?: (string | null) | undefined;
 			updatedAt: number;
 			/**
-			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 			 */
 			deliveryStats?:
 				| {
@@ -60356,7 +60356,7 @@ export type UpdateDrainStatus200 =
 			teamId?: (string | null) | undefined;
 			updatedAt: number;
 			/**
-			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+			 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 			 */
 			deliveryStats?:
 				| {
