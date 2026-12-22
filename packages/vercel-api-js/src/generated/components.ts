@@ -272,6 +272,17 @@ import type {
 	CancelDeploymentStatus403,
 	CancelDeploymentStatus404,
 	CancelDeploymentStatus410,
+	CancelVercelCiInvocationPath,
+	CancelVercelCiInvocationQuery,
+	CancelVercelCiInvocationResponse,
+	CancelVercelCiInvocationStatus400,
+	CancelVercelCiInvocationStatus401,
+	CancelVercelCiInvocationStatus403,
+	CancelVercelCiInvocationStatus404,
+	CancelVercelCiInvocationStatus409,
+	CancelVercelCiInvocationStatus410,
+	CancelVercelCiInvocationStatus429,
+	CancelVercelCiInvocationStatus500,
 	ClaimDomainOwnershipPath,
 	ClaimDomainOwnershipQuery,
 	ClaimDomainOwnershipResponse,
@@ -961,6 +972,7 @@ import type {
 	CreateVercelCiTaskAnalysisResponse,
 	CreateVercelCiTaskAnalysisStatus400,
 	CreateVercelCiTaskAnalysisStatus401,
+	CreateVercelCiTaskAnalysisStatus402,
 	CreateVercelCiTaskAnalysisStatus403,
 	CreateVercelCiTaskAnalysisStatus404,
 	CreateVercelCiTaskAnalysisStatus409,
@@ -4301,6 +4313,7 @@ import type {
 	RetryVercelCiInvocationResponse,
 	RetryVercelCiInvocationStatus400,
 	RetryVercelCiInvocationStatus401,
+	RetryVercelCiInvocationStatus402,
 	RetryVercelCiInvocationStatus403,
 	RetryVercelCiInvocationStatus404,
 	RetryVercelCiInvocationStatus409,
@@ -4462,6 +4475,17 @@ import type {
 	StopSessionStatus422,
 	StopSessionStatus429,
 	StopSessionStatus500,
+	StopVercelCiInvocationPath,
+	StopVercelCiInvocationQuery,
+	StopVercelCiInvocationResponse,
+	StopVercelCiInvocationStatus400,
+	StopVercelCiInvocationStatus401,
+	StopVercelCiInvocationStatus403,
+	StopVercelCiInvocationStatus404,
+	StopVercelCiInvocationStatus409,
+	StopVercelCiInvocationStatus410,
+	StopVercelCiInvocationStatus429,
+	StopVercelCiInvocationStatus500,
 	SubmitBillingDataBody,
 	SubmitBillingDataPath,
 	SubmitBillingDataResponse,
@@ -29348,6 +29372,7 @@ export async function createVercelCiTaskAnalysis(
 		ErrorWrapper<
 			| CreateVercelCiTaskAnalysisStatus400
 			| CreateVercelCiTaskAnalysisStatus401
+			| CreateVercelCiTaskAnalysisStatus402
 			| CreateVercelCiTaskAnalysisStatus403
 			| CreateVercelCiTaskAnalysisStatus404
 			| CreateVercelCiTaskAnalysisStatus409
@@ -29693,6 +29718,7 @@ export async function retryVercelCiInvocation(
 		ErrorWrapper<
 			| RetryVercelCiInvocationStatus400
 			| RetryVercelCiInvocationStatus401
+			| RetryVercelCiInvocationStatus402
 			| RetryVercelCiInvocationStatus403
 			| RetryVercelCiInvocationStatus404
 			| RetryVercelCiInvocationStatus409
@@ -29707,6 +29733,110 @@ export async function retryVercelCiInvocation(
 	>({
 		method: "POST",
 		url: `/v1/vercel-ci/invocations/${encodeURIComponent(String(pathParams.invocationId))}/attempts/${encodeURIComponent(String(pathParams.attempt))}/retry`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Cancel an in-progress Vercel CI invocation attempt
+ * @description Cancel Invocation No new work starts. Work that is already running finishes and keeps its result.
+ * @link /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel
+ */
+export async function cancelVercelCiInvocation(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: CancelVercelCiInvocationPath;
+		queryParams?: Partial<CancelVercelCiInvocationQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.invocationId == null || String(pathParams.invocationId) === "") {
+		throw new Error(`Missing required path parameter: invocationId`);
+	}
+
+	if (pathParams?.attempt == null || String(pathParams.attempt) === "") {
+		throw new Error(`Missing required path parameter: attempt`);
+	}
+	const data = await request<
+		CancelVercelCiInvocationResponse,
+		ErrorWrapper<
+			| CancelVercelCiInvocationStatus400
+			| CancelVercelCiInvocationStatus401
+			| CancelVercelCiInvocationStatus403
+			| CancelVercelCiInvocationStatus404
+			| CancelVercelCiInvocationStatus409
+			| CancelVercelCiInvocationStatus410
+			| CancelVercelCiInvocationStatus429
+			| CancelVercelCiInvocationStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<CancelVercelCiInvocationQuery>,
+		CancelVercelCiInvocationPath
+	>({
+		method: "POST",
+		url: `/v1/vercel-ci/invocations/${encodeURIComponent(String(pathParams.invocationId))}/attempts/${encodeURIComponent(String(pathParams.attempt))}/cancel`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Stop an in-progress Vercel CI invocation attempt
+ * @description Stop Invocation No new work starts, and commands that are running are interrupted.
+ * @link /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop
+ */
+export async function stopVercelCiInvocation(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: StopVercelCiInvocationPath;
+		queryParams?: Partial<StopVercelCiInvocationQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.invocationId == null || String(pathParams.invocationId) === "") {
+		throw new Error(`Missing required path parameter: invocationId`);
+	}
+
+	if (pathParams?.attempt == null || String(pathParams.attempt) === "") {
+		throw new Error(`Missing required path parameter: attempt`);
+	}
+	const data = await request<
+		StopVercelCiInvocationResponse,
+		ErrorWrapper<
+			| StopVercelCiInvocationStatus400
+			| StopVercelCiInvocationStatus401
+			| StopVercelCiInvocationStatus403
+			| StopVercelCiInvocationStatus404
+			| StopVercelCiInvocationStatus409
+			| StopVercelCiInvocationStatus410
+			| StopVercelCiInvocationStatus429
+			| StopVercelCiInvocationStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<StopVercelCiInvocationQuery>,
+		StopVercelCiInvocationPath
+	>({
+		method: "POST",
+		url: `/v1/vercel-ci/invocations/${encodeURIComponent(String(pathParams.invocationId))}/attempts/${encodeURIComponent(String(pathParams.attempt))}/stop`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -31948,6 +32078,9 @@ export const operationsByPath = {
 	"GET /v1/vercel-ci/invocations/{invocationId}/tree": getVercelCiInvocationTree,
 	"GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}": getVercelCiInvocation,
 	"POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/retry": retryVercelCiInvocation,
+	"POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel":
+		cancelVercelCiInvocation,
+	"POST /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop": stopVercelCiInvocation,
 	"GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions":
 		listVercelCiJobDefinitions,
 	"GET /v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}":
@@ -32604,6 +32737,8 @@ export const operationsByTag = {
 		getVercelCiInvocationTree,
 		getVercelCiInvocation,
 		retryVercelCiInvocation,
+		cancelVercelCiInvocation,
+		stopVercelCiInvocation,
 		listVercelCiJobDefinitions,
 		getVercelCiJobDefinition,
 		listVercelCiJobRuns,
@@ -33289,6 +33424,8 @@ export const tagDictionary = {
 			"createVercelCiTaskAnalysis",
 			"createVercelCiTaskConfigurationPullRequest",
 			"retryVercelCiInvocation",
+			"cancelVercelCiInvocation",
+			"stopVercelCiInvocation",
 		],
 	},
 	webAnalytics: {

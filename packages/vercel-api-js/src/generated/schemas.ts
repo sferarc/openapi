@@ -9104,12 +9104,6 @@ export const userEventSchema = z.object({
 				repository: z.string(),
 			}),
 			z.strictObject({
-				/**
-				 * When the pause would have ended on its own, in epoch milliseconds.
-				 */
-				blockedUntil: z.number(),
-			}),
-			z.strictObject({
 				cadence: z.enum(["monthly", "weekly"]),
 				projectIds: z.array(z.string()),
 				scope: z.enum(["all", "selected"]).optional(),
@@ -15206,7 +15200,6 @@ export const userEventSchema = z.object({
 			"vercel-app-uninstalled",
 			"vercel-ci-repository-github-runners-updated",
 			"vercel-ci-repository-settings-updated",
-			"vercel-ci-resumed",
 			"vercel-ci-run-approved",
 			"vercel-ci-run-canceled",
 			"vercel-ci-task-analysis-created",
@@ -16241,7 +16234,6 @@ export const listEventTypeSchema = z.object({
 		"vercel-app-uninstalled",
 		"vercel-ci-repository-github-runners-updated",
 		"vercel-ci-repository-settings-updated",
-		"vercel-ci-resumed",
 		"vercel-ci-run-approved",
 		"vercel-ci-run-canceled",
 		"vercel-ci-task-analysis-created",
@@ -17162,7 +17154,6 @@ export const listEventTypeSchema = z.object({
 				"vercel-app-uninstalled",
 				"vercel-ci-repository-github-runners-updated",
 				"vercel-ci-repository-settings-updated",
-				"vercel-ci-resumed",
 				"vercel-ci-run-approved",
 				"vercel-ci-run-canceled",
 				"vercel-ci-task-analysis-created",
@@ -17778,7 +17769,7 @@ export const APIKeySchema = z.object({
 	/**
 	 * Generic metadata attached to the API key.
 	 *
-	 * The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`.
+	 * The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets.
 	 */
 	metadata: z.record(z.string().regex(/^(.*)$/), z.unknown()).optional(),
 });
@@ -65801,7 +65792,7 @@ export const createApiKeysBodySchema = z
 			})
 			.optional(),
 		/**
-		 * Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`.
+		 * Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true.
 		 */
 		metadata: z.looseObject({}).optional(),
 	})
@@ -142301,6 +142292,8 @@ export const createVercelCiTaskAnalysisStatus401Schema = z.object({
 	}),
 });
 
+export const createVercelCiTaskAnalysisStatus402Schema = z.unknown();
+
 export const createVercelCiTaskAnalysisStatus403Schema = z.object({
 	error: z.object({
 		code: z.string(),
@@ -142337,6 +142330,7 @@ export const createVercelCiTaskAnalysisResponseSchema = createVercelCiTaskAnalys
 export const createVercelCiTaskAnalysisErrorSchema = z.union([
 	createVercelCiTaskAnalysisStatus400Schema,
 	createVercelCiTaskAnalysisStatus401Schema,
+	createVercelCiTaskAnalysisStatus402Schema,
 	createVercelCiTaskAnalysisStatus403Schema,
 	createVercelCiTaskAnalysisStatus404Schema,
 	createVercelCiTaskAnalysisStatus409Schema,
@@ -143537,6 +143531,8 @@ export const retryVercelCiInvocationStatus401Schema = z.object({
 	}),
 });
 
+export const retryVercelCiInvocationStatus402Schema = z.unknown();
+
 export const retryVercelCiInvocationStatus403Schema = z.object({
 	error: z.object({
 		code: z.string(),
@@ -143571,6 +143567,7 @@ export const retryVercelCiInvocationResponseSchema = retryVercelCiInvocationStat
 export const retryVercelCiInvocationErrorSchema = z.union([
 	retryVercelCiInvocationStatus400Schema,
 	retryVercelCiInvocationStatus401Schema,
+	retryVercelCiInvocationStatus402Schema,
 	retryVercelCiInvocationStatus403Schema,
 	retryVercelCiInvocationStatus404Schema,
 	retryVercelCiInvocationStatus409Schema,
@@ -143587,6 +143584,254 @@ export const retryVercelCiInvocationPathSchema = z.object({
 export const retryVercelCiInvocationQuerySchema = z.object({
 	teamId: retryVercelCiInvocationQueryTeamIdSchema,
 	slug: retryVercelCiInvocationQuerySlugSchema,
+});
+
+/**
+ * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+ */
+export const cancelVercelCiInvocationPathInvocationIdSchema = z.string();
+
+export const cancelVercelCiInvocationPathAttemptSchema = z.string().regex(/^[1-9][0-9]*$/);
+
+/**
+ * @example 'my-team-url-slug'
+ */
+export const cancelVercelCiInvocationQuerySlugSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const cancelVercelCiInvocationQueryTeamIdSchema = z.string().optional();
+
+export const cancelVercelCiInvocationStatus200Schema = z.object({
+	invocationId: z.string(),
+	attempt: z.number(),
+	/**
+	 * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	 */
+	cancellation: z.object({
+		/**
+		 * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		 */
+		mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
+		requestedAt: z.number(),
+		/**
+		 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		 */
+		requestedBy: z.union([
+			z.object({
+				userId: z.string(),
+			}),
+			z.object({
+				staff: z.literal(true),
+			}),
+		]),
+		/**
+		 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		 */
+		raisedToStop: z
+			.object({
+				raisedAt: z.number(),
+				/**
+				 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				 */
+				raisedBy: z.union([
+					z.object({
+						userId: z.string(),
+					}),
+					z.object({
+						staff: z.literal(true),
+					}),
+				]),
+			})
+			.optional(),
+	}),
+});
+
+export const cancelVercelCiInvocationStatus400Schema = z.unknown();
+
+export const cancelVercelCiInvocationStatus401Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const cancelVercelCiInvocationStatus403Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const cancelVercelCiInvocationStatus404Schema = z.unknown();
+
+export const cancelVercelCiInvocationStatus409Schema = z.unknown();
+
+export const cancelVercelCiInvocationStatus410Schema = z.unknown();
+
+export const cancelVercelCiInvocationStatus429Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		name: z.string(),
+		message: z.string(),
+		limit: z.number(),
+	}),
+});
+
+export const cancelVercelCiInvocationStatus500Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const cancelVercelCiInvocationResponseSchema = cancelVercelCiInvocationStatus200Schema;
+
+export const cancelVercelCiInvocationErrorSchema = z.union([
+	cancelVercelCiInvocationStatus400Schema,
+	cancelVercelCiInvocationStatus401Schema,
+	cancelVercelCiInvocationStatus403Schema,
+	cancelVercelCiInvocationStatus404Schema,
+	cancelVercelCiInvocationStatus409Schema,
+	cancelVercelCiInvocationStatus410Schema,
+	cancelVercelCiInvocationStatus429Schema,
+	cancelVercelCiInvocationStatus500Schema,
+]);
+
+export const cancelVercelCiInvocationPathSchema = z.object({
+	invocationId: cancelVercelCiInvocationPathInvocationIdSchema,
+	attempt: cancelVercelCiInvocationPathAttemptSchema,
+});
+
+export const cancelVercelCiInvocationQuerySchema = z.object({
+	slug: cancelVercelCiInvocationQuerySlugSchema,
+	teamId: cancelVercelCiInvocationQueryTeamIdSchema,
+});
+
+/**
+ * Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL).
+ */
+export const stopVercelCiInvocationPathInvocationIdSchema = z.string();
+
+export const stopVercelCiInvocationPathAttemptSchema = z.string().regex(/^[1-9][0-9]*$/);
+
+/**
+ * @example 'my-team-url-slug'
+ */
+export const stopVercelCiInvocationQuerySlugSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const stopVercelCiInvocationQueryTeamIdSchema = z.string().optional();
+
+export const stopVercelCiInvocationStatus200Schema = z.object({
+	invocationId: z.string(),
+	attempt: z.number(),
+	/**
+	 * Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	 */
+	cancellation: z.object({
+		/**
+		 * "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		 */
+		mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
+		requestedAt: z.number(),
+		/**
+		 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		 */
+		requestedBy: z.union([
+			z.object({
+				userId: z.string(),
+			}),
+			z.object({
+				staff: z.literal(true),
+			}),
+		]),
+		/**
+		 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		 */
+		raisedToStop: z
+			.object({
+				raisedAt: z.number(),
+				/**
+				 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				 */
+				raisedBy: z.union([
+					z.object({
+						userId: z.string(),
+					}),
+					z.object({
+						staff: z.literal(true),
+					}),
+				]),
+			})
+			.optional(),
+	}),
+});
+
+export const stopVercelCiInvocationStatus400Schema = z.unknown();
+
+export const stopVercelCiInvocationStatus401Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const stopVercelCiInvocationStatus403Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const stopVercelCiInvocationStatus404Schema = z.unknown();
+
+export const stopVercelCiInvocationStatus409Schema = z.unknown();
+
+export const stopVercelCiInvocationStatus410Schema = z.unknown();
+
+export const stopVercelCiInvocationStatus429Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		name: z.string(),
+		message: z.string(),
+		limit: z.number(),
+	}),
+});
+
+export const stopVercelCiInvocationStatus500Schema = z.object({
+	error: z.object({
+		code: z.string(),
+		message: z.string(),
+	}),
+});
+
+export const stopVercelCiInvocationResponseSchema = stopVercelCiInvocationStatus200Schema;
+
+export const stopVercelCiInvocationErrorSchema = z.union([
+	stopVercelCiInvocationStatus400Schema,
+	stopVercelCiInvocationStatus401Schema,
+	stopVercelCiInvocationStatus403Schema,
+	stopVercelCiInvocationStatus404Schema,
+	stopVercelCiInvocationStatus409Schema,
+	stopVercelCiInvocationStatus410Schema,
+	stopVercelCiInvocationStatus429Schema,
+	stopVercelCiInvocationStatus500Schema,
+]);
+
+export const stopVercelCiInvocationPathSchema = z.object({
+	invocationId: stopVercelCiInvocationPathInvocationIdSchema,
+	attempt: stopVercelCiInvocationPathAttemptSchema,
+});
+
+export const stopVercelCiInvocationQuerySchema = z.object({
+	slug: stopVercelCiInvocationQuerySlugSchema,
+	teamId: stopVercelCiInvocationQueryTeamIdSchema,
 });
 
 /**
