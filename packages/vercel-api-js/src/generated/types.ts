@@ -30909,6 +30909,42 @@ export type BuyCreditsStatus200 =
 							options:
 								| {
 										/**
+										 * @description Discounts for the initial purchase and recurring billing. Requires subscription_price_write.
+										 */
+										discounts?:
+											| {
+													appliesTo:
+														| {
+																type: "subscription";
+														  }
+														| {
+																/**
+																 * @description Product aliases identifying items on the selected Plan
+																 */
+																productAliases: string[];
+																type: "items";
+														  };
+													discount: {
+														/**
+														 * @description The percentage reduction, from 0 to 100
+														 */
+														percentage: string;
+														type: "percentage";
+													};
+													duration:
+														| {
+																/**
+																 * @description The number of billing cycles, including the initial cycle
+																 */
+																count: number;
+																type: "cycles";
+														  }
+														| {
+																type: "forever";
+														  };
+											  }[]
+											| undefined;
+										/**
 										 * @description The current plan being replaced by this purchase
 										 */
 										fromPlan?:
@@ -132857,6 +132893,7 @@ export type CreateSandboxesV2Body =
 			 */
 			runtime?: CreateSandboxesV2RequestRuntimeEnumKey | undefined;
 			/**
+			 * @description The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 			 * @example arm64
 			 */
 			architecture?: CreateSandboxesV2RequestArchitectureEnumKey | undefined;
@@ -137234,6 +137271,7 @@ export type CreateSandboxesV3Body =
 				  )
 				| undefined;
 			/**
+			 * @description The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 			 * @example arm64
 			 */
 			architecture?: CreateSandboxesV3RequestArchitectureEnumKey | undefined;
@@ -138601,6 +138639,7 @@ export type CreateSandboxesV4Body =
 				  )
 				| undefined;
 			/**
+			 * @description The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 			 * @example arm64
 			 */
 			architecture?: CreateSandboxesV4RequestArchitectureEnumKey | undefined;
