@@ -8466,13 +8466,22 @@ export type UserEventPayloadPreviousRepositoryScopeEnum3Key =
 	(typeof userEventPayloadPreviousRepositoryScopeEnum3)[keyof typeof userEventPayloadPreviousRepositoryScopeEnum3];
 
 export const userEventPayloadOutcomeEnum3 = {
+	approved: "approved",
+	partial: "partial",
+	revoked: "revoked",
+} as const;
+
+export type UserEventPayloadOutcomeEnum3Key =
+	(typeof userEventPayloadOutcomeEnum3)[keyof typeof userEventPayloadOutcomeEnum3];
+
+export const userEventPayloadOutcomeEnum4 = {
 	cancelled: "cancelled",
 	completed: "completed",
 	failed: "failed",
 } as const;
 
-export type UserEventPayloadOutcomeEnum3Key =
-	(typeof userEventPayloadOutcomeEnum3)[keyof typeof userEventPayloadOutcomeEnum3];
+export type UserEventPayloadOutcomeEnum4Key =
+	(typeof userEventPayloadOutcomeEnum4)[keyof typeof userEventPayloadOutcomeEnum4];
 
 export const userEventPayloadTargetKindEnum = {
 	project: "project",
@@ -8523,13 +8532,13 @@ export const userEventPayloadTargetKindEnum4 = {
 export type UserEventPayloadTargetKindEnum4Key =
 	(typeof userEventPayloadTargetKindEnum4)[keyof typeof userEventPayloadTargetKindEnum4];
 
-export const userEventPayloadOutcomeEnum4 = {
+export const userEventPayloadOutcomeEnum5 = {
 	committed: "committed",
 	pull_request_opened: "pull_request_opened",
 } as const;
 
-export type UserEventPayloadOutcomeEnum4Key =
-	(typeof userEventPayloadOutcomeEnum4)[keyof typeof userEventPayloadOutcomeEnum4];
+export type UserEventPayloadOutcomeEnum5Key =
+	(typeof userEventPayloadOutcomeEnum5)[keyof typeof userEventPayloadOutcomeEnum5];
 
 export const userEventPayloadAppClientAuthenticationUsedMethodEnum = {
 	client_secret_basic: "client_secret_basic",
@@ -8813,6 +8822,7 @@ export const userEventTypeEnum = {
 	"authorization-session-revoked": "authorization-session-revoked",
 	"authorize-git-deployment": "authorize-git-deployment",
 	"auto-expose-system-envs": "auto-expose-system-envs",
+	"automation-approval-changed": "automation-approval-changed",
 	avatar: "avatar",
 	"billing-settings-updated": "billing-settings-updated",
 	"bulk-redirects-settings-updated": "bulk-redirects-settings-updated",
@@ -17088,86 +17098,91 @@ export type UserEvent = {
 						trialCreditsIssuedAt: number;
 				  }
 				| {
-						eventId: string;
-						occurredAt: number;
-						sessionId: string;
-						/**
-						 * @description Currently emitted session kinds: chat, investigation.
-						 */
-						sessionKind: string;
-						/**
-						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
-						 */
-						surface: string;
-				  }
-				| {
-						eventId: string;
-						occurredAt: number;
-						sessionId: string;
-						/**
-						 * @description Currently emitted session kinds: chat, investigation.
-						 */
-						sessionKind: string;
-						/**
-						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
-						 */
-						surface: string;
-						elevatedScopeCount: number;
-						/**
-						 * @description Requested Vercel scopes that are not included in the baseline token.
-						 */
-						elevatedScopes: string[];
-						githubScopeCount: number;
-						/**
-						 * @description External GitHub scopes requested by the plan; these are not Vercel token scopes.
-						 */
-						githubScopes: string[];
-						mergedScopeCount: number;
-						/**
-						 * @description Baseline plus elevated Vercel scopes used when minting scoped tokens.
-						 */
-						mergedScopes: string[];
-						planId: string;
-						requestedScopeCount: number;
-						/**
-						 * @description Scopes requested by the model-authored plan.
-						 */
-						requestedScopes: string[];
-				  }
-				| {
-						eventId: string;
-						occurredAt: number;
-						sessionId: string;
-						/**
-						 * @description Currently emitted session kinds: chat, investigation.
-						 */
-						sessionKind: string;
-						/**
-						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
-						 */
-						surface: string;
-						elevatedScopeCount: number;
-						/**
-						 * @description Requested Vercel scopes that are not included in the baseline token.
-						 */
-						elevatedScopes: string[];
-						githubScopeCount: number;
-						/**
-						 * @description External GitHub scopes requested by the plan; these are not Vercel token scopes.
-						 */
-						githubScopes: string[];
-						mergedScopeCount: number;
-						/**
-						 * @description Baseline plus elevated Vercel scopes used when minting scoped tokens.
-						 */
-						mergedScopes: string[];
-						planId: string;
-						requestedScopeCount: number;
-						/**
-						 * @description Scopes requested by the model-authored plan.
-						 */
-						requestedScopes: string[];
+						automationId: string;
 						outcome: UserEventPayloadOutcomeEnum3Key;
+						planTemplateId: string;
+				  }
+				| {
+						eventId: string;
+						occurredAt: number;
+						sessionId: string;
+						/**
+						 * @description Currently emitted session kinds: chat, investigation.
+						 */
+						sessionKind: string;
+						/**
+						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
+						 */
+						surface: string;
+				  }
+				| {
+						eventId: string;
+						occurredAt: number;
+						sessionId: string;
+						/**
+						 * @description Currently emitted session kinds: chat, investigation.
+						 */
+						sessionKind: string;
+						/**
+						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
+						 */
+						surface: string;
+						elevatedScopeCount: number;
+						/**
+						 * @description Requested Vercel scopes that are not included in the baseline token.
+						 */
+						elevatedScopes: string[];
+						githubScopeCount: number;
+						/**
+						 * @description External GitHub scopes requested by the plan; these are not Vercel token scopes.
+						 */
+						githubScopes: string[];
+						mergedScopeCount: number;
+						/**
+						 * @description Baseline plus elevated Vercel scopes used when minting scoped tokens.
+						 */
+						mergedScopes: string[];
+						planId: string;
+						requestedScopeCount: number;
+						/**
+						 * @description Scopes requested by the model-authored plan.
+						 */
+						requestedScopes: string[];
+				  }
+				| {
+						eventId: string;
+						occurredAt: number;
+						sessionId: string;
+						/**
+						 * @description Currently emitted session kinds: chat, investigation.
+						 */
+						sessionKind: string;
+						/**
+						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
+						 */
+						surface: string;
+						elevatedScopeCount: number;
+						/**
+						 * @description Requested Vercel scopes that are not included in the baseline token.
+						 */
+						elevatedScopes: string[];
+						githubScopeCount: number;
+						/**
+						 * @description External GitHub scopes requested by the plan; these are not Vercel token scopes.
+						 */
+						githubScopes: string[];
+						mergedScopeCount: number;
+						/**
+						 * @description Baseline plus elevated Vercel scopes used when minting scoped tokens.
+						 */
+						mergedScopes: string[];
+						planId: string;
+						requestedScopeCount: number;
+						/**
+						 * @description Scopes requested by the model-authored plan.
+						 */
+						requestedScopes: string[];
+						outcome: UserEventPayloadOutcomeEnum4Key;
 						reason: string;
 				  }
 				| {
@@ -17326,7 +17341,7 @@ export type UserEvent = {
 						fixCommitSha: string | null;
 						fixPullRequestNumber: number;
 						fixRepository: string;
-						outcome: UserEventPayloadOutcomeEnum4Key;
+						outcome: UserEventPayloadOutcomeEnum5Key;
 				  }
 				| {
 						eventId: string;
@@ -18095,6 +18110,7 @@ export const listEventTypeNameEnum = {
 	"authorization-session-revoked": "authorization-session-revoked",
 	"authorize-git-deployment": "authorize-git-deployment",
 	"auto-expose-system-envs": "auto-expose-system-envs",
+	"automation-approval-changed": "automation-approval-changed",
 	avatar: "avatar",
 	"billing-settings-updated": "billing-settings-updated",
 	"bulk-redirects-settings-updated": "bulk-redirects-settings-updated",
@@ -19037,6 +19053,7 @@ export const listEventTypeReplacedByEnum = {
 	"authorization-session-revoked": "authorization-session-revoked",
 	"authorize-git-deployment": "authorize-git-deployment",
 	"auto-expose-system-envs": "auto-expose-system-envs",
+	"automation-approval-changed": "automation-approval-changed",
 	avatar: "avatar",
 	"billing-settings-updated": "billing-settings-updated",
 	"bulk-redirects-settings-updated": "bulk-redirects-settings-updated",
