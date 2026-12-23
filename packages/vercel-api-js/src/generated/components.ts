@@ -19967,7 +19967,7 @@ export async function listOrganizationTeams(
 
 /**
  * @summary Create or Add Team to Organization
- * @description Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+ * @description Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). When the organization requires MFA, the team must already enforce MFA locally or the request fails with `409` (`team_mfa_enforcement_required`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
  * @link /v1/organizations/{organizationId}/teams
  */
 export async function addOrganizationTeam(
@@ -27303,7 +27303,7 @@ export async function postTeamDsyncRoles(
 
 /**
  * @summary Delete a Team
- * @description Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted.
+ * @description Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. The root team of an organization cannot be deleted while the organization exists.
  * @link /v1/teams/{teamId}
  */
 export async function deleteTeam(
