@@ -24021,7 +24021,7 @@ export async function updateSandbox(
 
 /**
  * @summary Delete a sandbox
- * @description Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
+ * @description Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
  * @link /v2/sandboxes/{name}
  */
 export async function deleteSandbox(

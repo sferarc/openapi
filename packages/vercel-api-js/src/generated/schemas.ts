@@ -26831,6 +26831,46 @@ export const buyCreditsStatus200Schema = z.union([
 					options: z.union([
 						z.strictObject({
 							/**
+							 * Discounts for the initial purchase and recurring billing. Requires subscription_price_write.
+							 */
+							discounts: z
+								.array(
+									z.object({
+										appliesTo: z.discriminatedUnion("type", [
+											z.object({
+												type: z.enum(["subscription"]),
+											}),
+											z.object({
+												/**
+												 * Product aliases identifying items on the selected Plan
+												 */
+												productAliases: z.array(z.string()),
+												type: z.enum(["items"]),
+											}),
+										]),
+										discount: z.object({
+											/**
+											 * The percentage reduction, from 0 to 100
+											 */
+											percentage: z.string(),
+											type: z.enum(["percentage"]),
+										}),
+										duration: z.discriminatedUnion("type", [
+											z.object({
+												/**
+												 * The number of billing cycles, including the initial cycle
+												 */
+												count: z.number(),
+												type: z.enum(["cycles"]),
+											}),
+											z.object({
+												type: z.enum(["forever"]),
+											}),
+										]),
+									}),
+								)
+								.optional(),
+							/**
 							 * The current plan being replaced by this purchase
 							 */
 							fromPlan: z
@@ -114304,6 +114344,7 @@ export const createSandboxesV2BodySchema = z
 		 */
 		runtime: z.enum(["node22", "node24", "node26", "python3.13"]).optional().default("node24"),
 		/**
+		 * The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 		 * @example 'arm64'
 		 */
 		architecture: z.enum(["amd64", "arm64"]).optional(),
@@ -118562,6 +118603,7 @@ export const createSandboxesV3BodySchema = z
 			])
 			.optional(),
 		/**
+		 * The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 		 * @example 'arm64'
 		 */
 		architecture: z.enum(["amd64", "arm64"]).optional(),
@@ -119944,6 +119986,7 @@ export const createSandboxesV4BodySchema = z
 			])
 			.optional(),
 		/**
+		 * The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
 		 * @example 'arm64'
 		 */
 		architecture: z.enum(["amd64", "arm64"]).optional(),
