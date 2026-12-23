@@ -6979,6 +6979,7 @@ export const userEventSchema = z.object({
 				ownerId: z.string(),
 			}),
 			z.strictObject({
+				claims: z.record(z.string(), z.string()).optional(),
 				configurationId: z.string(),
 				integrationId: z.string(),
 				integrationName: z.string(),
@@ -25681,7 +25682,7 @@ export const upsertAiGatewayBudgetBodySchema = z
 		 */
 		refreshPeriod: z.enum(["daily", "monthly", "none", "weekly"]).optional(),
 		/**
-		 * Whether BYOK usage counts toward this budget.
+		 * Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`.
 		 */
 		includeByokInQuota: z.boolean().optional(),
 		alertThresholds: z.array(z.union([z.literal(100), z.literal(50), z.literal(75)])).optional(),
@@ -34394,6 +34395,10 @@ export const updateIntegrationDeploymentActionBodySchema = z
 										 * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 										 */
 										environment: z.array(z.string()).min(1).max(32).optional(),
+										user_role: z
+											.array(z.enum(["ADMIN", "USER"]))
+											.min(1)
+											.optional(),
 									})
 									.optional(),
 								/**
@@ -61427,6 +61432,15 @@ export const mintIntegrationResourceTokenErrorSchema = z.union([
 	mintIntegrationResourceTokenStatus503Schema,
 ]);
 
+export const mintIntegrationResourceTokenBodySchema = z
+	.strictObject({
+		/**
+		 * Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set.
+		 */
+		claims: z.record(z.string(), z.string()).optional(),
+	})
+	.optional();
+
 export const mintIntegrationResourceTokenPathSchema = z.object({
 	resource: mintIntegrationResourceTokenPathResourceSchema,
 });
@@ -62061,6 +62075,25 @@ export const getIntegrationResourceStatus200Schema = z.object({
 	 */
 	billingPlanId: z.string().optional(),
 	/**
+	 * The rules for the claims a team member may set when minting a resource token for this resource with a user token
+	 */
+	callerClaims: z
+		.object({
+			claimRules: z
+				.array(
+					z.object({
+						allowedClaims: z.array(z.string()),
+						when: z
+							.object({
+								user_role: z.array(z.enum(["ADMIN", "USER"])).optional(),
+							})
+							.optional(),
+					}),
+				)
+				.optional(),
+		})
+		.optional(),
+	/**
 	 * The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
 	 */
 	credentialTypes: z.array(z.enum(["oidc", "static"])),
@@ -62092,6 +62125,7 @@ export const getIntegrationResourceStatus200Schema = z.object({
 							.object({
 								environment: z.array(z.string()).optional(),
 								role: z.array(z.string()).optional(),
+								user_role: z.array(z.enum(["ADMIN", "USER"])).optional(),
 							})
 							.optional(),
 					}),
@@ -62371,6 +62405,10 @@ export const importResourceBodySchema = z
 									 * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 									 */
 									environment: z.array(z.string()).min(1).max(32).optional(),
+									user_role: z
+										.array(z.enum(["ADMIN", "USER"]))
+										.min(1)
+										.optional(),
 								})
 								.optional(),
 							/**
@@ -62383,6 +62421,34 @@ export const importResourceBodySchema = z
 									z.array(z.string()),
 								]),
 							),
+						}),
+					)
+					.optional(),
+			})
+			.optional(),
+		/**
+		 * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+		 */
+		callerClaims: z
+			.strictObject({
+				/**
+				 * Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+				 */
+				claimRules: z
+					.array(
+						z.strictObject({
+							when: z
+								.strictObject({
+									user_role: z
+										.array(z.enum(["ADMIN", "USER"]))
+										.min(1)
+										.optional(),
+								})
+								.optional(),
+							/**
+							 * Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+							 */
+							allowedClaims: z.array(z.string()),
 						}),
 					)
 					.optional(),
@@ -62565,6 +62631,10 @@ export const updateResourceBodySchema = z
 									 * Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 									 */
 									environment: z.array(z.string()).min(1).max(32).optional(),
+									user_role: z
+										.array(z.enum(["ADMIN", "USER"]))
+										.min(1)
+										.optional(),
 								})
 								.optional(),
 							/**
@@ -62577,6 +62647,34 @@ export const updateResourceBodySchema = z
 									z.array(z.string()),
 								]),
 							),
+						}),
+					)
+					.optional(),
+			})
+			.optional(),
+		/**
+		 * Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+		 */
+		callerClaims: z
+			.strictObject({
+				/**
+				 * Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+				 */
+				claimRules: z
+					.array(
+						z.strictObject({
+							when: z
+								.strictObject({
+									user_role: z
+										.array(z.enum(["ADMIN", "USER"]))
+										.min(1)
+										.optional(),
+								})
+								.optional(),
+							/**
+							 * Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+							 */
+							allowedClaims: z.array(z.string()),
 						}),
 					)
 					.optional(),
