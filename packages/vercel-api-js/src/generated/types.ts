@@ -11854,6 +11854,11 @@ export type UserEvent = {
 						ownerId: string;
 				  }
 				| {
+						claims?:
+							| {
+									[key: string]: string;
+							  }
+							| undefined;
 						configurationId: string;
 						integrationId: string;
 						integrationName: string;
@@ -29481,7 +29486,7 @@ export type UpsertAiGatewayBudgetBody =
 			 */
 			refreshPeriod?: UpsertAiGatewayBudgetRequestRefreshPeriodEnumKey | undefined;
 			/**
-			 * @description Whether BYOK usage counts toward this budget.
+			 * @description Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`.
 			 */
 			includeByokInQuota?: boolean | undefined;
 			alertThresholds?: UpsertAiGatewayBudgetRequestAlertThresholdsEnumKey[] | undefined;
@@ -39660,6 +39665,14 @@ export const updateIntegrationDeploymentActionRequestStatusEnum = {
 export type UpdateIntegrationDeploymentActionRequestStatusEnumKey =
 	(typeof updateIntegrationDeploymentActionRequestStatusEnum)[keyof typeof updateIntegrationDeploymentActionRequestStatusEnum];
 
+export const updateIntegrationDeploymentActionRequestOutcomesClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type UpdateIntegrationDeploymentActionRequestOutcomesClaimRulesWhenUserRoleEnumKey =
+	(typeof updateIntegrationDeploymentActionRequestOutcomesClaimRulesWhenUserRoleEnum)[keyof typeof updateIntegrationDeploymentActionRequestOutcomesClaimRulesWhenUserRoleEnum];
+
 export type UpdateIntegrationDeploymentActionBody =
 	| {
 			status?: UpdateIntegrationDeploymentActionRequestStatusEnumKey | undefined;
@@ -39693,6 +39706,9 @@ export type UpdateIntegrationDeploymentActionBody =
 												 * @description Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 												 */
 												environment?: string[] | undefined;
+												user_role?:
+													| UpdateIntegrationDeploymentActionRequestOutcomesClaimRulesWhenUserRoleEnumKey[]
+													| undefined;
 										  }
 										| undefined;
 									/**
@@ -71029,8 +71045,21 @@ export type MintIntegrationResourceTokenStatus429 = unknown;
 
 export type MintIntegrationResourceTokenStatus503 = unknown;
 
+export type MintIntegrationResourceTokenBody =
+	| {
+			/**
+			 * @description Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set.
+			 */
+			claims?:
+				| {
+						[key: string]: string;
+				  }
+				| undefined;
+	  }
+	| undefined;
+
 export type MintIntegrationResourceTokenOptions = {
-	body?: never | undefined;
+	body?: MintIntegrationResourceTokenBody | undefined;
 	path: MintIntegrationResourceTokenPath;
 	query?: MintIntegrationResourceTokenQuery | undefined;
 	headers?: never | undefined;
@@ -71809,6 +71838,14 @@ export type GetIntegrationResourcePath = {
 	resourceId: string;
 };
 
+export const getIntegrationResourceStatus200CallerClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type GetIntegrationResourceStatus200CallerClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof getIntegrationResourceStatus200CallerClaimsClaimRulesWhenUserRoleEnum)[keyof typeof getIntegrationResourceStatus200CallerClaimsClaimRulesWhenUserRoleEnum];
+
 export const getIntegrationResourceStatus200CredentialTypesEnum = {
 	oidc: "oidc",
 	static: "static",
@@ -71825,6 +71862,14 @@ export const getIntegrationResourceStatus200CredentialTypesSourceEnum = {
 
 export type GetIntegrationResourceStatus200CredentialTypesSourceEnumKey =
 	(typeof getIntegrationResourceStatus200CredentialTypesSourceEnum)[keyof typeof getIntegrationResourceStatus200CredentialTypesSourceEnum];
+
+export const getIntegrationResourceStatus200CustomClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type GetIntegrationResourceStatus200CustomClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof getIntegrationResourceStatus200CustomClaimsClaimRulesWhenUserRoleEnum)[keyof typeof getIntegrationResourceStatus200CustomClaimsClaimRulesWhenUserRoleEnum];
 
 export const getIntegrationResourceStatus200NotificationLevelEnum = {
 	error: "error",
@@ -71863,6 +71908,25 @@ export type GetIntegrationResourceStatus200 = {
 	 */
 	billingPlanId?: string | undefined;
 	/**
+	 * @description The rules for the claims a team member may set when minting a resource token for this resource with a user token
+	 */
+	callerClaims?:
+		| {
+				claimRules?:
+					| {
+							allowedClaims: string[];
+							when?:
+								| {
+										user_role?:
+											| GetIntegrationResourceStatus200CallerClaimsClaimRulesWhenUserRoleEnumKey[]
+											| undefined;
+								  }
+								| undefined;
+					  }[]
+					| undefined;
+		  }
+		| undefined;
+	/**
 	 * @description The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
 	 */
 	credentialTypes: GetIntegrationResourceStatus200CredentialTypesEnumKey[];
@@ -71884,6 +71948,9 @@ export type GetIntegrationResourceStatus200 = {
 								| {
 										environment?: string[] | undefined;
 										role?: string[] | undefined;
+										user_role?:
+											| GetIntegrationResourceStatus200CustomClaimsClaimRulesWhenUserRoleEnumKey[]
+											| undefined;
 								  }
 								| undefined;
 					  }[]
@@ -72085,6 +72152,22 @@ export const importResourceRequestNotificationLevelEnum = {
 export type ImportResourceRequestNotificationLevelEnumKey =
 	(typeof importResourceRequestNotificationLevelEnum)[keyof typeof importResourceRequestNotificationLevelEnum];
 
+export const importResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type ImportResourceRequestCustomClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof importResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum)[keyof typeof importResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum];
+
+export const importResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type ImportResourceRequestCallerClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof importResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum)[keyof typeof importResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum];
+
 export type ImportResourceBody =
 	| {
 			ownership?: ImportResourceRequestOwnershipEnumKey | undefined;
@@ -72191,6 +72274,9 @@ export type ImportResourceBody =
 												 * @description Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 												 */
 												environment?: string[] | undefined;
+												user_role?:
+													| ImportResourceRequestCustomClaimsClaimRulesWhenUserRoleEnumKey[]
+													| undefined;
 										  }
 										| undefined;
 									/**
@@ -72199,6 +72285,31 @@ export type ImportResourceBody =
 									claims: {
 										[key: string]: ((string | number | boolean) | null) | string[];
 									};
+							  }[]
+							| undefined;
+				  }
+				| undefined;
+			/**
+			 * @description Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+			 */
+			callerClaims?:
+				| {
+						/**
+						 * @description Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+						 */
+						claimRules?:
+							| {
+									when?:
+										| {
+												user_role?:
+													| ImportResourceRequestCallerClaimsClaimRulesWhenUserRoleEnumKey[]
+													| undefined;
+										  }
+										| undefined;
+									/**
+									 * @description Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+									 */
+									allowedClaims: string[];
 							  }[]
 							| undefined;
 				  }
@@ -72287,6 +72398,22 @@ export const updateResourceRequestNotificationLevelEnum = {
 
 export type UpdateResourceRequestNotificationLevelEnumKey =
 	(typeof updateResourceRequestNotificationLevelEnum)[keyof typeof updateResourceRequestNotificationLevelEnum];
+
+export const updateResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type UpdateResourceRequestCustomClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof updateResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum)[keyof typeof updateResourceRequestCustomClaimsClaimRulesWhenUserRoleEnum];
+
+export const updateResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum = {
+	ADMIN: "ADMIN",
+	USER: "USER",
+} as const;
+
+export type UpdateResourceRequestCallerClaimsClaimRulesWhenUserRoleEnumKey =
+	(typeof updateResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum)[keyof typeof updateResourceRequestCallerClaimsClaimRulesWhenUserRoleEnum];
 
 export const updateResourceRequestCredentialTypesEnum = {
 	oidc: "oidc",
@@ -72436,6 +72563,9 @@ export type UpdateResourceBody =
 												 * @description Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`.
 												 */
 												environment?: string[] | undefined;
+												user_role?:
+													| UpdateResourceRequestCustomClaimsClaimRulesWhenUserRoleEnumKey[]
+													| undefined;
 										  }
 										| undefined;
 									/**
@@ -72444,6 +72574,31 @@ export type UpdateResourceBody =
 									claims: {
 										[key: string]: ((string | number | boolean) | null) | string[];
 									};
+							  }[]
+							| undefined;
+				  }
+				| undefined;
+			/**
+			 * @description Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+			 */
+			callerClaims?:
+				| {
+						/**
+						 * @description Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+						 */
+						claimRules?:
+							| {
+									when?:
+										| {
+												user_role?:
+													| UpdateResourceRequestCallerClaimsClaimRulesWhenUserRoleEnumKey[]
+													| undefined;
+										  }
+										| undefined;
+									/**
+									 * @description Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+									 */
+									allowedClaims: string[];
 							  }[]
 							| undefined;
 				  }

@@ -3752,6 +3752,7 @@ import type {
 	LookupFlagLabelsStatus404,
 	LookupFlagLabelsStatus410,
 	LookupFlagLabelsStatus503,
+	MintIntegrationResourceTokenBody,
 	MintIntegrationResourceTokenPath,
 	MintIntegrationResourceTokenQuery,
 	MintIntegrationResourceTokenResponse,
@@ -16736,16 +16737,18 @@ export async function searchRepo(
 
 /**
  * @summary Mint an integration resource token
- * @description Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+ * @description Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. A member may also set the claims the resource lets callers set, such as one that narrows the token to part of the resource. Tokens expire after 15 minutes.
  * @link /v1/integrations/resources/{resource}/token
  */
 export async function mintIntegrationResourceToken(
 	{
 		pathParams,
+		body,
 		queryParams,
 		config,
 	}: {
 		pathParams: MintIntegrationResourceTokenPath;
+		body?: MintIntegrationResourceTokenBody;
 		queryParams?: Partial<MintIntegrationResourceTokenQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
@@ -16767,7 +16770,7 @@ export async function mintIntegrationResourceToken(
 			| MintIntegrationResourceTokenStatus429
 			| MintIntegrationResourceTokenStatus503
 		>,
-		null,
+		MintIntegrationResourceTokenBody,
 		Record<string, string>,
 		Partial<MintIntegrationResourceTokenQuery>,
 		MintIntegrationResourceTokenPath
@@ -16775,6 +16778,7 @@ export async function mintIntegrationResourceToken(
 		method: "POST",
 		url: `/v1/integrations/resources/${encodeURIComponent(String(pathParams.resource))}/token`,
 		queryParams,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
