@@ -68462,6 +68462,10 @@ export type MqEventDestinationQueue = {
  */
 export type MqEventDestination = MqEventDestinationQueue
 
+export type MqEventSourceBrowserRun = {
+  type: 'browserRun';
+}
+
 export type MqEventSourceImages = {
   /**
    * @description Type of source
@@ -68544,7 +68548,7 @@ export type MqEventSourceWorkflowsWorkflow = {
 /**
  * @description Source configuration for the subscription
  */
-export type MqEventSource = MqEventSourceImages | MqEventSourceKv | MqEventSourceR2 | MqEventSourceSuperSlurper | MqEventSourceVectorize | MqEventSourceWorkersAiModel | MqEventSourceWorkersBuildsWorker | MqEventSourceWorkersScript | MqEventSourceWorkflowsWorkflow
+export type MqEventSource = MqEventSourceBrowserRun | MqEventSourceImages | MqEventSourceKv | MqEventSourceR2 | MqEventSourceSuperSlurper | MqEventSourceVectorize | MqEventSourceWorkersAiModel | MqEventSourceWorkersBuildsWorker | MqEventSourceWorkersScript | MqEventSourceWorkflowsWorkflow
 
 export type MqEventSubscription = {
   /**
