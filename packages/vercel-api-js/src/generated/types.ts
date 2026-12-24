@@ -15436,6 +15436,10 @@ export type UserEvent = {
 						previous: {
 							dsyncMode: UserEventPayloadPreviousDsyncModeEnumKey;
 						};
+						/**
+						 * @description True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
+						 */
+						startedExit?: (false | true) | undefined;
 						teamId: string;
 						teamName: string;
 				  }
@@ -20598,6 +20602,10 @@ export type OrganizationTeamListItem = {
 	 */
 	createdAt: string;
 	/**
+	 * @description When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	 */
+	dsyncExitStartedAt?: string | undefined;
+	/**
 	 * @description Whether the organization's Directory Sync manages the team's memberships.
 	 */
 	dsyncMode: OrganizationTeamListItemDsyncModeEnumKey;
@@ -20707,6 +20715,10 @@ export type OrganizationTeam = {
 	 */
 	billingPlan?: OrganizationTeamBillingPlanEnumKey | undefined;
 	createdAt: string;
+	/**
+	 * @description When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	 */
+	dsyncExitStartedAt?: string | undefined;
 	/**
 	 * @description Whether the organization's Directory Sync manages the team's memberships.
 	 */
@@ -25523,7 +25535,7 @@ export type QueryObservabilityMetricsBody = {
 					 */
 					metric: string;
 					/**
-					 * @description Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+					 * @description Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
 					 */
 					aggregation: AggregationEnum2Key;
 					/**
@@ -25685,7 +25697,7 @@ export type QueryObservabilityMetricsBody = {
 		projectIds?: string[] | undefined;
 	};
 	/**
-	 * @description Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+	 * @description Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.
 	 */
 	timeRange: {
 		/**
@@ -85009,6 +85021,7 @@ export type PutOrganizationTeamDsyncStatus200DsyncModeEnumKey =
 	(typeof putOrganizationTeamDsyncStatus200DsyncModeEnum)[keyof typeof putOrganizationTeamDsyncStatus200DsyncModeEnum];
 
 export type PutOrganizationTeamDsyncStatus200 = {
+	dsyncExitStartedAt: string;
 	dsyncMode: PutOrganizationTeamDsyncStatus200DsyncModeEnumKey;
 	organizationId: string;
 	teamId: string;
@@ -85046,6 +85059,10 @@ export type PutOrganizationTeamDsyncBody =
 			 * @description Change the root team's mode even if it would leave it without an owner or an Organization Admin.
 			 */
 			overrideLockout?: boolean | undefined;
+			/**
+			 * @description Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members.
+			 */
+			replaceLocalDirectory?: boolean | undefined;
 	  }
 	| undefined;
 

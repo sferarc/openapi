@@ -11581,6 +11581,10 @@ export const userEventSchema = z.object({
 				previous: z.object({
 					dsyncMode: z.enum(["organization", "team"]),
 				}),
+				/**
+				 * True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
+				 */
+				startedExit: z.union([z.literal(false), z.literal(true)]).optional(),
 				teamId: z.string(),
 				teamName: z.string(),
 			}),
@@ -17827,6 +17831,10 @@ export const organizationTeamListItemSchema = z.object({
 	 */
 	createdAt: z.string(),
 	/**
+	 * When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	 */
+	dsyncExitStartedAt: z.string().optional(),
+	/**
 	 * Whether the organization's Directory Sync manages the team's memberships.
 	 */
 	dsyncMode: z.enum(["organization", "team"]),
@@ -17912,6 +17920,10 @@ export const organizationTeamSchema = z.object({
 	 */
 	billingPlan: z.enum(["enterprise", "platform"]).optional(),
 	createdAt: z.string(),
+	/**
+	 * When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	 */
+	dsyncExitStartedAt: z.string().optional(),
 	/**
 	 * Whether the organization's Directory Sync manages the team's memberships.
 	 */
@@ -22160,7 +22172,7 @@ export const queryObservabilityMetricsBodySchema = z.strictObject({
 					 */
 					metric: z.string().min(1).max(256),
 					/**
-					 * Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+					 * Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
 					 */
 					aggregation: z.enum([
 						"count",
@@ -22373,7 +22385,7 @@ export const queryObservabilityMetricsBodySchema = z.strictObject({
 			.optional(),
 	}),
 	/**
-	 * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+	 * Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.
 	 */
 	timeRange: z.strictObject({
 		/**
@@ -73400,6 +73412,7 @@ export const putOrganizationTeamDsyncQuerySlugSchema = z.string().optional();
 export const putOrganizationTeamDsyncQueryTeamIdSchema = z.string().optional();
 
 export const putOrganizationTeamDsyncStatus200Schema = z.object({
+	dsyncExitStartedAt: z.string(),
 	dsyncMode: z.enum(["organization", "team"]),
 	organizationId: z.string(),
 	teamId: z.string(),
@@ -73441,6 +73454,10 @@ export const putOrganizationTeamDsyncBodySchema = z
 		 * Change the root team's mode even if it would leave it without an owner or an Organization Admin.
 		 */
 		overrideLockout: z.boolean().optional(),
+		/**
+		 * Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members.
+		 */
+		replaceLocalDirectory: z.boolean().optional(),
 	})
 	.optional();
 
