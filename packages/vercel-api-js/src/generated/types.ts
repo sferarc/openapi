@@ -17656,9 +17656,17 @@ export type UserEvent = {
 						hasAuthorizationDetails?: (false | true) | undefined;
 						ip?: (string | null) | undefined;
 						/**
+						 * @description Present when the token is an Organization token.
+						 */
+						organizationId?: string | undefined;
+						/**
 						 * @description Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
 						 */
 						organizationScope?: (false | true) | undefined;
+						/**
+						 * @description Present when the token is an Organization token.
+						 */
+						organizationSlug?: string | undefined;
 						/**
 						 * @description How the token was issued. Always `'manual'` for explicit PAT creation.
 						 */
@@ -17742,6 +17750,14 @@ export type UserEvent = {
 						ip?: (string | null) | undefined;
 						leaked?: (false | true) | undefined;
 						logoutSource?: UserEventPayloadLogoutSourceEnumKey | undefined;
+						/**
+						 * @description Present when the token is an Organization token.
+						 */
+						organizationId?: string | undefined;
+						/**
+						 * @description Present when the token is an Organization token.
+						 */
+						organizationSlug?: string | undefined;
 						origin?: UserEventPayloadOriginEnum2Key | undefined;
 						reason?: "logout" | undefined;
 						reqId?: string | undefined;
@@ -23007,6 +23023,11 @@ export type AuthToken = {
 	 * @description The human-readable name of the token.
 	 */
 	name: string;
+	/**
+	 * @description The identifier of the Organization that the token belongs to. Only present on Organization tokens.
+	 * @example org_1a2b3c4d5e6f7g8h9i0j
+	 */
+	organizationId?: string | undefined;
 	/**
 	 * @description The origin of how the token was created.
 	 * @example github
