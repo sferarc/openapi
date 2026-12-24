@@ -14073,9 +14073,17 @@ export const userEventSchema = z.object({
 				hasAuthorizationDetails: z.union([z.literal(false), z.literal(true)]).optional(),
 				ip: z.string().nullish(),
 				/**
+				 * Present when the token is an Organization token.
+				 */
+				organizationId: z.string().optional(),
+				/**
 				 * Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
 				 */
 				organizationScope: z.union([z.literal(false), z.literal(true)]).optional(),
+				/**
+				 * Present when the token is an Organization token.
+				 */
+				organizationSlug: z.string().optional(),
 				/**
 				 * How the token was issued. Always `'manual'` for explicit PAT creation.
 				 */
@@ -14178,6 +14186,14 @@ export const userEventSchema = z.object({
 				ip: z.string().nullish(),
 				leaked: z.union([z.literal(false), z.literal(true)]).optional(),
 				logoutSource: z.enum(["v0", "vercel"]).optional(),
+				/**
+				 * Present when the token is an Organization token.
+				 */
+				organizationId: z.string().optional(),
+				/**
+				 * Present when the token is an Organization token.
+				 */
+				organizationSlug: z.string().optional(),
 				origin: z
 					.enum([
 						"app",
@@ -19808,6 +19824,11 @@ export const authTokenSchema = z.object({
 	 * The human-readable name of the token.
 	 */
 	name: z.string(),
+	/**
+	 * The identifier of the Organization that the token belongs to. Only present on Organization tokens.
+	 * @example 'org_1a2b3c4d5e6f7g8h9i0j'
+	 */
+	organizationId: z.string().optional(),
 	/**
 	 * The origin of how the token was created.
 	 * @example 'github'
