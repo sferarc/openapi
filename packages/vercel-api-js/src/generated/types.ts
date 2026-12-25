@@ -30992,6 +30992,10 @@ export type BuyCreditsStatus200 =
 														| {
 																type: "forever";
 														  };
+													/**
+													 * @description Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution
+													 */
+													name?: string | undefined;
 											  }[]
 											| undefined;
 										/**

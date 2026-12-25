@@ -26908,6 +26908,10 @@ export const buyCreditsStatus200Schema = z.union([
 												type: z.enum(["forever"]),
 											}),
 										]),
+										/**
+										 * Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution
+										 */
+										name: z.string().optional(),
 									}),
 								)
 								.optional(),
