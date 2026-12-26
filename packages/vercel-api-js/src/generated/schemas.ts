@@ -6504,10 +6504,34 @@ export const userEventSchema = z.object({
 				drainUrl: z.string().nullable(),
 				id: z.string().optional(),
 				integrationName: z.string().optional(),
+				/**
+				 * Present when the drain's deliveries egress from Vercel's static IPs.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
+			}),
+			z.strictObject({
+				drainName: z.string().nullable(),
+				drainUrl: z.string().nullable(),
+				id: z.string().optional(),
+				integrationName: z.string().optional(),
 			}),
 			z.strictObject({
 				drainUrl: z.string().nullable(),
 				integrationName: z.string().optional(),
+			}),
+			z.strictObject({
+				drainName: z.string().nullable(),
+				drainUrl: z.string().nullable(),
+				id: z.string().optional(),
+				integrationName: z.string().optional(),
+				/**
+				 * Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
+				 */
+				previousStaticIp: z.union([z.literal(false), z.literal(true)]).optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs after the update, when the setting changed.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 			}),
 			z.strictObject({
 				email: z.string(),
@@ -50031,6 +50055,10 @@ export const createDrainBodySchema = z
 							}),
 						])
 						.optional(),
+					/**
+					 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+					 */
+					staticIp: z.boolean().optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -50059,6 +50087,10 @@ export const createDrainBodySchema = z
 							}),
 						])
 						.optional(),
+					/**
+					 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+					 */
+					staticIp: z.boolean().optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -51807,6 +51839,10 @@ export const updateDrainBodySchema = z
 							}),
 						])
 						.optional(),
+					/**
+					 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+					 */
+					staticIp: z.boolean().optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -51835,6 +51871,10 @@ export const updateDrainBodySchema = z
 							}),
 						])
 						.optional(),
+					/**
+					 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+					 */
+					staticIp: z.boolean().optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -51999,6 +52039,10 @@ export const testDrainBodySchema = z
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+				 */
+				staticIp: z.boolean().optional(),
 			}),
 			z.strictObject({
 				type: z.string(),
@@ -52027,6 +52071,10 @@ export const testDrainBodySchema = z
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+				 */
+				staticIp: z.boolean().optional(),
 			}),
 			z.strictObject({
 				type: z.string(),
