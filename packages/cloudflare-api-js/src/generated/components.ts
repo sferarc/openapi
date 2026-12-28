@@ -41017,8 +41017,8 @@ export async function aigConfigListProviders(
 }
 
 /**
- * @summary Store a provider key
- * @description Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
+ * @summary Add a provider key
+ * @description Adds an upstream AI provider API key to an AI Gateway, with an optional rate limit. The key must already be a secret in the Secrets Store configured on the gateway. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs
  */
 export async function aigConfigCreateProviders(
@@ -41149,7 +41149,7 @@ export async function aigConfigFetchProviders(
 
 /**
  * @summary Update a provider config
- * @description Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.
+ * @description Checks a new API key against the gateway's Secrets Store and updates the provider config's key preview, or changes the identity settings of a config that holds an IAM role. Nothing else can change.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}
  */
 export async function aigConfigUpdateProviders(
