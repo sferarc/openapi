@@ -15362,7 +15362,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   events?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -15372,7 +15372,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   logs?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -15383,7 +15383,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   states?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -50918,6 +50918,19 @@ export type HyperdriveHyperdriveOriginFull = HyperdriveHyperdriveDatabaseFull & 
  */
 export type HyperdriveHyperdriveOriginConnectionLimit = number
 
+/**
+ * @description Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`).
+ * Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.
+ * Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.
+ * Omit to start with no options on create or to preserve existing options on replace or edit.
+ * A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.
+ * Empty maps are omitted from responses. Do not include credentials or secrets in this field.
+ * Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
+ */
+export type HyperdriveHyperdriveOriginStartupOptions = {
+  [key: string]: string;
+}
+
 export type HyperdriveHyperdriveConfig = {
   caching?: HyperdriveHyperdriveCaching | undefined;
   /**
@@ -50973,6 +50986,17 @@ export type HyperdriveHyperdriveConfig = {
    * @example 2017-01-01T00:00:00Z
    */
   readonly restarted_on?: (string | null) | undefined;
+  /**
+   * @description Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`).
+   * Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.
+   * Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.
+   * Omit to start with no options on create or to preserve existing options on replace or edit.
+   * A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.
+   * Empty maps are omitted from responses. Do not include credentials or secrets in this field.
+   * Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
+   *
+   */
+  startup_options?: HyperdriveHyperdriveOriginStartupOptions | undefined;
 }
 
 export type HyperdriveHyperdriveConfigCreateCommon = {
@@ -50999,6 +51023,17 @@ export type HyperdriveHyperdriveConfigCreateCommon = {
    * @example 60
    */
   origin_connection_limit?: HyperdriveHyperdriveOriginConnectionLimit | undefined;
+  /**
+   * @description Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`).
+   * Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.
+   * Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.
+   * Omit to start with no options on create or to preserve existing options on replace or edit.
+   * A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.
+   * Empty maps are omitted from responses. Do not include credentials or secrets in this field.
+   * Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
+   *
+   */
+  startup_options?: HyperdriveHyperdriveOriginStartupOptions | undefined;
 }
 
 export type HyperdriveHyperdriveConfigCreateWithOrigin = HyperdriveHyperdriveConfigCreateCommon & {
@@ -51090,6 +51125,17 @@ export type HyperdriveHyperdriveConfigPatch = {
    * @example 60
    */
   origin_connection_limit?: HyperdriveHyperdriveOriginConnectionLimit | undefined;
+  /**
+   * @description Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`).
+   * Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.
+   * Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.
+   * Omit to start with no options on create or to preserve existing options on replace or edit.
+   * A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.
+   * Empty maps are omitted from responses. Do not include credentials or secrets in this field.
+   * Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
+   *
+   */
+  startup_options?: HyperdriveHyperdriveOriginStartupOptions | undefined;
 }
 
 export type HyperdriveHyperdriveConfigResponse = {
@@ -51151,6 +51197,17 @@ export type HyperdriveHyperdriveConfigResponse = {
    * @example 2017-01-01T00:00:00Z
    */
   readonly restarted_on?: (string | null) | undefined;
+  /**
+   * @description Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`).
+   * Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data.
+   * Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding.
+   * Omit to start with no options on create or to preserve existing options on replace or edit.
+   * A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries.
+   * Empty maps are omitted from responses. Do not include credentials or secrets in this field.
+   * Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
+   *
+   */
+  startup_options?: HyperdriveHyperdriveOriginStartupOptions | undefined;
 }
 
 export type HyperdriveHyperdriveDatabaseSignatureResponse = {
@@ -234206,6 +234263,9 @@ export type AigConfigListProvidersStatus200 = {
      * @default 60
      */
     rate_limit_period?: number | undefined;
+    /**
+     * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+     */
     secret_id: string;
     /**
      * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
@@ -234341,6 +234401,9 @@ export type AigConfigCreateProvidersStatus200 = {
      * @default 60
      */
     rate_limit_period?: number | undefined;
+    /**
+     * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+     */
     secret_id: string;
     /**
      * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
@@ -234422,9 +234485,12 @@ export type AigConfigCreateProvidersBody = ({
    */
   rate_limit_period?: number | undefined;
   /**
-   * @description Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.
+   * @description Provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: create the secret first, under the name the response's `secret_name` gives. The request fails if the secret's value differs. Omit it to check only that the secret exists.
    */
   secret?: string | undefined;
+  /**
+   * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+   */
   secret_id?: string | undefined;
 }) | undefined
 
@@ -234543,6 +234609,9 @@ export type AigConfigDeleteProvidersStatus200 = {
      * @default 60
      */
     rate_limit_period?: number | undefined;
+    /**
+     * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+     */
     secret_id: string;
     /**
      * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
@@ -234682,6 +234751,9 @@ export type AigConfigFetchProvidersStatus200 = {
      * @default 60
      */
     rate_limit_period?: number | undefined;
+    /**
+     * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+     */
     secret_id: string;
     /**
      * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
@@ -234821,6 +234893,9 @@ export type AigConfigUpdateProvidersStatus200 = {
      * @default 60
      */
     rate_limit_period?: number | undefined;
+    /**
+     * @description ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
+     */
     secret_id: string;
     /**
      * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
@@ -234869,7 +234944,7 @@ export type AigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnumKey = (typeo
 
 export type AigConfigUpdateProvidersBody = {
   /**
-   * @description Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.
+   * @description Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change: leave them out, or send their current values.
    */
   aws_role?: {
     /**
@@ -234878,13 +234953,25 @@ export type AigConfigUpdateProvidersBody = {
      */
     identity_tracking?: boolean | undefined;
     /**
+     * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+     * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+     * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+     */
+    role_arn?: string | undefined;
+    /**
      * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
      * @example uuid
      */
     source_identity?: AigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnumKey | undefined;
+    /**
+     * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+     * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+     * @example us-east-1
+     */
+    sts_region?: string | undefined;
   } | undefined;
   /**
-   * @description Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.
+   * @description New provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: update the secret first. Required for a config that holds a key.
    */
   secret?: string | undefined;
 } | undefined

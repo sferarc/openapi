@@ -1484,7 +1484,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4159 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.aiGatewayProviderConfigs.aigConfigListProviders` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs` | List provider keys |
-| `client.api.aiGatewayProviderConfigs.aigConfigCreateProviders` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs` | Store a provider key |
+| `client.api.aiGatewayProviderConfigs.aigConfigCreateProviders` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs` | Add a provider key |
 | `client.api.aiGatewayProviderConfigs.aigConfigDeleteProviders` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Delete a provider key |
 | `client.api.aiGatewayProviderConfigs.aigConfigFetchProviders` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Get a provider key |
 | `client.api.aiGatewayProviderConfigs.aigConfigUpdateProviders` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Update a provider config |
