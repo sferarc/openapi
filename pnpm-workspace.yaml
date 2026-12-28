@@ -3,24 +3,24 @@ packages:
   - packages/*
   - configs/*
 catalog:
-  '@ai-sdk/openai': 4.0.141
-  '@biomejs/biome': 2.6.11
+  '@ai-sdk/openai': 4.0.145
+  '@biomejs/biome': 2.6.12
   '@changesets/cli': 3.2.0
-  '@kubb/adapter-oas': 5.42.0
-  '@kubb/plugin-ts': 6.0.14
-  '@kubb/plugin-zod': 5.14.2
+  '@kubb/adapter-oas': 5.44.0
+  '@kubb/plugin-ts': 6.0.15
+  '@kubb/plugin-zod': 5.14.4
   '@modelcontextprotocol/client': 2.6.0
   '@modelcontextprotocol/server': 2.6.0
-  '@radix-ui/react-slot': 1.5.4
-  '@radix-ui/react-tabs': 1.2.6
+  '@radix-ui/react-slot': 1.5.6
+  '@radix-ui/react-tabs': 1.2.8
   '@tailwindcss/postcss': 4.3.5
   '@types/node': 26.6.12
   '@types/pg': 8.23.1
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
-  ai: 7.1.15
-  better-auth: 1.7.31
-  # bunchee 7.2.0 overflows the stack in createChunkSourcemap when building litellm-api.
+  ai: 7.1.21
+  better-auth: 1.7.32
+  # bunchee 7.2.0 and 7.2.1 overflow the stack in createChunkSourcemap when building litellm-api.
   bunchee: 7.1.1
   case: 1.6.3
   class-variance-authority: 0.7.1
@@ -28,19 +28,19 @@ catalog:
   dotenv: 18.0.10
   drizzle-kit: 0.31.11
   drizzle-orm: 0.45.4
-  effect: 4.2.1
+  effect: 4.2.2
   is-tree-shakable: 0.6.0
-  knip: 6.57.0
-  kubb: 5.42.0
+  knip: 6.59.0
+  kubb: 5.44.0
   lefthook: 2.3.3
-  lucide-react: 1.94.0
+  lucide-react: 1.96.0
   next: 16.5.3
   openapi3-ts: 4.6.3
   pg: 8.23.1
   postcss: 8.5.35
   react: 19.3.1
   react-dom: 19.3.1
-  rimraf: 6.1.5
+  rimraf: 6.1.6
   tailwind-merge: 3.7.3
   tailwindcss: 4.3.5
   tsx: 4.23.16
