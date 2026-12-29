@@ -79270,18 +79270,18 @@ export type R2DataCatalogSnapshotExpirationConfig = {
    * @description Specifies the maximum age for snapshots. The system deletes snapshots older than this age.
    * Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).
    * Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes).
-   * Defaults to "7d".
+   * Defaults to "5d".
    *
    * @pattern ^\d+(d|h|m|s)$
-   * @example 7d
+   * @example 5d
    */
   max_snapshot_age: string;
   /**
-   * @description Specifies the minimum number of snapshots to retain. Defaults to 100.
+   * @description Specifies the minimum number of snapshots to retain. Defaults to 5.
    *
    * Format: `int64`
    * @minimum 1
-   * @example 100
+   * @example 5
    */
   min_snapshots_to_keep: number;
   /**
@@ -79894,17 +79894,17 @@ export type R2DataCatalogTableListResponse = {
 
 export type R2DataCatalogTableSnapshotExpirationConfig = {
   /**
-   * @description Specifies the maximum age for snapshots.
+   * @description Specifies the maximum age for snapshots. Defaults to "5d".
    * @pattern ^\d+(d|h|m|s)$
-   * @example 7d
+   * @example 5d
    */
   max_snapshot_age: string;
   /**
-   * @description Specifies the minimum number of snapshots to retain. Defaults to 100.
+   * @description Specifies the minimum number of snapshots to retain. Defaults to 5.
    *
    * Format: `int64`
    * @minimum 1
-   * @example 100
+   * @example 5
    */
   min_snapshots_to_keep: number;
   /**
