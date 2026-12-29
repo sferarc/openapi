@@ -15362,7 +15362,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   events?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -15372,7 +15372,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   logs?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -15383,7 +15383,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   states?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -26660,7 +26660,7 @@ export type CcImageRegistryPermissionsKey = (typeof ccImageRegistryPermissions)[
  */
 export type CcImageRegistryCredentialsConfiguration = {
   /**
-   * @description The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries.
+   * @description The number of minutes Cloudflare managed registry credentials stay valid, between 1 and 720 (12 hours). Required for managed registries. Cloudflare ignores this value for external registries.
    * @minimum 1
    */
   expiration_minutes?: number | undefined;
