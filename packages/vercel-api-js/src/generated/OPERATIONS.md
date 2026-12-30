@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 554 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 555 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -783,6 +783,7 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 554 operations. C
 | `client.api.aliases.getAlias` | `GET /v4/aliases/{idOrAlias}` | Get an Alias |
 | `client.api.aliases.deleteAlias` | `DELETE /v2/aliases/{aliasId}` | Delete an Alias |
 | `client.api.aliases.patchUrlProtectionBypass` | `PATCH /aliases/{id}/protection-bypass` | Update the protection bypass for a URL |
+| `client.api.aliases.getUrlProtectionBypass` | `GET /aliases/{id}/protection-bypass` | Get the shareable links for a URL |
 
 ## certs
 
