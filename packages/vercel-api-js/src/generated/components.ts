@@ -92,6 +92,7 @@ import type {
 	AddRepositoryPermissionStatus403,
 	AddRepositoryPermissionStatus404,
 	AddRepositoryPermissionStatus410,
+	AddRepositoryPermissionStatus503,
 	AddRouteBody,
 	AddRoutePath,
 	AddRouteQuery,
@@ -215,6 +216,7 @@ import type {
 	BatchDriveFsStatus409,
 	BatchDriveFsStatus410,
 	BatchDriveFsStatus429,
+	BatchDriveFsStatus503,
 	BatchRejectPageIntegrityItemsBody,
 	BatchRejectPageIntegrityItemsQuery,
 	BatchRejectPageIntegrityItemsResponse,
@@ -308,6 +310,7 @@ import type {
 	ClearRepositoryPermissionsStatus403,
 	ClearRepositoryPermissionsStatus404,
 	ClearRepositoryPermissionsStatus410,
+	ClearRepositoryPermissionsStatus503,
 	CompleteRollingReleaseBody,
 	CompleteRollingReleasePath,
 	CompleteRollingReleaseQuery,
@@ -419,6 +422,7 @@ import type {
 	CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus403,
 	CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404,
 	CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410,
+	CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503,
 	CreateCheckBody,
 	CreateCheckPath,
 	CreateCheckQuery,
@@ -448,6 +452,7 @@ import type {
 	CreateConnectorAuthorizationRequestStatus410,
 	CreateConnectorAuthorizationRequestStatus422,
 	CreateConnectorAuthorizationRequestStatus500,
+	CreateConnectorAuthorizationRequestStatus503,
 	CreateConnectorBody,
 	CreateConnectorQuery,
 	CreateConnectorResponse,
@@ -522,6 +527,7 @@ import type {
 	CreateDriveSnapshotStatus410,
 	CreateDriveSnapshotStatus429,
 	CreateDriveSnapshotStatus500,
+	CreateDriveSnapshotStatus503,
 	CreateEdgeConfigBody,
 	CreateEdgeConfigQuery,
 	CreateEdgeConfigResponse,
@@ -799,6 +805,7 @@ import type {
 	CreateRepositoryStatus404,
 	CreateRepositoryStatus409,
 	CreateRepositoryStatus410,
+	CreateRepositoryStatus503,
 	CreateSandboxesByNameForkV2Body,
 	CreateSandboxesByNameForkV2Path,
 	CreateSandboxesByNameForkV2Query,
@@ -812,6 +819,7 @@ import type {
 	CreateSandboxesByNameForkV2Status422,
 	CreateSandboxesByNameForkV2Status429,
 	CreateSandboxesByNameForkV2Status500,
+	CreateSandboxesByNameForkV2Status503,
 	CreateSandboxesByNameForkV3Body,
 	CreateSandboxesByNameForkV3Path,
 	CreateSandboxesByNameForkV3Query,
@@ -825,6 +833,7 @@ import type {
 	CreateSandboxesByNameForkV3Status422,
 	CreateSandboxesByNameForkV3Status429,
 	CreateSandboxesByNameForkV3Status500,
+	CreateSandboxesByNameForkV3Status503,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Body,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Path,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Query,
@@ -838,6 +847,7 @@ import type {
 	CreateSandboxesSessionsBySessionIdSnapshotV2Status422,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Status429,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Status500,
+	CreateSandboxesSessionsBySessionIdSnapshotV2Status503,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Status504,
 	CreateSandboxesSessionsBySessionIdSnapshotV3Body,
 	CreateSandboxesSessionsBySessionIdSnapshotV3Path,
@@ -852,6 +862,7 @@ import type {
 	CreateSandboxesSessionsBySessionIdSnapshotV3Status422,
 	CreateSandboxesSessionsBySessionIdSnapshotV3Status429,
 	CreateSandboxesSessionsBySessionIdSnapshotV3Status500,
+	CreateSandboxesSessionsBySessionIdSnapshotV3Status503,
 	CreateSandboxesSessionsBySessionIdSnapshotV3Status504,
 	CreateSandboxesV2Body,
 	CreateSandboxesV2Query,
@@ -865,6 +876,7 @@ import type {
 	CreateSandboxesV2Status422,
 	CreateSandboxesV2Status429,
 	CreateSandboxesV2Status500,
+	CreateSandboxesV2Status503,
 	CreateSandboxesV3Body,
 	CreateSandboxesV3Query,
 	CreateSandboxesV3Response,
@@ -877,6 +889,7 @@ import type {
 	CreateSandboxesV3Status422,
 	CreateSandboxesV3Status429,
 	CreateSandboxesV3Status500,
+	CreateSandboxesV3Status503,
 	CreateSandboxesV4Body,
 	CreateSandboxesV4Query,
 	CreateSandboxesV4Response,
@@ -889,6 +902,7 @@ import type {
 	CreateSandboxesV4Status422,
 	CreateSandboxesV4Status429,
 	CreateSandboxesV4Status500,
+	CreateSandboxesV4Status503,
 	CreateSdkKeyBody,
 	CreateSdkKeyPath,
 	CreateSdkKeyQuery,
@@ -921,6 +935,7 @@ import type {
 	CreateSessionDirectoryStatus410,
 	CreateSessionDirectoryStatus422,
 	CreateSessionDirectoryStatus429,
+	CreateSessionDirectoryStatus503,
 	CreateSharedEnvVariableBody,
 	CreateSharedEnvVariableQuery,
 	CreateSharedEnvVariableResponse,
@@ -1107,6 +1122,7 @@ import type {
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410,
+	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus400,
@@ -1115,6 +1131,7 @@ import type {
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410,
+	DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus400,
@@ -1123,6 +1140,7 @@ import type {
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410,
+	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503,
 	DeleteConfigurableLogDrainPath,
 	DeleteConfigurableLogDrainQuery,
 	DeleteConfigurableLogDrainResponse,
@@ -1207,6 +1225,7 @@ import type {
 	DeleteDriveSnapshotStatus404,
 	DeleteDriveSnapshotStatus410,
 	DeleteDriveSnapshotStatus429,
+	DeleteDriveSnapshotStatus503,
 	DeleteDriveStatus400,
 	DeleteDriveStatus401,
 	DeleteDriveStatus403,
@@ -1215,6 +1234,7 @@ import type {
 	DeleteDriveStatus410,
 	DeleteDriveStatus422,
 	DeleteDriveStatus429,
+	DeleteDriveStatus503,
 	DeleteDriveV1Path,
 	DeleteDriveV1Query,
 	DeleteDriveV1Response,
@@ -1225,6 +1245,7 @@ import type {
 	DeleteDriveV1Status409,
 	DeleteDriveV1Status410,
 	DeleteDriveV1Status429,
+	DeleteDriveV1Status503,
 	DeleteEdgeConfigPath,
 	DeleteEdgeConfigQuery,
 	DeleteEdgeConfigResponse,
@@ -1450,6 +1471,7 @@ import type {
 	DeleteRepositoryImageStatus403,
 	DeleteRepositoryImageStatus404,
 	DeleteRepositoryImageStatus410,
+	DeleteRepositoryImageStatus503,
 	DeleteRepositoryPath,
 	DeleteRepositoryQuery,
 	DeleteRepositoryResponse,
@@ -1458,6 +1480,7 @@ import type {
 	DeleteRepositoryStatus403,
 	DeleteRepositoryStatus404,
 	DeleteRepositoryStatus410,
+	DeleteRepositoryStatus503,
 	DeleteRollingReleaseConfigPath,
 	DeleteRollingReleaseConfigQuery,
 	DeleteRollingReleaseConfigResponse,
@@ -1487,6 +1510,7 @@ import type {
 	DeleteSandboxStatus410,
 	DeleteSandboxStatus422,
 	DeleteSandboxStatus429,
+	DeleteSandboxStatus503,
 	DeleteSandboxStatus504,
 	DeleteSdkKeyPath,
 	DeleteSdkKeyQuery,
@@ -1517,6 +1541,7 @@ import type {
 	DeleteSessionSnapshotStatus410,
 	DeleteSessionSnapshotStatus422,
 	DeleteSessionSnapshotStatus429,
+	DeleteSessionSnapshotStatus503,
 	DeleteSharedEnvVariableBody,
 	DeleteSharedEnvVariableQuery,
 	DeleteSharedEnvVariableResponse,
@@ -1659,6 +1684,7 @@ import type {
 	ExportDriveFsStatus410,
 	ExportDriveFsStatus429,
 	ExportDriveFsStatus500,
+	ExportDriveFsStatus503,
 	ExtendSessionTimeoutBody,
 	ExtendSessionTimeoutPath,
 	ExtendSessionTimeoutQuery,
@@ -1671,6 +1697,7 @@ import type {
 	ExtendSessionTimeoutStatus422,
 	ExtendSessionTimeoutStatus429,
 	ExtendSessionTimeoutStatus500,
+	ExtendSessionTimeoutStatus503,
 	FilterProjectEnvsPath,
 	FilterProjectEnvsQuery,
 	FilterProjectEnvsResponse,
@@ -1696,6 +1723,7 @@ import type {
 	FlushDriveFsStatus409,
 	FlushDriveFsStatus410,
 	FlushDriveFsStatus429,
+	FlushDriveFsStatus503,
 	ForkDriveBody,
 	ForkDrivePath,
 	ForkDriveQuery,
@@ -1876,6 +1904,7 @@ import type {
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416,
+	GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus400,
@@ -1884,6 +1913,7 @@ import type {
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404,
 	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410,
+	GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503,
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath,
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse,
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus400,
@@ -1892,6 +1922,7 @@ import type {
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403,
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404,
 	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410,
+	GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503,
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListPath,
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListQuery,
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse,
@@ -1901,6 +1932,7 @@ import type {
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus403,
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404,
 	GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410,
+	GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503,
 	GetCertByIdPath,
 	GetCertByIdQuery,
 	GetCertByIdResponse,
@@ -1977,6 +2009,7 @@ import type {
 	GetConnectorStatus422,
 	GetConnectorStatus500,
 	GetConnectorStatus501,
+	GetConnectorStatus503,
 	GetConnectorStatus504,
 	GetConnectorTokenBody,
 	GetConnectorTokenPath,
@@ -1991,6 +2024,7 @@ import type {
 	GetConnectorTokenStatus422,
 	GetConnectorTokenStatus429,
 	GetConnectorTokenStatus500,
+	GetConnectorTokenStatus503,
 	GetConnectorTokenStatus504,
 	GetContactInfoSchemaPath,
 	GetContactInfoSchemaQuery,
@@ -2180,6 +2214,7 @@ import type {
 	GetDriveFsCapabilitiesStatus404,
 	GetDriveFsCapabilitiesStatus410,
 	GetDriveFsCapabilitiesStatus429,
+	GetDriveFsCapabilitiesStatus503,
 	GetDriveFsStatPath,
 	GetDriveFsStatQuery,
 	GetDriveFsStatResponse,
@@ -2189,6 +2224,7 @@ import type {
 	GetDriveFsStatStatus404,
 	GetDriveFsStatStatus410,
 	GetDriveFsStatStatus429,
+	GetDriveFsStatStatus503,
 	GetDrivePath,
 	GetDriveQuery,
 	GetDriveResponse,
@@ -2201,6 +2237,7 @@ import type {
 	GetDriveSnapshotStatus404,
 	GetDriveSnapshotStatus410,
 	GetDriveSnapshotStatus429,
+	GetDriveSnapshotStatus503,
 	GetDriveStatus400,
 	GetDriveStatus401,
 	GetDriveStatus403,
@@ -2208,6 +2245,7 @@ import type {
 	GetDriveStatus410,
 	GetDriveStatus422,
 	GetDriveStatus429,
+	GetDriveStatus503,
 	GetDriveV1Path,
 	GetDriveV1Query,
 	GetDriveV1Response,
@@ -2217,6 +2255,7 @@ import type {
 	GetDriveV1Status404,
 	GetDriveV1Status410,
 	GetDriveV1Status429,
+	GetDriveV1Status503,
 	GetEdgeConfigBackupPath,
 	GetEdgeConfigBackupQuery,
 	GetEdgeConfigBackupResponse,
@@ -2663,6 +2702,7 @@ import type {
 	GetRepositoryImageStatus403,
 	GetRepositoryImageStatus404,
 	GetRepositoryImageStatus410,
+	GetRepositoryImageStatus503,
 	GetRepositoryPath,
 	GetRepositoryQuery,
 	GetRepositoryResponse,
@@ -2671,6 +2711,7 @@ import type {
 	GetRepositoryStatus403,
 	GetRepositoryStatus404,
 	GetRepositoryStatus410,
+	GetRepositoryStatus503,
 	GetRepositoryTagPath,
 	GetRepositoryTagQuery,
 	GetRepositoryTagResponse,
@@ -2679,6 +2720,7 @@ import type {
 	GetRepositoryTagStatus403,
 	GetRepositoryTagStatus404,
 	GetRepositoryTagStatus410,
+	GetRepositoryTagStatus503,
 	GetRollingReleaseBillingStatusPath,
 	GetRollingReleaseBillingStatusQuery,
 	GetRollingReleaseBillingStatusResponse,
@@ -2726,6 +2768,7 @@ import type {
 	GetRootStatus403,
 	GetRootStatus404,
 	GetRootStatus410,
+	GetRootStatus503,
 	GetRoutesPath,
 	GetRoutesQuery,
 	GetRoutesResponse,
@@ -2793,6 +2836,7 @@ import type {
 	GetSessionCommandLogsStatus410,
 	GetSessionCommandLogsStatus422,
 	GetSessionCommandLogsStatus429,
+	GetSessionCommandLogsStatus503,
 	GetSessionCommandPath,
 	GetSessionCommandQuery,
 	GetSessionCommandResponse,
@@ -2803,6 +2847,7 @@ import type {
 	GetSessionCommandStatus410,
 	GetSessionCommandStatus422,
 	GetSessionCommandStatus429,
+	GetSessionCommandStatus503,
 	GetSessionPath,
 	GetSessionQuery,
 	GetSessionResponse,
@@ -2816,6 +2861,7 @@ import type {
 	GetSessionSnapshotStatus410,
 	GetSessionSnapshotStatus422,
 	GetSessionSnapshotStatus429,
+	GetSessionSnapshotStatus503,
 	GetSessionStatus400,
 	GetSessionStatus401,
 	GetSessionStatus403,
@@ -2824,6 +2870,7 @@ import type {
 	GetSessionStatus422,
 	GetSessionStatus429,
 	GetSessionStatus500,
+	GetSessionStatus503,
 	GetSharedEnvVarPath,
 	GetSharedEnvVarQuery,
 	GetSharedEnvVarResponse,
@@ -3049,6 +3096,7 @@ import type {
 	HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403,
 	HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404,
 	HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410,
+	HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503,
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath,
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse,
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus400,
@@ -3057,6 +3105,7 @@ import type {
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403,
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404,
 	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410,
+	HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503,
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigPath,
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse,
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigStatus400,
@@ -3075,6 +3124,7 @@ import type {
 	ImportDriveFsStatus409,
 	ImportDriveFsStatus410,
 	ImportDriveFsStatus429,
+	ImportDriveFsStatus503,
 	ImportResourceBody,
 	ImportResourcePath,
 	ImportResourceResponse,
@@ -3145,6 +3195,7 @@ import type {
 	KillSessionCommandStatus410,
 	KillSessionCommandStatus422,
 	KillSessionCommandStatus429,
+	KillSessionCommandStatus503,
 	ListAccessGroupMembersPath,
 	ListAccessGroupMembersQuery,
 	ListAccessGroupMembersResponse,
@@ -3306,6 +3357,7 @@ import type {
 	ListDriveFsFilesStatus404,
 	ListDriveFsFilesStatus410,
 	ListDriveFsFilesStatus429,
+	ListDriveFsFilesStatus503,
 	ListDriveSnapshotsPath,
 	ListDriveSnapshotsQuery,
 	ListDriveSnapshotsResponse,
@@ -3315,6 +3367,7 @@ import type {
 	ListDriveSnapshotsStatus404,
 	ListDriveSnapshotsStatus410,
 	ListDriveSnapshotsStatus429,
+	ListDriveSnapshotsStatus503,
 	ListDrivesQuery,
 	ListDrivesResponse,
 	ListDrivesStatus400,
@@ -3535,6 +3588,7 @@ import type {
 	ListRepositoriesStatus403,
 	ListRepositoriesStatus404,
 	ListRepositoriesStatus410,
+	ListRepositoriesStatus503,
 	ListRepositoryImagesPath,
 	ListRepositoryImagesQuery,
 	ListRepositoryImagesResponse,
@@ -3543,6 +3597,7 @@ import type {
 	ListRepositoryImagesStatus403,
 	ListRepositoryImagesStatus404,
 	ListRepositoryImagesStatus410,
+	ListRepositoryImagesStatus503,
 	ListRepositoryPermissionsPath,
 	ListRepositoryPermissionsQuery,
 	ListRepositoryPermissionsResponse,
@@ -3551,6 +3606,7 @@ import type {
 	ListRepositoryPermissionsStatus403,
 	ListRepositoryPermissionsStatus404,
 	ListRepositoryPermissionsStatus410,
+	ListRepositoryPermissionsStatus503,
 	ListRepositoryTagsPath,
 	ListRepositoryTagsQuery,
 	ListRepositoryTagsResponse,
@@ -3559,6 +3615,7 @@ import type {
 	ListRepositoryTagsStatus403,
 	ListRepositoryTagsStatus404,
 	ListRepositoryTagsStatus410,
+	ListRepositoryTagsStatus503,
 	ListSessionCommandsPath,
 	ListSessionCommandsQuery,
 	ListSessionCommandsResponse,
@@ -3569,6 +3626,7 @@ import type {
 	ListSessionCommandsStatus410,
 	ListSessionCommandsStatus422,
 	ListSessionCommandsStatus429,
+	ListSessionCommandsStatus503,
 	ListSessionSnapshotsQuery,
 	ListSessionSnapshotsResponse,
 	ListSessionSnapshotsStatus400,
@@ -3982,6 +4040,7 @@ import type {
 	ReadDriveFsFileStatus410,
 	ReadDriveFsFileStatus416,
 	ReadDriveFsFileStatus429,
+	ReadDriveFsFileStatus503,
 	ReadNetworkPath,
 	ReadNetworkQuery,
 	ReadNetworkResponse,
@@ -4017,6 +4076,7 @@ import type {
 	ReadSessionFileStatus410,
 	ReadSessionFileStatus422,
 	ReadSessionFileStatus429,
+	ReadSessionFileStatus503,
 	RecordEventsBody,
 	RecordEventsHeaders,
 	RecordEventsQuery,
@@ -4075,6 +4135,7 @@ import type {
 	RemoveDriveFsFileStatus409,
 	RemoveDriveFsFileStatus410,
 	RemoveDriveFsFileStatus429,
+	RemoveDriveFsFileStatus503,
 	RemoveOrganizationTeamPath,
 	RemoveOrganizationTeamResponse,
 	RemoveOrganizationTeamStatus400,
@@ -4128,6 +4189,7 @@ import type {
 	RemoveRepositoryPermissionStatus403,
 	RemoveRepositoryPermissionStatus404,
 	RemoveRepositoryPermissionStatus410,
+	RemoveRepositoryPermissionStatus503,
 	RemoveTeamMemberPath,
 	RemoveTeamMemberQuery,
 	RemoveTeamMemberResponse,
@@ -4149,6 +4211,7 @@ import type {
 	RenameDriveFsFileStatus409,
 	RenameDriveFsFileStatus410,
 	RenameDriveFsFileStatus429,
+	RenameDriveFsFileStatus503,
 	RenamePerimeterBody,
 	RenamePerimeterPath,
 	RenamePerimeterQuery,
@@ -4179,6 +4242,7 @@ import type {
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413,
+	ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceBody,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse,
@@ -4189,6 +4253,7 @@ import type {
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410,
 	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413,
+	ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503,
 	ReplaceConnectorTriggerDestinationsBody,
 	ReplaceConnectorTriggerDestinationsPath,
 	ReplaceConnectorTriggerDestinationsQuery,
@@ -4289,6 +4354,7 @@ import type {
 	RestartProjectDaemonInstanceStatus409,
 	RestartProjectDaemonInstanceStatus410,
 	RestartProjectDaemonInstanceStatus500,
+	RestartProjectDaemonInstanceStatus503,
 	RestoreEdgeConfigBackupPath,
 	RestoreEdgeConfigBackupQuery,
 	RestoreEdgeConfigBackupResponse,
@@ -4369,6 +4435,7 @@ import type {
 	RunSessionCommandStatus410,
 	RunSessionCommandStatus422,
 	RunSessionCommandStatus429,
+	RunSessionCommandStatus503,
 	SearchDomainsBody,
 	SearchDomainsQuery,
 	SearchDomainsResponse,
@@ -4406,6 +4473,7 @@ import type {
 	SignFlagOverridesStatus404,
 	SignFlagOverridesStatus410,
 	SignFlagOverridesStatus413,
+	SignFlagOverridesStatus503,
 	SignKmsMessageBody,
 	SignKmsMessagePath,
 	SignKmsMessageResponse,
@@ -4476,6 +4544,7 @@ import type {
 	StopSessionStatus422,
 	StopSessionStatus429,
 	StopSessionStatus500,
+	StopSessionStatus503,
 	StopVercelCiInvocationPath,
 	StopVercelCiInvocationQuery,
 	StopVercelCiInvocationResponse,
@@ -4635,6 +4704,7 @@ import type {
 	UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408,
 	UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410,
 	UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413,
+	UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503,
 	UpdateCheckBody,
 	UpdateCheckPath,
 	UpdateCheckQuery,
@@ -5055,6 +5125,7 @@ import type {
 	UpdateSessionNetworkPolicyStatus422,
 	UpdateSessionNetworkPolicyStatus429,
 	UpdateSessionNetworkPolicyStatus500,
+	UpdateSessionNetworkPolicyStatus503,
 	UpdateSharedEnvVariableBody,
 	UpdateSharedEnvVariableQuery,
 	UpdateSharedEnvVariableResponse,
@@ -5207,6 +5278,7 @@ import type {
 	WriteDriveFsFileStatus409,
 	WriteDriveFsFileStatus410,
 	WriteDriveFsFileStatus429,
+	WriteDriveFsFileStatus503,
 	WriteSessionCommandStdinBody,
 	WriteSessionCommandStdinPath,
 	WriteSessionCommandStdinQuery,
@@ -5220,6 +5292,7 @@ import type {
 	WriteSessionCommandStdinStatus422,
 	WriteSessionCommandStdinStatus429,
 	WriteSessionCommandStdinStatus502,
+	WriteSessionCommandStdinStatus503,
 	WriteSessionCommandStdinStatus504,
 	WriteSessionFilesHeaders,
 	WriteSessionFilesPath,
@@ -5232,6 +5305,7 @@ import type {
 	WriteSessionFilesStatus410,
 	WriteSessionFilesStatus422,
 	WriteSessionFilesStatus429,
+	WriteSessionFilesStatus503,
 } from "./types";
 
 /**
@@ -9734,6 +9808,7 @@ export async function getConnector(
 			| GetConnectorStatus422
 			| GetConnectorStatus500
 			| GetConnectorStatus501
+			| GetConnectorStatus503
 			| GetConnectorStatus504
 		>,
 		null,
@@ -10360,6 +10435,7 @@ export async function getConnectorToken(
 			| GetConnectorTokenStatus422
 			| GetConnectorTokenStatus429
 			| GetConnectorTokenStatus500
+			| GetConnectorTokenStatus503
 			| GetConnectorTokenStatus504
 		>,
 		GetConnectorTokenBody,
@@ -10412,6 +10488,7 @@ export async function createConnectorAuthorizationRequest(
 			| CreateConnectorAuthorizationRequestStatus410
 			| CreateConnectorAuthorizationRequestStatus422
 			| CreateConnectorAuthorizationRequestStatus500
+			| CreateConnectorAuthorizationRequestStatus503
 		>,
 		CreateConnectorAuthorizationRequestBody,
 		Record<string, string>,
@@ -10566,6 +10643,7 @@ export async function restartProjectDaemonInstance(
 			| RestartProjectDaemonInstanceStatus409
 			| RestartProjectDaemonInstanceStatus410
 			| RestartProjectDaemonInstanceStatus500
+			| RestartProjectDaemonInstanceStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -12898,6 +12976,7 @@ export async function getDriveV1(
 			| GetDriveV1Status404
 			| GetDriveV1Status410
 			| GetDriveV1Status429
+			| GetDriveV1Status503
 		>,
 		null,
 		Record<string, string>,
@@ -12945,6 +13024,7 @@ export async function deleteDriveV1(
 			| DeleteDriveV1Status409
 			| DeleteDriveV1Status410
 			| DeleteDriveV1Status429
+			| DeleteDriveV1Status503
 		>,
 		null,
 		Record<string, string>,
@@ -13100,6 +13180,7 @@ export async function createDriveSnapshot(
 			| CreateDriveSnapshotStatus410
 			| CreateDriveSnapshotStatus429
 			| CreateDriveSnapshotStatus500
+			| CreateDriveSnapshotStatus503
 		>,
 		CreateDriveSnapshotBody,
 		Record<string, string>,
@@ -13147,6 +13228,7 @@ export async function listDriveSnapshots(
 			| ListDriveSnapshotsStatus404
 			| ListDriveSnapshotsStatus410
 			| ListDriveSnapshotsStatus429
+			| ListDriveSnapshotsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13197,6 +13279,7 @@ export async function getDriveSnapshot(
 			| GetDriveSnapshotStatus404
 			| GetDriveSnapshotStatus410
 			| GetDriveSnapshotStatus429
+			| GetDriveSnapshotStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13303,6 +13386,7 @@ export async function deleteDriveSnapshot(
 			| DeleteDriveSnapshotStatus404
 			| DeleteDriveSnapshotStatus410
 			| DeleteDriveSnapshotStatus429
+			| DeleteDriveSnapshotStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13349,6 +13433,7 @@ export async function getDriveFsCapabilities(
 			| GetDriveFsCapabilitiesStatus404
 			| GetDriveFsCapabilitiesStatus410
 			| GetDriveFsCapabilitiesStatus429
+			| GetDriveFsCapabilitiesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13395,6 +13480,7 @@ export async function getDriveFsStat(
 			| GetDriveFsStatStatus404
 			| GetDriveFsStatStatus410
 			| GetDriveFsStatStatus429
+			| GetDriveFsStatStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13441,6 +13527,7 @@ export async function listDriveFsFiles(
 			| ListDriveFsFilesStatus404
 			| ListDriveFsFilesStatus410
 			| ListDriveFsFilesStatus429
+			| ListDriveFsFilesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13488,6 +13575,7 @@ export async function readDriveFsFile(
 			| ReadDriveFsFileStatus410
 			| ReadDriveFsFileStatus416
 			| ReadDriveFsFileStatus429
+			| ReadDriveFsFileStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13535,6 +13623,7 @@ export async function flushDriveFs(
 			| FlushDriveFsStatus409
 			| FlushDriveFsStatus410
 			| FlushDriveFsStatus429
+			| FlushDriveFsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -13584,6 +13673,7 @@ export async function writeDriveFsFile(
 			| WriteDriveFsFileStatus409
 			| WriteDriveFsFileStatus410
 			| WriteDriveFsFileStatus429
+			| WriteDriveFsFileStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Record<string, string>,
@@ -13635,6 +13725,7 @@ export async function importDriveFs(
 			| ImportDriveFsStatus409
 			| ImportDriveFsStatus410
 			| ImportDriveFsStatus429
+			| ImportDriveFsStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Record<string, string>,
@@ -13685,6 +13776,7 @@ export async function removeDriveFsFile(
 			| RemoveDriveFsFileStatus409
 			| RemoveDriveFsFileStatus410
 			| RemoveDriveFsFileStatus429
+			| RemoveDriveFsFileStatus503
 		>,
 		RemoveDriveFsFileBody,
 		Record<string, string>,
@@ -13735,6 +13827,7 @@ export async function renameDriveFsFile(
 			| RenameDriveFsFileStatus409
 			| RenameDriveFsFileStatus410
 			| RenameDriveFsFileStatus429
+			| RenameDriveFsFileStatus503
 		>,
 		RenameDriveFsFileBody,
 		Record<string, string>,
@@ -13785,6 +13878,7 @@ export async function batchDriveFs(
 			| BatchDriveFsStatus409
 			| BatchDriveFsStatus410
 			| BatchDriveFsStatus429
+			| BatchDriveFsStatus503
 		>,
 		BatchDriveFsBody,
 		Record<string, string>,
@@ -13835,6 +13929,7 @@ export async function exportDriveFs(
 			| ExportDriveFsStatus410
 			| ExportDriveFsStatus429
 			| ExportDriveFsStatus500
+			| ExportDriveFsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -15319,6 +15414,7 @@ export async function signFlagOverrides(
 			| SignFlagOverridesStatus404
 			| SignFlagOverridesStatus410
 			| SignFlagOverridesStatus413
+			| SignFlagOverridesStatus503
 		>,
 		SignFlagOverridesBody,
 		Record<string, string>,
@@ -23416,6 +23512,7 @@ export async function createSandboxesV2(
 			| CreateSandboxesV2Status422
 			| CreateSandboxesV2Status429
 			| CreateSandboxesV2Status500
+			| CreateSandboxesV2Status503
 		>,
 		CreateSandboxesV2Body,
 		Record<string, string>,
@@ -23509,6 +23606,7 @@ export async function getDrive(
 			| GetDriveStatus410
 			| GetDriveStatus422
 			| GetDriveStatus429
+			| GetDriveStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -23559,6 +23657,7 @@ export async function deleteDrive(
 			| DeleteDriveStatus410
 			| DeleteDriveStatus422
 			| DeleteDriveStatus429
+			| DeleteDriveStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -23759,6 +23858,7 @@ export async function getSessionSnapshot(
 			| GetSessionSnapshotStatus410
 			| GetSessionSnapshotStatus422
 			| GetSessionSnapshotStatus429
+			| GetSessionSnapshotStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -23806,6 +23906,7 @@ export async function deleteSessionSnapshot(
 			| DeleteSessionSnapshotStatus410
 			| DeleteSessionSnapshotStatus422
 			| DeleteSessionSnapshotStatus429
+			| DeleteSessionSnapshotStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -23898,6 +23999,7 @@ export async function getSession(
 			| GetSessionStatus422
 			| GetSessionStatus429
 			| GetSessionStatus500
+			| GetSessionStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -24050,6 +24152,7 @@ export async function deleteSandbox(
 			| DeleteSandboxStatus410
 			| DeleteSandboxStatus422
 			| DeleteSandboxStatus429
+			| DeleteSandboxStatus503
 			| DeleteSandboxStatus504
 		>,
 		null,
@@ -24098,6 +24201,7 @@ export async function listSessionCommands(
 			| ListSessionCommandsStatus410
 			| ListSessionCommandsStatus422
 			| ListSessionCommandsStatus429
+			| ListSessionCommandsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -24147,6 +24251,7 @@ export async function runSessionCommand(
 			| RunSessionCommandStatus410
 			| RunSessionCommandStatus422
 			| RunSessionCommandStatus429
+			| RunSessionCommandStatus503
 		>,
 		RunSessionCommandBody,
 		Record<string, string>,
@@ -24199,6 +24304,7 @@ export async function getSessionCommand(
 			| GetSessionCommandStatus410
 			| GetSessionCommandStatus422
 			| GetSessionCommandStatus429
+			| GetSessionCommandStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -24252,6 +24358,7 @@ export async function killSessionCommand(
 			| KillSessionCommandStatus410
 			| KillSessionCommandStatus422
 			| KillSessionCommandStatus429
+			| KillSessionCommandStatus503
 		>,
 		KillSessionCommandBody,
 		Record<string, string>,
@@ -24308,6 +24415,7 @@ export async function writeSessionCommandStdin(
 			| WriteSessionCommandStdinStatus422
 			| WriteSessionCommandStdinStatus429
 			| WriteSessionCommandStdinStatus502
+			| WriteSessionCommandStdinStatus503
 			| WriteSessionCommandStdinStatus504
 		>,
 		WriteSessionCommandStdinBody,
@@ -24361,6 +24469,7 @@ export async function getSessionCommandLogs(
 			| GetSessionCommandLogsStatus410
 			| GetSessionCommandLogsStatus422
 			| GetSessionCommandLogsStatus429
+			| GetSessionCommandLogsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -24409,6 +24518,7 @@ export async function stopSession(
 			| StopSessionStatus422
 			| StopSessionStatus429
 			| StopSessionStatus500
+			| StopSessionStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -24459,6 +24569,7 @@ export async function extendSessionTimeout(
 			| ExtendSessionTimeoutStatus422
 			| ExtendSessionTimeoutStatus429
 			| ExtendSessionTimeoutStatus500
+			| ExtendSessionTimeoutStatus503
 		>,
 		ExtendSessionTimeoutBody,
 		Record<string, string>,
@@ -24510,6 +24621,7 @@ export async function updateSessionNetworkPolicy(
 			| UpdateSessionNetworkPolicyStatus422
 			| UpdateSessionNetworkPolicyStatus429
 			| UpdateSessionNetworkPolicyStatus500
+			| UpdateSessionNetworkPolicyStatus503
 		>,
 		UpdateSessionNetworkPolicyBody,
 		Record<string, string>,
@@ -24560,6 +24672,7 @@ export async function readSessionFile(
 			| ReadSessionFileStatus410
 			| ReadSessionFileStatus422
 			| ReadSessionFileStatus429
+			| ReadSessionFileStatus503
 		>,
 		ReadSessionFileBody,
 		Record<string, string>,
@@ -24610,6 +24723,7 @@ export async function createSessionDirectory(
 			| CreateSessionDirectoryStatus410
 			| CreateSessionDirectoryStatus422
 			| CreateSessionDirectoryStatus429
+			| CreateSessionDirectoryStatus503
 		>,
 		CreateSessionDirectoryBody,
 		Record<string, string>,
@@ -24662,6 +24776,7 @@ export async function writeSessionFiles(
 			| WriteSessionFilesStatus410
 			| WriteSessionFilesStatus422
 			| WriteSessionFilesStatus429
+			| WriteSessionFilesStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Partial<WriteSessionFilesHeaders>,
@@ -24720,6 +24835,7 @@ export async function createSandboxesSessionsBySessionIdSnapshotV2(
 			| CreateSandboxesSessionsBySessionIdSnapshotV2Status422
 			| CreateSandboxesSessionsBySessionIdSnapshotV2Status429
 			| CreateSandboxesSessionsBySessionIdSnapshotV2Status500
+			| CreateSandboxesSessionsBySessionIdSnapshotV2Status503
 			| CreateSandboxesSessionsBySessionIdSnapshotV2Status504
 		>,
 		CreateSandboxesSessionsBySessionIdSnapshotV2Body,
@@ -24773,6 +24889,7 @@ export async function createSandboxesByNameForkV2(
 			| CreateSandboxesByNameForkV2Status422
 			| CreateSandboxesByNameForkV2Status429
 			| CreateSandboxesByNameForkV2Status500
+			| CreateSandboxesByNameForkV2Status503
 		>,
 		CreateSandboxesByNameForkV2Body,
 		Record<string, string>,
@@ -24820,6 +24937,7 @@ export async function createSandboxesV3(
 			| CreateSandboxesV3Status422
 			| CreateSandboxesV3Status429
 			| CreateSandboxesV3Status500
+			| CreateSandboxesV3Status503
 		>,
 		CreateSandboxesV3Body,
 		Record<string, string>,
@@ -24872,6 +24990,7 @@ export async function createSandboxesSessionsBySessionIdSnapshotV3(
 			| CreateSandboxesSessionsBySessionIdSnapshotV3Status422
 			| CreateSandboxesSessionsBySessionIdSnapshotV3Status429
 			| CreateSandboxesSessionsBySessionIdSnapshotV3Status500
+			| CreateSandboxesSessionsBySessionIdSnapshotV3Status503
 			| CreateSandboxesSessionsBySessionIdSnapshotV3Status504
 		>,
 		CreateSandboxesSessionsBySessionIdSnapshotV3Body,
@@ -24925,6 +25044,7 @@ export async function createSandboxesByNameForkV3(
 			| CreateSandboxesByNameForkV3Status422
 			| CreateSandboxesByNameForkV3Status429
 			| CreateSandboxesByNameForkV3Status500
+			| CreateSandboxesByNameForkV3Status503
 		>,
 		CreateSandboxesByNameForkV3Body,
 		Record<string, string>,
@@ -24972,6 +25092,7 @@ export async function createSandboxesV4(
 			| CreateSandboxesV4Status422
 			| CreateSandboxesV4Status429
 			| CreateSandboxesV4Status500
+			| CreateSandboxesV4Status503
 		>,
 		CreateSandboxesV4Body,
 		Record<string, string>,
@@ -27825,6 +27946,7 @@ export async function createRepository(
 			| CreateRepositoryStatus404
 			| CreateRepositoryStatus409
 			| CreateRepositoryStatus410
+			| CreateRepositoryStatus503
 		>,
 		CreateRepositoryBody,
 		Record<string, string>,
@@ -27866,6 +27988,7 @@ export async function listRepositories(
 			| ListRepositoriesStatus403
 			| ListRepositoriesStatus404
 			| ListRepositoriesStatus410
+			| ListRepositoriesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -27911,6 +28034,7 @@ export async function getRepository(
 			| GetRepositoryStatus403
 			| GetRepositoryStatus404
 			| GetRepositoryStatus410
+			| GetRepositoryStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -27956,6 +28080,7 @@ export async function deleteRepository(
 			| DeleteRepositoryStatus403
 			| DeleteRepositoryStatus404
 			| DeleteRepositoryStatus410
+			| DeleteRepositoryStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28001,6 +28126,7 @@ export async function listRepositoryImages(
 			| ListRepositoryImagesStatus403
 			| ListRepositoryImagesStatus404
 			| ListRepositoryImagesStatus410
+			| ListRepositoryImagesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28048,6 +28174,7 @@ export async function addRepositoryPermission(
 			| AddRepositoryPermissionStatus403
 			| AddRepositoryPermissionStatus404
 			| AddRepositoryPermissionStatus410
+			| AddRepositoryPermissionStatus503
 		>,
 		AddRepositoryPermissionBody,
 		Record<string, string>,
@@ -28096,6 +28223,7 @@ export async function removeRepositoryPermission(
 			| RemoveRepositoryPermissionStatus403
 			| RemoveRepositoryPermissionStatus404
 			| RemoveRepositoryPermissionStatus410
+			| RemoveRepositoryPermissionStatus503
 		>,
 		RemoveRepositoryPermissionBody,
 		Record<string, string>,
@@ -28142,6 +28270,7 @@ export async function listRepositoryPermissions(
 			| ListRepositoryPermissionsStatus403
 			| ListRepositoryPermissionsStatus404
 			| ListRepositoryPermissionsStatus410
+			| ListRepositoryPermissionsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28187,6 +28316,7 @@ export async function clearRepositoryPermissions(
 			| ClearRepositoryPermissionsStatus403
 			| ClearRepositoryPermissionsStatus404
 			| ClearRepositoryPermissionsStatus410
+			| ClearRepositoryPermissionsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28232,6 +28362,7 @@ export async function listRepositoryTags(
 			| ListRepositoryTagsStatus403
 			| ListRepositoryTagsStatus404
 			| ListRepositoryTagsStatus410
+			| ListRepositoryTagsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28281,6 +28412,7 @@ export async function getRepositoryTag(
 			| GetRepositoryTagStatus403
 			| GetRepositoryTagStatus404
 			| GetRepositoryTagStatus410
+			| GetRepositoryTagStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28330,6 +28462,7 @@ export async function getRepositoryImage(
 			| GetRepositoryImageStatus403
 			| GetRepositoryImageStatus404
 			| GetRepositoryImageStatus410
+			| GetRepositoryImageStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28379,6 +28512,7 @@ export async function deleteRepositoryImage(
 			| DeleteRepositoryImageStatus403
 			| DeleteRepositoryImageStatus404
 			| DeleteRepositoryImageStatus410
+			| DeleteRepositoryImageStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28414,6 +28548,7 @@ export async function getRoot(
 			| GetRootStatus403
 			| GetRootStatus404
 			| GetRootStatus410
+			| GetRootStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28469,6 +28604,7 @@ export async function headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
 			| HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403
 			| HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404
 			| HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410
+			| HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28525,6 +28661,7 @@ export async function getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416
+			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28581,6 +28718,7 @@ export async function deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410
+			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28636,6 +28774,7 @@ export async function getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUu
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404
 			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410
+			| GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28691,6 +28830,7 @@ export async function deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsB
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410
+			| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28750,6 +28890,7 @@ export async function updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsB
 			| UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408
 			| UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410
 			| UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413
+			| UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Record<string, string>,
@@ -28812,6 +28953,7 @@ export async function replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploads
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413
+			| ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Record<string, string>,
@@ -28867,6 +29009,7 @@ export async function createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
 			| CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus403
 			| CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404
 			| CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410
+			| CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -28932,6 +29075,7 @@ export async function replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByR
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410
 			| ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413
+			| ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503
 		>,
 		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
 		Record<string, string>,
@@ -28999,6 +29143,7 @@ export async function headByTeamSlugByProjectSlugByRepositoryNameManifestsByRefe
 			| HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403
 			| HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404
 			| HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410
+			| HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -29054,6 +29199,7 @@ export async function getByTeamSlugByProjectSlugByRepositoryNameManifestsByRefer
 			| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403
 			| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404
 			| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410
+			| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -29109,6 +29255,7 @@ export async function deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByRe
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404
 			| DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410
+			| DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -29162,6 +29309,7 @@ export async function getByTeamSlugByProjectSlugByRepositoryNameTagsList(
 			| GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus403
 			| GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404
 			| GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410
+			| GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503
 		>,
 		null,
 		Record<string, string>,
