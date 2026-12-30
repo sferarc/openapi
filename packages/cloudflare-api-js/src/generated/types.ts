@@ -114089,7 +114089,7 @@ export type WorkersObservabilityTraceSummary = {
    */
   cachedInputTokens?: (number | null) | undefined;
   /**
-   * @description Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.
+   * @description Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. An MCP request made by a tool is not counted.
    * @minimum 0
    */
   errorCount: number;
@@ -114142,12 +114142,12 @@ export type WorkersObservabilityTraceSummary = {
    */
   spans: number;
   /**
-   * @description Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted.
+   * @description Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool's call, and is not counted.
    * @minimum 0
    */
   toolCallCount: number;
   /**
-   * @description Recorded execute_tool spans with a nonempty error or ERROR status.
+   * @description Tool calls counted in toolCallCount with a nonempty error or ERROR status.
    * @minimum 0
    */
   toolErrorCount: number;
@@ -114184,12 +114184,12 @@ export type WorkersObservabilityAgentTraceSummary = WorkersObservabilityTraceSum
    */
   conversationIds: string[];
   /**
-   * @description Agent spans that recorded an error.
+   * @description Agent spans that recorded an error. An MCP request made by a tool is not counted.
    * @minimum 0
    */
   errorCount?: number | undefined;
   /**
-   * @description Distinct error messages from the Trace's Agent spans.
+   * @description Distinct error messages from the Trace's Agent spans. Errors from MCP requests made by a tool are left out. If one makes the tool fail, the tool's own span has the error.
    */
   errors?: string[] | undefined;
   /**
