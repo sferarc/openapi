@@ -4977,6 +4977,12 @@ export const userEventSchema = z.object({
 			}),
 			z.strictObject({
 				alias: z.string(),
+				aliasId: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+			}),
+			z.strictObject({
+				alias: z.string(),
 				deploymentUrl: z.string(),
 			}),
 			z.strictObject({
@@ -14498,6 +14504,7 @@ export const userEventSchema = z.object({
 			"alias-invite-revoked",
 			"alias-protection-bypass-created",
 			"alias-protection-bypass-exception",
+			"alias-protection-bypass-read",
 			"alias-protection-bypass-regenerated",
 			"alias-protection-bypass-revoked",
 			"alias-system",
@@ -15533,6 +15540,7 @@ export const listEventTypeSchema = z.object({
 		"alias-invite-revoked",
 		"alias-protection-bypass-created",
 		"alias-protection-bypass-exception",
+		"alias-protection-bypass-read",
 		"alias-protection-bypass-regenerated",
 		"alias-protection-bypass-revoked",
 		"alias-system",
@@ -16454,6 +16462,7 @@ export const listEventTypeSchema = z.object({
 				"alias-invite-revoked",
 				"alias-protection-bypass-created",
 				"alias-protection-bypass-exception",
+				"alias-protection-bypass-read",
 				"alias-protection-bypass-regenerated",
 				"alias-protection-bypass-revoked",
 				"alias-system",
@@ -148384,6 +148393,70 @@ export const patchUrlProtectionBypassPathSchema = z.object({
 export const patchUrlProtectionBypassQuerySchema = z.object({
 	teamId: patchUrlProtectionBypassQueryTeamIdSchema,
 	slug: patchUrlProtectionBypassQuerySlugSchema,
+});
+
+/**
+ * The alias or deployment ID
+ */
+export const getUrlProtectionBypassPathIdSchema = z.string();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getUrlProtectionBypassQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getUrlProtectionBypassQuerySlugSchema = z.string().optional();
+
+export const getUrlProtectionBypassStatus200Schema = z.object({
+	customShareableLink: z
+		.object({
+			authFailCallback: z.string().optional(),
+			shareParam: z.string().optional(),
+		})
+		.optional(),
+	protectionBypass: z.record(
+		z.string(),
+		z.object({
+			createdAt: z.number(),
+			createdBy: z.string(),
+			expires: z.number().optional(),
+			scope: z.enum(["shareable-link"]),
+		}),
+	),
+});
+
+export const getUrlProtectionBypassStatus400Schema = z.unknown();
+
+export const getUrlProtectionBypassStatus401Schema = z.unknown();
+
+export const getUrlProtectionBypassStatus403Schema = z.unknown();
+
+export const getUrlProtectionBypassStatus404Schema = z.unknown();
+
+export const getUrlProtectionBypassStatus410Schema = z.unknown();
+
+export const getUrlProtectionBypassResponseSchema = getUrlProtectionBypassStatus200Schema;
+
+export const getUrlProtectionBypassErrorSchema = z.union([
+	getUrlProtectionBypassStatus400Schema,
+	getUrlProtectionBypassStatus401Schema,
+	getUrlProtectionBypassStatus403Schema,
+	getUrlProtectionBypassStatus404Schema,
+	getUrlProtectionBypassStatus410Schema,
+]);
+
+export const getUrlProtectionBypassPathSchema = z.object({
+	id: getUrlProtectionBypassPathIdSchema,
+});
+
+export const getUrlProtectionBypassQuerySchema = z.object({
+	teamId: getUrlProtectionBypassQueryTeamIdSchema,
+	slug: getUrlProtectionBypassQuerySlugSchema,
 });
 
 /**

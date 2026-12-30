@@ -8831,6 +8831,7 @@ export const userEventTypeEnum = {
 	"alias-invite-revoked": "alias-invite-revoked",
 	"alias-protection-bypass-created": "alias-protection-bypass-created",
 	"alias-protection-bypass-exception": "alias-protection-bypass-exception",
+	"alias-protection-bypass-read": "alias-protection-bypass-read",
 	"alias-protection-bypass-regenerated": "alias-protection-bypass-regenerated",
 	"alias-protection-bypass-revoked": "alias-protection-bypass-revoked",
 	"alias-system": "alias-system",
@@ -10049,6 +10050,12 @@ export type UserEvent = {
 						action: UserEventPayloadActionEnum6Key;
 						alias: string;
 						projectId?: string | undefined;
+						projectName: string;
+				  }
+				| {
+						alias: string;
+						aliasId: string;
+						projectId: string;
 						projectName: string;
 				  }
 				| {
@@ -18171,6 +18178,7 @@ export const listEventTypeNameEnum = {
 	"alias-invite-revoked": "alias-invite-revoked",
 	"alias-protection-bypass-created": "alias-protection-bypass-created",
 	"alias-protection-bypass-exception": "alias-protection-bypass-exception",
+	"alias-protection-bypass-read": "alias-protection-bypass-read",
 	"alias-protection-bypass-regenerated": "alias-protection-bypass-regenerated",
 	"alias-protection-bypass-revoked": "alias-protection-bypass-revoked",
 	"alias-system": "alias-system",
@@ -19114,6 +19122,7 @@ export const listEventTypeReplacedByEnum = {
 	"alias-invite-revoked": "alias-invite-revoked",
 	"alias-protection-bypass-created": "alias-protection-bypass-created",
 	"alias-protection-bypass-exception": "alias-protection-bypass-exception",
+	"alias-protection-bypass-read": "alias-protection-bypass-read",
 	"alias-protection-bypass-regenerated": "alias-protection-bypass-regenerated",
 	"alias-protection-bypass-revoked": "alias-protection-bypass-revoked",
 	"alias-system": "alias-system",
@@ -173903,6 +173912,74 @@ export type PatchUrlProtectionBypassResponses = {
  * @description Union of all possible responses
  */
 export type PatchUrlProtectionBypassResponse = PatchUrlProtectionBypassStatus200;
+
+export type GetUrlProtectionBypassPath = {
+	/**
+	 * @description The alias or deployment ID
+	 */
+	id: string;
+};
+
+export type GetUrlProtectionBypassQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetUrlProtectionBypassStatus200 = {
+	customShareableLink?:
+		| {
+				authFailCallback?: string | undefined;
+				shareParam?: string | undefined;
+		  }
+		| undefined;
+	protectionBypass: {
+		[key: string]: {
+			createdAt: number;
+			createdBy: string;
+			expires?: number | undefined;
+			scope: "shareable-link";
+		};
+	};
+};
+
+export type GetUrlProtectionBypassStatus400 = unknown;
+
+export type GetUrlProtectionBypassStatus401 = unknown;
+
+export type GetUrlProtectionBypassStatus403 = unknown;
+
+export type GetUrlProtectionBypassStatus404 = unknown;
+
+export type GetUrlProtectionBypassStatus410 = unknown;
+
+export type GetUrlProtectionBypassOptions = {
+	body?: never | undefined;
+	path: GetUrlProtectionBypassPath;
+	query?: GetUrlProtectionBypassQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetUrlProtectionBypassResponses = {
+	"200": GetUrlProtectionBypassStatus200;
+	"400": GetUrlProtectionBypassStatus400;
+	"401": GetUrlProtectionBypassStatus401;
+	"403": GetUrlProtectionBypassStatus403;
+	"404": GetUrlProtectionBypassStatus404;
+	"410": GetUrlProtectionBypassStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetUrlProtectionBypassResponse = GetUrlProtectionBypassStatus200;
 
 export type GetCertByIdPath = {
 	/**

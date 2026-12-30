@@ -2956,6 +2956,14 @@ import type {
 	GetTldStatus403,
 	GetTldStatus429,
 	GetTldStatus500,
+	GetUrlProtectionBypassPath,
+	GetUrlProtectionBypassQuery,
+	GetUrlProtectionBypassResponse,
+	GetUrlProtectionBypassStatus400,
+	GetUrlProtectionBypassStatus401,
+	GetUrlProtectionBypassStatus403,
+	GetUrlProtectionBypassStatus404,
+	GetUrlProtectionBypassStatus410,
 	GetVercelCiInvocationLogsPath,
 	GetVercelCiInvocationLogsQuery,
 	GetVercelCiInvocationLogsResponse,
@@ -31263,6 +31271,51 @@ export async function patchUrlProtectionBypass(
 }
 
 /**
+ * @summary Get the shareable links for a URL
+ * @description Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+ * @link /aliases/{id}/protection-bypass
+ */
+export async function getUrlProtectionBypass(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetUrlProtectionBypassPath;
+		queryParams?: Partial<GetUrlProtectionBypassQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		GetUrlProtectionBypassResponse,
+		ErrorWrapper<
+			| GetUrlProtectionBypassStatus400
+			| GetUrlProtectionBypassStatus401
+			| GetUrlProtectionBypassStatus403
+			| GetUrlProtectionBypassStatus404
+			| GetUrlProtectionBypassStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetUrlProtectionBypassQuery>,
+		GetUrlProtectionBypassPath
+	>({
+		method: "GET",
+		url: `/aliases/${encodeURIComponent(String(pathParams.id))}/protection-bypass`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get cert by id
  * @description Get cert by id
  * @link /v8/certs/{id}
@@ -32267,6 +32320,7 @@ export const operationsByPath = {
 	"GET /v4/aliases/{idOrAlias}": getAlias,
 	"DELETE /v2/aliases/{aliasId}": deleteAlias,
 	"PATCH /aliases/{id}/protection-bypass": patchUrlProtectionBypass,
+	"GET /aliases/{id}/protection-bypass": getUrlProtectionBypass,
 	"GET /v8/certs/{id}": getCertById,
 	"DELETE /v8/certs/{id}": removeCert,
 	"GET /v8/certs": getCerts,
@@ -32922,6 +32976,7 @@ export const operationsByTag = {
 		getAlias,
 		deleteAlias,
 		patchUrlProtectionBypass,
+		getUrlProtectionBypass,
 	},
 	certs: {
 		getCertById,
@@ -33589,7 +33644,7 @@ export const tagDictionary = {
 		DELETE: ["deleteWebhook"],
 	},
 	aliases: {
-		GET: ["listDeploymentAliases", "listAliases", "getAlias"],
+		GET: ["listDeploymentAliases", "listAliases", "getAlias", "getUrlProtectionBypass"],
 		POST: ["assignAlias"],
 		DELETE: ["deleteAlias"],
 		PATCH: ["patchUrlProtectionBypass"],
