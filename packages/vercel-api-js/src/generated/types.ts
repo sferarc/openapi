@@ -5580,6 +5580,32 @@ export const userEventPayloadInitiatorEnum2 = {
 export type UserEventPayloadInitiatorEnum2Key =
 	(typeof userEventPayloadInitiatorEnum2)[keyof typeof userEventPayloadInitiatorEnum2];
 
+export const userEventPayloadOidcAuthModeEnum = {
+	jwt_bearer: "jwt_bearer",
+	token_exchange: "token_exchange",
+} as const;
+
+export type UserEventPayloadOidcAuthModeEnumKey =
+	(typeof userEventPayloadOidcAuthModeEnum)[keyof typeof userEventPayloadOidcAuthModeEnum];
+
+export const userEventPayloadOidcAuthModeEnum2 = {
+	jwt_bearer: "jwt_bearer",
+	none: "none",
+	token_exchange: "token_exchange",
+} as const;
+
+export type UserEventPayloadOidcAuthModeEnum2Key =
+	(typeof userEventPayloadOidcAuthModeEnum2)[keyof typeof userEventPayloadOidcAuthModeEnum2];
+
+export const userEventPayloadPreviousOidcAuthModeEnum = {
+	jwt_bearer: "jwt_bearer",
+	none: "none",
+	token_exchange: "token_exchange",
+} as const;
+
+export type UserEventPayloadPreviousOidcAuthModeEnumKey =
+	(typeof userEventPayloadPreviousOidcAuthModeEnum)[keyof typeof userEventPayloadPreviousOidcAuthModeEnum];
+
 export const userEventPayloadUpdateDiffNewTargetEnum = {
 	development: "development",
 	preview: "preview",
@@ -11382,17 +11408,15 @@ export type UserEvent = {
 						id?: string | undefined;
 						integrationName?: string | undefined;
 						/**
+						 * @description Present when the drain's deliveries authenticate with OIDC.
+						 */
+						oidcAuthMode?: UserEventPayloadOidcAuthModeEnumKey | undefined;
+						/**
 						 * @description Present when the drain's deliveries egress from Vercel's static IPs.
 						 */
 						staticIp?: (false | true) | undefined;
 				  }
 				| {
-						drainName: string | null;
-						drainUrl: string | null;
-						id?: string | undefined;
-						integrationName?: string | undefined;
-				  }
-				| {
 						drainUrl: string | null;
 						integrationName?: string | undefined;
 				  }
@@ -11401,6 +11425,14 @@ export type UserEvent = {
 						drainUrl: string | null;
 						id?: string | undefined;
 						integrationName?: string | undefined;
+						/**
+						 * @description The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off.
+						 */
+						oidcAuthMode?: UserEventPayloadOidcAuthModeEnum2Key | undefined;
+						/**
+						 * @description The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off.
+						 */
+						previousOidcAuthMode?: UserEventPayloadPreviousOidcAuthModeEnumKey | undefined;
 						/**
 						 * @description Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
 						 */
@@ -13813,8 +13845,10 @@ export type UserEvent = {
 				| {
 						claimed: false | true;
 						externalId: string;
+						name?: string | undefined;
+						namespace?: string | undefined;
 						namespaceId: string;
-						projectId: string;
+						projectId?: string | undefined;
 				  }
 				| {
 						enabled: false | true;
