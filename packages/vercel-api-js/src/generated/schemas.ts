@@ -6505,17 +6505,15 @@ export const userEventSchema = z.object({
 				id: z.string().optional(),
 				integrationName: z.string().optional(),
 				/**
+				 * Present when the drain's deliveries authenticate with OIDC.
+				 */
+				oidcAuthMode: z.enum(["jwt_bearer", "token_exchange"]).optional(),
+				/**
 				 * Present when the drain's deliveries egress from Vercel's static IPs.
 				 */
 				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 			}),
 			z.strictObject({
-				drainName: z.string().nullable(),
-				drainUrl: z.string().nullable(),
-				id: z.string().optional(),
-				integrationName: z.string().optional(),
-			}),
-			z.strictObject({
 				drainUrl: z.string().nullable(),
 				integrationName: z.string().optional(),
 			}),
@@ -6524,6 +6522,14 @@ export const userEventSchema = z.object({
 				drainUrl: z.string().nullable(),
 				id: z.string().optional(),
 				integrationName: z.string().optional(),
+				/**
+				 * The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off.
+				 */
+				oidcAuthMode: z.enum(["jwt_bearer", "none", "token_exchange"]).optional(),
+				/**
+				 * The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off.
+				 */
+				previousOidcAuthMode: z.enum(["jwt_bearer", "none", "token_exchange"]).optional(),
 				/**
 				 * Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
 				 */
@@ -9210,8 +9216,10 @@ export const userEventSchema = z.object({
 			z.strictObject({
 				claimed: z.union([z.literal(false), z.literal(true)]),
 				externalId: z.string(),
+				name: z.string().optional(),
+				namespace: z.string().optional(),
 				namespaceId: z.string(),
-				projectId: z.string(),
+				projectId: z.string().optional(),
 			}),
 			z.strictObject({
 				enabled: z.union([z.literal(false), z.literal(true)]),
