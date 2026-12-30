@@ -37307,6 +37307,8 @@ export type GetConnectorStatus500 = ConnectError;
 
 export type GetConnectorStatus501 = unknown;
 
+export type GetConnectorStatus503 = unknown;
+
 export type GetConnectorStatus504 = unknown;
 
 export type GetConnectorOptions = {
@@ -37327,6 +37329,7 @@ export type GetConnectorResponses = {
 	"422": GetConnectorStatus422;
 	"500": GetConnectorStatus500;
 	"501": GetConnectorStatus501;
+	"503": GetConnectorStatus503;
 	"504": GetConnectorStatus504;
 };
 
@@ -38425,6 +38428,8 @@ export type GetConnectorTokenStatus429 = unknown;
 
 export type GetConnectorTokenStatus500 = unknown;
 
+export type GetConnectorTokenStatus503 = unknown;
+
 export type GetConnectorTokenStatus504 = unknown;
 
 export type GetConnectorTokenBody =
@@ -38498,6 +38503,7 @@ export type GetConnectorTokenResponses = {
 	"422": GetConnectorTokenStatus422;
 	"429": GetConnectorTokenStatus429;
 	"500": GetConnectorTokenStatus500;
+	"503": GetConnectorTokenStatus503;
 	"504": GetConnectorTokenStatus504;
 };
 
@@ -38577,6 +38583,8 @@ export type CreateConnectorAuthorizationRequestStatus422 = unknown;
 
 export type CreateConnectorAuthorizationRequestStatus500 = unknown;
 
+export type CreateConnectorAuthorizationRequestStatus503 = unknown;
+
 export type CreateConnectorAuthorizationRequestBody =
 	| {
 			subject?:
@@ -38654,6 +38662,7 @@ export type CreateConnectorAuthorizationRequestResponses = {
 	"410": CreateConnectorAuthorizationRequestStatus410;
 	"422": CreateConnectorAuthorizationRequestStatus422;
 	"500": CreateConnectorAuthorizationRequestStatus500;
+	"503": CreateConnectorAuthorizationRequestStatus503;
 };
 
 /**
@@ -39038,6 +39047,8 @@ export type RestartProjectDaemonInstanceStatus410 = unknown;
 
 export type RestartProjectDaemonInstanceStatus500 = unknown;
 
+export type RestartProjectDaemonInstanceStatus503 = unknown;
+
 export type RestartProjectDaemonInstanceOptions = {
 	body?: never | undefined;
 	path: RestartProjectDaemonInstancePath;
@@ -39054,6 +39065,7 @@ export type RestartProjectDaemonInstanceResponses = {
 	"409": RestartProjectDaemonInstanceStatus409;
 	"410": RestartProjectDaemonInstanceStatus410;
 	"500": RestartProjectDaemonInstanceStatus500;
+	"503": RestartProjectDaemonInstanceStatus503;
 };
 
 /**
@@ -61305,6 +61317,8 @@ export type GetDriveV1Status410 = unknown;
 
 export type GetDriveV1Status429 = unknown;
 
+export type GetDriveV1Status503 = unknown;
+
 export type GetDriveV1Options = {
 	body?: never | undefined;
 	path: GetDriveV1Path;
@@ -61320,6 +61334,7 @@ export type GetDriveV1Responses = {
 	"404": GetDriveV1Status404;
 	"410": GetDriveV1Status410;
 	"429": GetDriveV1Status429;
+	"503": GetDriveV1Status503;
 };
 
 /**
@@ -61376,6 +61391,8 @@ export type DeleteDriveV1Status410 = unknown;
 
 export type DeleteDriveV1Status429 = unknown;
 
+export type DeleteDriveV1Status503 = unknown;
+
 export type DeleteDriveV1Options = {
 	body?: never | undefined;
 	path: DeleteDriveV1Path;
@@ -61392,6 +61409,7 @@ export type DeleteDriveV1Responses = {
 	"409": DeleteDriveV1Status409;
 	"410": DeleteDriveV1Status410;
 	"429": DeleteDriveV1Status429;
+	"503": DeleteDriveV1Status503;
 };
 
 /**
@@ -61668,6 +61686,8 @@ export type CreateDriveSnapshotStatus429 = unknown;
 
 export type CreateDriveSnapshotStatus500 = unknown;
 
+export type CreateDriveSnapshotStatus503 = unknown;
+
 export type CreateDriveSnapshotBody =
 	| {
 			/**
@@ -61703,6 +61723,7 @@ export type CreateDriveSnapshotResponses = {
 	"410": CreateDriveSnapshotStatus410;
 	"429": CreateDriveSnapshotStatus429;
 	"500": CreateDriveSnapshotStatus500;
+	"503": CreateDriveSnapshotStatus503;
 };
 
 /**
@@ -61796,6 +61817,8 @@ export type ListDriveSnapshotsStatus410 = unknown;
 
 export type ListDriveSnapshotsStatus429 = unknown;
 
+export type ListDriveSnapshotsStatus503 = unknown;
+
 export type ListDriveSnapshotsOptions = {
 	body?: never | undefined;
 	path: ListDriveSnapshotsPath;
@@ -61811,6 +61834,7 @@ export type ListDriveSnapshotsResponses = {
 	"404": ListDriveSnapshotsStatus404;
 	"410": ListDriveSnapshotsStatus410;
 	"429": ListDriveSnapshotsStatus429;
+	"503": ListDriveSnapshotsStatus503;
 };
 
 /**
@@ -61872,6 +61896,8 @@ export type GetDriveSnapshotStatus410 = unknown;
 
 export type GetDriveSnapshotStatus429 = unknown;
 
+export type GetDriveSnapshotStatus503 = unknown;
+
 export type GetDriveSnapshotOptions = {
 	body?: never | undefined;
 	path: GetDriveSnapshotPath;
@@ -61887,6 +61913,7 @@ export type GetDriveSnapshotResponses = {
 	"404": GetDriveSnapshotStatus404;
 	"410": GetDriveSnapshotStatus410;
 	"429": GetDriveSnapshotStatus429;
+	"503": GetDriveSnapshotStatus503;
 };
 
 /**
@@ -62045,6 +62072,8 @@ export type DeleteDriveSnapshotStatus410 = unknown;
 
 export type DeleteDriveSnapshotStatus429 = unknown;
 
+export type DeleteDriveSnapshotStatus503 = unknown;
+
 export type DeleteDriveSnapshotOptions = {
 	body?: never | undefined;
 	path: DeleteDriveSnapshotPath;
@@ -62060,6 +62089,7 @@ export type DeleteDriveSnapshotResponses = {
 	"404": DeleteDriveSnapshotStatus404;
 	"410": DeleteDriveSnapshotStatus410;
 	"429": DeleteDriveSnapshotStatus429;
+	"503": DeleteDriveSnapshotStatus503;
 };
 
 /**
@@ -62118,6 +62148,8 @@ export type GetDriveFsCapabilitiesStatus410 = unknown;
 
 export type GetDriveFsCapabilitiesStatus429 = unknown;
 
+export type GetDriveFsCapabilitiesStatus503 = unknown;
+
 export type GetDriveFsCapabilitiesOptions = {
 	body?: never | undefined;
 	path: GetDriveFsCapabilitiesPath;
@@ -62133,6 +62165,7 @@ export type GetDriveFsCapabilitiesResponses = {
 	"404": GetDriveFsCapabilitiesStatus404;
 	"410": GetDriveFsCapabilitiesStatus410;
 	"429": GetDriveFsCapabilitiesStatus429;
+	"503": GetDriveFsCapabilitiesStatus503;
 };
 
 /**
@@ -62197,6 +62230,8 @@ export type GetDriveFsStatStatus410 = unknown;
 
 export type GetDriveFsStatStatus429 = unknown;
 
+export type GetDriveFsStatStatus503 = unknown;
+
 export type GetDriveFsStatOptions = {
 	body?: never | undefined;
 	path: GetDriveFsStatPath;
@@ -62212,6 +62247,7 @@ export type GetDriveFsStatResponses = {
 	"404": GetDriveFsStatStatus404;
 	"410": GetDriveFsStatStatus410;
 	"429": GetDriveFsStatStatus429;
+	"503": GetDriveFsStatStatus503;
 };
 
 /**
@@ -62303,6 +62339,8 @@ export type ListDriveFsFilesStatus410 = unknown;
 
 export type ListDriveFsFilesStatus429 = unknown;
 
+export type ListDriveFsFilesStatus503 = unknown;
+
 export type ListDriveFsFilesOptions = {
 	body?: never | undefined;
 	path: ListDriveFsFilesPath;
@@ -62318,6 +62356,7 @@ export type ListDriveFsFilesResponses = {
 	"404": ListDriveFsFilesStatus404;
 	"410": ListDriveFsFilesStatus410;
 	"429": ListDriveFsFilesStatus429;
+	"503": ListDriveFsFilesStatus503;
 };
 
 /**
@@ -62383,6 +62422,8 @@ export type ReadDriveFsFileStatus416 = unknown;
 
 export type ReadDriveFsFileStatus429 = unknown;
 
+export type ReadDriveFsFileStatus503 = unknown;
+
 export type ReadDriveFsFileOptions = {
 	body?: never | undefined;
 	path: ReadDriveFsFilePath;
@@ -62401,6 +62442,7 @@ export type ReadDriveFsFileResponses = {
 	"410": ReadDriveFsFileStatus410;
 	"416": ReadDriveFsFileStatus416;
 	"429": ReadDriveFsFileStatus429;
+	"503": ReadDriveFsFileStatus503;
 };
 
 /**
@@ -62456,6 +62498,8 @@ export type FlushDriveFsStatus410 = unknown;
 
 export type FlushDriveFsStatus429 = unknown;
 
+export type FlushDriveFsStatus503 = unknown;
+
 export type FlushDriveFsOptions = {
 	body?: never | undefined;
 	path: FlushDriveFsPath;
@@ -62472,6 +62516,7 @@ export type FlushDriveFsResponses = {
 	"409": FlushDriveFsStatus409;
 	"410": FlushDriveFsStatus410;
 	"429": FlushDriveFsStatus429;
+	"503": FlushDriveFsStatus503;
 };
 
 /**
@@ -62540,6 +62585,8 @@ export type WriteDriveFsFileStatus410 = unknown;
 
 export type WriteDriveFsFileStatus429 = unknown;
 
+export type WriteDriveFsFileStatus503 = unknown;
+
 /**
  * @description The file content, up to 3.5 MiB.
  */
@@ -62561,6 +62608,7 @@ export type WriteDriveFsFileResponses = {
 	"409": WriteDriveFsFileStatus409;
 	"410": WriteDriveFsFileStatus410;
 	"429": WriteDriveFsFileStatus429;
+	"503": WriteDriveFsFileStatus503;
 };
 
 /**
@@ -62630,6 +62678,8 @@ export type ImportDriveFsStatus410 = unknown;
 
 export type ImportDriveFsStatus429 = unknown;
 
+export type ImportDriveFsStatus503 = unknown;
+
 /**
  * @description The tar archive to unpack into `path`.
  */
@@ -62652,6 +62702,7 @@ export type ImportDriveFsResponses = {
 	"409": ImportDriveFsStatus409;
 	"410": ImportDriveFsStatus410;
 	"429": ImportDriveFsStatus429;
+	"503": ImportDriveFsStatus503;
 };
 
 /**
@@ -62702,6 +62753,8 @@ export type RemoveDriveFsFileStatus410 = unknown;
 
 export type RemoveDriveFsFileStatus429 = unknown;
 
+export type RemoveDriveFsFileStatus503 = unknown;
+
 export type RemoveDriveFsFileBody =
 	| {
 			/**
@@ -62740,6 +62793,7 @@ export type RemoveDriveFsFileResponses = {
 	"409": RemoveDriveFsFileStatus409;
 	"410": RemoveDriveFsFileStatus410;
 	"429": RemoveDriveFsFileStatus429;
+	"503": RemoveDriveFsFileStatus503;
 };
 
 /**
@@ -62790,6 +62844,8 @@ export type RenameDriveFsFileStatus410 = unknown;
 
 export type RenameDriveFsFileStatus429 = unknown;
 
+export type RenameDriveFsFileStatus503 = unknown;
+
 export type RenameDriveFsFileBody =
 	| {
 			/**
@@ -62829,6 +62885,7 @@ export type RenameDriveFsFileResponses = {
 	"409": RenameDriveFsFileStatus409;
 	"410": RenameDriveFsFileStatus410;
 	"429": RenameDriveFsFileStatus429;
+	"503": RenameDriveFsFileStatus503;
 };
 
 /**
@@ -62883,6 +62940,8 @@ export type BatchDriveFsStatus409 = unknown;
 export type BatchDriveFsStatus410 = unknown;
 
 export type BatchDriveFsStatus429 = unknown;
+
+export type BatchDriveFsStatus503 = unknown;
 
 export type BatchDriveFsBody =
 	| {
@@ -63002,6 +63061,7 @@ export type BatchDriveFsResponses = {
 	"409": BatchDriveFsStatus409;
 	"410": BatchDriveFsStatus410;
 	"429": BatchDriveFsStatus429;
+	"503": BatchDriveFsStatus503;
 };
 
 /**
@@ -63080,6 +63140,8 @@ export type ExportDriveFsStatus429 = unknown;
 
 export type ExportDriveFsStatus500 = unknown;
 
+export type ExportDriveFsStatus503 = unknown;
+
 export type ExportDriveFsOptions = {
 	body?: never | undefined;
 	path: ExportDriveFsPath;
@@ -63098,6 +63160,7 @@ export type ExportDriveFsResponses = {
 	"410": ExportDriveFsStatus410;
 	"429": ExportDriveFsStatus429;
 	"500": ExportDriveFsStatus500;
+	"503": ExportDriveFsStatus503;
 };
 
 /**
@@ -66055,6 +66118,8 @@ export type SignFlagOverridesStatus410 = unknown;
 
 export type SignFlagOverridesStatus413 = unknown;
 
+export type SignFlagOverridesStatus503 = unknown;
+
 export type SignFlagOverridesBody =
 	| {
 			/**
@@ -66090,6 +66155,7 @@ export type SignFlagOverridesResponses = {
 	"404": SignFlagOverridesStatus404;
 	"410": SignFlagOverridesStatus410;
 	"413": SignFlagOverridesStatus413;
+	"503": SignFlagOverridesStatus503;
 };
 
 /**
@@ -132637,6 +132703,8 @@ export type CreateSandboxesV2Status429 = unknown;
 
 export type CreateSandboxesV2Status500 = unknown;
 
+export type CreateSandboxesV2Status503 = unknown;
+
 export const createSandboxesV2RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
 	"deny-all": "deny-all",
@@ -133283,6 +133351,7 @@ export type CreateSandboxesV2Responses = {
 	"422": CreateSandboxesV2Status422;
 	"429": CreateSandboxesV2Status429;
 	"500": CreateSandboxesV2Status500;
+	"503": CreateSandboxesV2Status503;
 };
 
 /**
@@ -133451,6 +133520,8 @@ export type GetDriveStatus422 = unknown;
 
 export type GetDriveStatus429 = unknown;
 
+export type GetDriveStatus503 = unknown;
+
 /**
  * @deprecated
  */
@@ -133470,6 +133541,7 @@ export type GetDriveResponses = {
 	"410": GetDriveStatus410;
 	"422": GetDriveStatus422;
 	"429": GetDriveStatus429;
+	"503": GetDriveStatus503;
 };
 
 /**
@@ -133528,6 +133600,8 @@ export type DeleteDriveStatus422 = unknown;
 
 export type DeleteDriveStatus429 = unknown;
 
+export type DeleteDriveStatus503 = unknown;
+
 /**
  * @deprecated
  */
@@ -133548,6 +133622,7 @@ export type DeleteDriveResponses = {
 	"410": DeleteDriveStatus410;
 	"422": DeleteDriveStatus422;
 	"429": DeleteDriveStatus429;
+	"503": DeleteDriveStatus503;
 };
 
 /**
@@ -133927,6 +134002,8 @@ export type GetSessionSnapshotStatus422 = unknown;
 
 export type GetSessionSnapshotStatus429 = unknown;
 
+export type GetSessionSnapshotStatus503 = unknown;
+
 export type GetSessionSnapshotOptions = {
 	body?: never | undefined;
 	path: GetSessionSnapshotPath;
@@ -133943,6 +134020,7 @@ export type GetSessionSnapshotResponses = {
 	"410": GetSessionSnapshotStatus410;
 	"422": GetSessionSnapshotStatus422;
 	"429": GetSessionSnapshotStatus429;
+	"503": GetSessionSnapshotStatus503;
 };
 
 /**
@@ -133994,6 +134072,8 @@ export type DeleteSessionSnapshotStatus422 = unknown;
 
 export type DeleteSessionSnapshotStatus429 = unknown;
 
+export type DeleteSessionSnapshotStatus503 = unknown;
+
 export type DeleteSessionSnapshotOptions = {
 	body?: never | undefined;
 	path: DeleteSessionSnapshotPath;
@@ -134010,6 +134090,7 @@ export type DeleteSessionSnapshotResponses = {
 	"410": DeleteSessionSnapshotStatus410;
 	"422": DeleteSessionSnapshotStatus422;
 	"429": DeleteSessionSnapshotStatus429;
+	"503": DeleteSessionSnapshotStatus503;
 };
 
 /**
@@ -134165,6 +134246,8 @@ export type GetSessionStatus429 = unknown;
 
 export type GetSessionStatus500 = unknown;
 
+export type GetSessionStatus503 = unknown;
+
 export type GetSessionOptions = {
 	body?: never | undefined;
 	path: GetSessionPath;
@@ -134182,6 +134265,7 @@ export type GetSessionResponses = {
 	"422": GetSessionStatus422;
 	"429": GetSessionStatus429;
 	"500": GetSessionStatus500;
+	"503": GetSessionStatus503;
 };
 
 /**
@@ -134963,6 +135047,8 @@ export type DeleteSandboxStatus422 = unknown;
 
 export type DeleteSandboxStatus429 = unknown;
 
+export type DeleteSandboxStatus503 = unknown;
+
 export type DeleteSandboxStatus504 = unknown;
 
 export type DeleteSandboxOptions = {
@@ -134981,6 +135067,7 @@ export type DeleteSandboxResponses = {
 	"410": DeleteSandboxStatus410;
 	"422": DeleteSandboxStatus422;
 	"429": DeleteSandboxStatus429;
+	"503": DeleteSandboxStatus503;
 	"504": DeleteSandboxStatus504;
 };
 
@@ -135028,6 +135115,8 @@ export type ListSessionCommandsStatus422 = unknown;
 
 export type ListSessionCommandsStatus429 = unknown;
 
+export type ListSessionCommandsStatus503 = unknown;
+
 export type ListSessionCommandsOptions = {
 	body?: never | undefined;
 	path: ListSessionCommandsPath;
@@ -135044,6 +135133,7 @@ export type ListSessionCommandsResponses = {
 	"410": ListSessionCommandsStatus410;
 	"422": ListSessionCommandsStatus422;
 	"429": ListSessionCommandsStatus429;
+	"503": ListSessionCommandsStatus503;
 };
 
 /**
@@ -135115,6 +135205,8 @@ export type RunSessionCommandStatus410 = unknown;
 export type RunSessionCommandStatus422 = unknown;
 
 export type RunSessionCommandStatus429 = unknown;
+
+export type RunSessionCommandStatus503 = unknown;
 
 export type RunSessionCommandBody =
 	| {
@@ -135197,6 +135289,7 @@ export type RunSessionCommandResponses = {
 	"410": RunSessionCommandStatus410;
 	"422": RunSessionCommandStatus422;
 	"429": RunSessionCommandStatus429;
+	"503": RunSessionCommandStatus503;
 };
 
 /**
@@ -135264,6 +135357,8 @@ export type GetSessionCommandStatus422 = unknown;
 
 export type GetSessionCommandStatus429 = unknown;
 
+export type GetSessionCommandStatus503 = unknown;
+
 export type GetSessionCommandOptions = {
 	body?: never | undefined;
 	path: GetSessionCommandPath;
@@ -135280,6 +135375,7 @@ export type GetSessionCommandResponses = {
 	"410": GetSessionCommandStatus410;
 	"422": GetSessionCommandStatus422;
 	"429": GetSessionCommandStatus429;
+	"503": GetSessionCommandStatus503;
 };
 
 /**
@@ -135334,6 +135430,8 @@ export type KillSessionCommandStatus422 = unknown;
 
 export type KillSessionCommandStatus429 = unknown;
 
+export type KillSessionCommandStatus503 = unknown;
+
 export type KillSessionCommandBody =
 	| {
 			/**
@@ -135360,6 +135458,7 @@ export type KillSessionCommandResponses = {
 	"410": KillSessionCommandStatus410;
 	"422": KillSessionCommandStatus422;
 	"429": KillSessionCommandStatus429;
+	"503": KillSessionCommandStatus503;
 };
 
 /**
@@ -135419,6 +135518,8 @@ export type WriteSessionCommandStdinStatus429 = unknown;
 
 export type WriteSessionCommandStdinStatus502 = unknown;
 
+export type WriteSessionCommandStdinStatus503 = unknown;
+
 export type WriteSessionCommandStdinStatus504 = unknown;
 
 export type WriteSessionCommandStdinBody =
@@ -135461,6 +135562,7 @@ export type WriteSessionCommandStdinResponses = {
 	"422": WriteSessionCommandStdinStatus422;
 	"429": WriteSessionCommandStdinStatus429;
 	"502": WriteSessionCommandStdinStatus502;
+	"503": WriteSessionCommandStdinStatus503;
 	"504": WriteSessionCommandStdinStatus504;
 };
 
@@ -135511,6 +135613,8 @@ export type GetSessionCommandLogsStatus422 = unknown;
 
 export type GetSessionCommandLogsStatus429 = unknown;
 
+export type GetSessionCommandLogsStatus503 = unknown;
+
 export type GetSessionCommandLogsOptions = {
 	body?: never | undefined;
 	path: GetSessionCommandLogsPath;
@@ -135527,6 +135631,7 @@ export type GetSessionCommandLogsResponses = {
 	"410": GetSessionCommandLogsStatus410;
 	"422": GetSessionCommandLogsStatus422;
 	"429": GetSessionCommandLogsStatus429;
+	"503": GetSessionCommandLogsStatus503;
 };
 
 /**
@@ -135593,6 +135698,8 @@ export type StopSessionStatus429 = unknown;
 
 export type StopSessionStatus500 = unknown;
 
+export type StopSessionStatus503 = unknown;
+
 export type StopSessionOptions = {
 	body?: never | undefined;
 	path: StopSessionPath;
@@ -135610,6 +135717,7 @@ export type StopSessionResponses = {
 	"422": StopSessionStatus422;
 	"429": StopSessionStatus429;
 	"500": StopSessionStatus500;
+	"503": StopSessionStatus503;
 };
 
 /**
@@ -135661,6 +135769,8 @@ export type ExtendSessionTimeoutStatus429 = unknown;
 
 export type ExtendSessionTimeoutStatus500 = unknown;
 
+export type ExtendSessionTimeoutStatus503 = unknown;
+
 export type ExtendSessionTimeoutBody =
 	| {
 			/**
@@ -135689,6 +135799,7 @@ export type ExtendSessionTimeoutResponses = {
 	"422": ExtendSessionTimeoutStatus422;
 	"429": ExtendSessionTimeoutStatus429;
 	"500": ExtendSessionTimeoutStatus500;
+	"503": ExtendSessionTimeoutStatus503;
 };
 
 /**
@@ -135739,6 +135850,8 @@ export type UpdateSessionNetworkPolicyStatus422 = unknown;
 export type UpdateSessionNetworkPolicyStatus429 = unknown;
 
 export type UpdateSessionNetworkPolicyStatus500 = unknown;
+
+export type UpdateSessionNetworkPolicyStatus503 = unknown;
 
 export const updateSessionNetworkPolicyRequestModeEnum = {
 	"allow-all": "allow-all",
@@ -136071,6 +136184,7 @@ export type UpdateSessionNetworkPolicyResponses = {
 	"422": UpdateSessionNetworkPolicyStatus422;
 	"429": UpdateSessionNetworkPolicyStatus429;
 	"500": UpdateSessionNetworkPolicyStatus500;
+	"503": UpdateSessionNetworkPolicyStatus503;
 };
 
 /**
@@ -136115,6 +136229,8 @@ export type ReadSessionFileStatus422 = unknown;
 
 export type ReadSessionFileStatus429 = unknown;
 
+export type ReadSessionFileStatus503 = unknown;
+
 export type ReadSessionFileBody =
 	| {
 			/**
@@ -136146,6 +136262,7 @@ export type ReadSessionFileResponses = {
 	"410": ReadSessionFileStatus410;
 	"422": ReadSessionFileStatus422;
 	"429": ReadSessionFileStatus429;
+	"503": ReadSessionFileStatus503;
 };
 
 /**
@@ -136190,6 +136307,8 @@ export type CreateSessionDirectoryStatus422 = unknown;
 
 export type CreateSessionDirectoryStatus429 = unknown;
 
+export type CreateSessionDirectoryStatus503 = unknown;
+
 export type CreateSessionDirectoryBody =
 	| {
 			/**
@@ -136226,6 +136345,7 @@ export type CreateSessionDirectoryResponses = {
 	"410": CreateSessionDirectoryStatus410;
 	"422": CreateSessionDirectoryStatus422;
 	"429": CreateSessionDirectoryStatus429;
+	"503": CreateSessionDirectoryStatus503;
 };
 
 /**
@@ -136278,6 +136398,8 @@ export type WriteSessionFilesStatus422 = unknown;
 
 export type WriteSessionFilesStatus429 = unknown;
 
+export type WriteSessionFilesStatus503 = unknown;
+
 export type WriteSessionFilesBody = Blob;
 
 export type WriteSessionFilesOptions = {
@@ -136296,6 +136418,7 @@ export type WriteSessionFilesResponses = {
 	"410": WriteSessionFilesStatus410;
 	"422": WriteSessionFilesStatus422;
 	"429": WriteSessionFilesStatus429;
+	"503": WriteSessionFilesStatus503;
 };
 
 /**
@@ -136353,6 +136476,8 @@ export type CreateSandboxesSessionsBySessionIdSnapshotV2Status429 = unknown;
 
 export type CreateSandboxesSessionsBySessionIdSnapshotV2Status500 = unknown;
 
+export type CreateSandboxesSessionsBySessionIdSnapshotV2Status503 = unknown;
+
 export type CreateSandboxesSessionsBySessionIdSnapshotV2Status504 = unknown;
 
 export type CreateSandboxesSessionsBySessionIdSnapshotV2Body =
@@ -136382,6 +136507,7 @@ export type CreateSandboxesSessionsBySessionIdSnapshotV2Responses = {
 	"422": CreateSandboxesSessionsBySessionIdSnapshotV2Status422;
 	"429": CreateSandboxesSessionsBySessionIdSnapshotV2Status429;
 	"500": CreateSandboxesSessionsBySessionIdSnapshotV2Status500;
+	"503": CreateSandboxesSessionsBySessionIdSnapshotV2Status503;
 	"504": CreateSandboxesSessionsBySessionIdSnapshotV2Status504;
 };
 
@@ -136447,6 +136573,8 @@ export type CreateSandboxesByNameForkV2Status422 = unknown;
 export type CreateSandboxesByNameForkV2Status429 = unknown;
 
 export type CreateSandboxesByNameForkV2Status500 = unknown;
+
+export type CreateSandboxesByNameForkV2Status503 = unknown;
 
 export const createSandboxesByNameForkV2RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -136981,6 +137109,7 @@ export type CreateSandboxesByNameForkV2Responses = {
 	"422": CreateSandboxesByNameForkV2Status422;
 	"429": CreateSandboxesByNameForkV2Status429;
 	"500": CreateSandboxesByNameForkV2Status500;
+	"503": CreateSandboxesByNameForkV2Status503;
 };
 
 /**
@@ -137030,6 +137159,8 @@ export type CreateSandboxesV3Status422 = unknown;
 export type CreateSandboxesV3Status429 = unknown;
 
 export type CreateSandboxesV3Status500 = unknown;
+
+export type CreateSandboxesV3Status503 = unknown;
 
 export const createSandboxesV3RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -137661,6 +137792,7 @@ export type CreateSandboxesV3Responses = {
 	"422": CreateSandboxesV3Status422;
 	"429": CreateSandboxesV3Status429;
 	"500": CreateSandboxesV3Status500;
+	"503": CreateSandboxesV3Status503;
 };
 
 /**
@@ -137718,6 +137850,8 @@ export type CreateSandboxesSessionsBySessionIdSnapshotV3Status429 = unknown;
 
 export type CreateSandboxesSessionsBySessionIdSnapshotV3Status500 = unknown;
 
+export type CreateSandboxesSessionsBySessionIdSnapshotV3Status503 = unknown;
+
 export type CreateSandboxesSessionsBySessionIdSnapshotV3Status504 = unknown;
 
 export type CreateSandboxesSessionsBySessionIdSnapshotV3Body =
@@ -137747,6 +137881,7 @@ export type CreateSandboxesSessionsBySessionIdSnapshotV3Responses = {
 	"422": CreateSandboxesSessionsBySessionIdSnapshotV3Status422;
 	"429": CreateSandboxesSessionsBySessionIdSnapshotV3Status429;
 	"500": CreateSandboxesSessionsBySessionIdSnapshotV3Status500;
+	"503": CreateSandboxesSessionsBySessionIdSnapshotV3Status503;
 	"504": CreateSandboxesSessionsBySessionIdSnapshotV3Status504;
 };
 
@@ -137812,6 +137947,8 @@ export type CreateSandboxesByNameForkV3Status422 = unknown;
 export type CreateSandboxesByNameForkV3Status429 = unknown;
 
 export type CreateSandboxesByNameForkV3Status500 = unknown;
+
+export type CreateSandboxesByNameForkV3Status503 = unknown;
 
 export const createSandboxesByNameForkV3RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -138349,6 +138486,7 @@ export type CreateSandboxesByNameForkV3Responses = {
 	"422": CreateSandboxesByNameForkV3Status422;
 	"429": CreateSandboxesByNameForkV3Status429;
 	"500": CreateSandboxesByNameForkV3Status500;
+	"503": CreateSandboxesByNameForkV3Status503;
 };
 
 /**
@@ -138398,6 +138536,8 @@ export type CreateSandboxesV4Status422 = unknown;
 export type CreateSandboxesV4Status429 = unknown;
 
 export type CreateSandboxesV4Status500 = unknown;
+
+export type CreateSandboxesV4Status503 = unknown;
 
 export const createSandboxesV4RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -139032,6 +139172,7 @@ export type CreateSandboxesV4Responses = {
 	"422": CreateSandboxesV4Status422;
 	"429": CreateSandboxesV4Status429;
 	"500": CreateSandboxesV4Status500;
+	"503": CreateSandboxesV4Status503;
 };
 
 /**
@@ -165494,6 +165635,8 @@ export type CreateRepositoryStatus409 = unknown;
 
 export type CreateRepositoryStatus410 = unknown;
 
+export type CreateRepositoryStatus503 = unknown;
+
 export type CreateRepositoryBody =
 	| {
 			/**
@@ -165526,6 +165669,7 @@ export type CreateRepositoryResponses = {
 	"404": CreateRepositoryStatus404;
 	"409": CreateRepositoryStatus409;
 	"410": CreateRepositoryStatus410;
+	"503": CreateRepositoryStatus503;
 };
 
 /**
@@ -165575,6 +165719,8 @@ export type ListRepositoriesStatus404 = unknown;
 
 export type ListRepositoriesStatus410 = unknown;
 
+export type ListRepositoriesStatus503 = unknown;
+
 export type ListRepositoriesOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -165589,6 +165735,7 @@ export type ListRepositoriesResponses = {
 	"403": ListRepositoriesStatus403;
 	"404": ListRepositoriesStatus404;
 	"410": ListRepositoriesStatus410;
+	"503": ListRepositoriesStatus503;
 };
 
 /**
@@ -165637,6 +165784,8 @@ export type GetRepositoryStatus404 = unknown;
 
 export type GetRepositoryStatus410 = unknown;
 
+export type GetRepositoryStatus503 = unknown;
+
 export type GetRepositoryOptions = {
 	body?: never | undefined;
 	path: GetRepositoryPath;
@@ -165651,6 +165800,7 @@ export type GetRepositoryResponses = {
 	"403": GetRepositoryStatus403;
 	"404": GetRepositoryStatus404;
 	"410": GetRepositoryStatus410;
+	"503": GetRepositoryStatus503;
 };
 
 /**
@@ -165694,6 +165844,8 @@ export type DeleteRepositoryStatus404 = unknown;
 
 export type DeleteRepositoryStatus410 = unknown;
 
+export type DeleteRepositoryStatus503 = unknown;
+
 export type DeleteRepositoryOptions = {
 	body?: never | undefined;
 	path: DeleteRepositoryPath;
@@ -165708,6 +165860,7 @@ export type DeleteRepositoryResponses = {
 	"403": DeleteRepositoryStatus403;
 	"404": DeleteRepositoryStatus404;
 	"410": DeleteRepositoryStatus410;
+	"503": DeleteRepositoryStatus503;
 };
 
 /**
@@ -165765,6 +165918,8 @@ export type ListRepositoryImagesStatus404 = unknown;
 
 export type ListRepositoryImagesStatus410 = unknown;
 
+export type ListRepositoryImagesStatus503 = unknown;
+
 export type ListRepositoryImagesOptions = {
 	body?: never | undefined;
 	path: ListRepositoryImagesPath;
@@ -165779,6 +165934,7 @@ export type ListRepositoryImagesResponses = {
 	"403": ListRepositoryImagesStatus403;
 	"404": ListRepositoryImagesStatus404;
 	"410": ListRepositoryImagesStatus410;
+	"503": ListRepositoryImagesStatus503;
 };
 
 /**
@@ -165827,6 +165983,8 @@ export type AddRepositoryPermissionStatus404 = unknown;
 
 export type AddRepositoryPermissionStatus410 = unknown;
 
+export type AddRepositoryPermissionStatus503 = unknown;
+
 export type AddRepositoryPermissionBody =
 	| {
 			/**
@@ -165860,6 +166018,7 @@ export type AddRepositoryPermissionResponses = {
 	"403": AddRepositoryPermissionStatus403;
 	"404": AddRepositoryPermissionStatus404;
 	"410": AddRepositoryPermissionStatus410;
+	"503": AddRepositoryPermissionStatus503;
 };
 
 /**
@@ -165903,6 +166062,8 @@ export type RemoveRepositoryPermissionStatus404 = unknown;
 
 export type RemoveRepositoryPermissionStatus410 = unknown;
 
+export type RemoveRepositoryPermissionStatus503 = unknown;
+
 export type RemoveRepositoryPermissionBody =
 	| {
 			/**
@@ -165936,6 +166097,7 @@ export type RemoveRepositoryPermissionResponses = {
 	"403": RemoveRepositoryPermissionStatus403;
 	"404": RemoveRepositoryPermissionStatus404;
 	"410": RemoveRepositoryPermissionStatus410;
+	"503": RemoveRepositoryPermissionStatus503;
 };
 
 /**
@@ -165992,6 +166154,8 @@ export type ListRepositoryPermissionsStatus404 = unknown;
 
 export type ListRepositoryPermissionsStatus410 = unknown;
 
+export type ListRepositoryPermissionsStatus503 = unknown;
+
 export type ListRepositoryPermissionsOptions = {
 	body?: never | undefined;
 	path: ListRepositoryPermissionsPath;
@@ -166006,6 +166170,7 @@ export type ListRepositoryPermissionsResponses = {
 	"403": ListRepositoryPermissionsStatus403;
 	"404": ListRepositoryPermissionsStatus404;
 	"410": ListRepositoryPermissionsStatus410;
+	"503": ListRepositoryPermissionsStatus503;
 };
 
 /**
@@ -166049,6 +166214,8 @@ export type ClearRepositoryPermissionsStatus404 = unknown;
 
 export type ClearRepositoryPermissionsStatus410 = unknown;
 
+export type ClearRepositoryPermissionsStatus503 = unknown;
+
 export type ClearRepositoryPermissionsOptions = {
 	body?: never | undefined;
 	path: ClearRepositoryPermissionsPath;
@@ -166063,6 +166230,7 @@ export type ClearRepositoryPermissionsResponses = {
 	"403": ClearRepositoryPermissionsStatus403;
 	"404": ClearRepositoryPermissionsStatus404;
 	"410": ClearRepositoryPermissionsStatus410;
+	"503": ClearRepositoryPermissionsStatus503;
 };
 
 /**
@@ -166176,6 +166344,8 @@ export type ListRepositoryTagsStatus404 = unknown;
 
 export type ListRepositoryTagsStatus410 = unknown;
 
+export type ListRepositoryTagsStatus503 = unknown;
+
 export type ListRepositoryTagsOptions = {
 	body?: never | undefined;
 	path: ListRepositoryTagsPath;
@@ -166190,6 +166360,7 @@ export type ListRepositoryTagsResponses = {
 	"403": ListRepositoryTagsStatus403;
 	"404": ListRepositoryTagsStatus404;
 	"410": ListRepositoryTagsStatus410;
+	"503": ListRepositoryTagsStatus503;
 };
 
 /**
@@ -166242,6 +166413,8 @@ export type GetRepositoryTagStatus404 = unknown;
 
 export type GetRepositoryTagStatus410 = unknown;
 
+export type GetRepositoryTagStatus503 = unknown;
+
 export type GetRepositoryTagOptions = {
 	body?: never | undefined;
 	path: GetRepositoryTagPath;
@@ -166256,6 +166429,7 @@ export type GetRepositoryTagResponses = {
 	"403": GetRepositoryTagStatus403;
 	"404": GetRepositoryTagStatus404;
 	"410": GetRepositoryTagStatus410;
+	"503": GetRepositoryTagStatus503;
 };
 
 /**
@@ -166309,6 +166483,8 @@ export type GetRepositoryImageStatus404 = unknown;
 
 export type GetRepositoryImageStatus410 = unknown;
 
+export type GetRepositoryImageStatus503 = unknown;
+
 export type GetRepositoryImageOptions = {
 	body?: never | undefined;
 	path: GetRepositoryImagePath;
@@ -166323,6 +166499,7 @@ export type GetRepositoryImageResponses = {
 	"403": GetRepositoryImageStatus403;
 	"404": GetRepositoryImageStatus404;
 	"410": GetRepositoryImageStatus410;
+	"503": GetRepositoryImageStatus503;
 };
 
 /**
@@ -166370,6 +166547,8 @@ export type DeleteRepositoryImageStatus404 = unknown;
 
 export type DeleteRepositoryImageStatus410 = unknown;
 
+export type DeleteRepositoryImageStatus503 = unknown;
+
 export type DeleteRepositoryImageOptions = {
 	body?: never | undefined;
 	path: DeleteRepositoryImagePath;
@@ -166384,6 +166563,7 @@ export type DeleteRepositoryImageResponses = {
 	"403": DeleteRepositoryImageStatus403;
 	"404": DeleteRepositoryImageStatus404;
 	"410": DeleteRepositoryImageStatus410;
+	"503": DeleteRepositoryImageStatus503;
 };
 
 /**
@@ -166405,6 +166585,8 @@ export type GetRootStatus404 = unknown;
 
 export type GetRootStatus410 = unknown;
 
+export type GetRootStatus503 = unknown;
+
 export type GetRootOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -166420,6 +166602,7 @@ export type GetRootResponses = {
 	"403": GetRootStatus403;
 	"404": GetRootStatus404;
 	"410": GetRootStatus410;
+	"503": GetRootStatus503;
 };
 
 /**
@@ -166472,6 +166655,8 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404 = 
 
 export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410 = void;
 
+export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503 = void;
+
 export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOptions = {
 	body?: never | undefined;
 	path: HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath;
@@ -166487,6 +166672,7 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponses = 
 	"403": HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403;
 	"404": HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404;
 	"410": HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410;
+	"503": HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503;
 };
 
 /**
@@ -166540,6 +166726,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410 = u
 
 export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416 = unknown;
 
+export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503 = unknown;
+
 export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOptions = {
 	body?: never | undefined;
 	path: GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath;
@@ -166555,6 +166743,7 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponses = {
 	"404": GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404;
 	"410": GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410;
 	"416": GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416;
+	"503": GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503;
 };
 
 /**
@@ -166567,7 +166756,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse =
 	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403
 	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404
 	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410
-	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416;
+	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416
+	| GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503;
 
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	/**
@@ -166614,6 +166804,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405 
 
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410 = unknown;
 
+export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503 = unknown;
+
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestOptions = {
 	body?: never | undefined;
 	path: DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath;
@@ -166629,6 +166821,7 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponses 
 	"404": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404;
 	"405": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405;
 	"410": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410;
+	"503": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503;
 };
 
 /**
@@ -166641,7 +166834,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse =
 	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403
 	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404
 	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405
-	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410;
+	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410
+	| DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503;
 
 export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath = {
 	/**
@@ -166688,6 +166882,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus40
 
 export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410 = unknown;
 
+export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503 = unknown;
+
 export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOptions = {
 	body?: never | undefined;
 	path: GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath;
@@ -166703,6 +166899,7 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse
 	"403": GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403;
 	"404": GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404;
 	"410": GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410;
+	"503": GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503;
 };
 
 /**
@@ -166756,6 +166953,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatu
 
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410 = unknown;
 
+export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503 = unknown;
+
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOptions = {
 	body?: never | undefined;
 	path: DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath;
@@ -166771,6 +166970,7 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRespo
 	"403": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403;
 	"404": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404;
 	"410": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410;
+	"503": DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503;
 };
 
 /**
@@ -166828,6 +167028,8 @@ export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatu
 
 export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413 = unknown;
 
+export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503 = unknown;
+
 export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidBody = Blob;
 
 export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOptions = {
@@ -166847,6 +167049,7 @@ export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRespo
 	"408": UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408;
 	"410": UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410;
 	"413": UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413;
+	"503": UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503;
 };
 
 /**
@@ -166914,6 +167117,8 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStat
 
 export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413 = unknown;
 
+export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503 = unknown;
+
 export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidBody = Blob | undefined;
 
 export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidOptions = {
@@ -166933,6 +167138,7 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResp
 	"408": ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408;
 	"410": ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410;
 	"413": ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413;
+	"503": ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503;
 };
 
 /**
@@ -166994,6 +167200,8 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404 =
 
 export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410 = unknown;
 
+export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503 = unknown;
+
 export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsOptions = {
 	body?: never | undefined;
 	path: CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPath;
@@ -167009,6 +167217,7 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponses =
 	"403": CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus403;
 	"404": CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404;
 	"410": CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410;
+	"503": CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503;
 };
 
 /**
@@ -167064,6 +167273,8 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceSt
 
 export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413 = unknown;
 
+export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503 = unknown;
+
 export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceBody = {
 	[key: string]: unknown;
 };
@@ -167084,6 +167295,7 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRe
 	"404": ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404;
 	"410": ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410;
 	"413": ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413;
+	"503": ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503;
 };
 
 /**
@@ -167137,6 +167349,8 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatu
 
 export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410 = void;
 
+export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503 = void;
+
 export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceOptions = {
 	body?: never | undefined;
 	path: HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath;
@@ -167152,6 +167366,7 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRespo
 	"403": HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403;
 	"404": HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404;
 	"410": HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410;
+	"503": HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503;
 };
 
 /**
@@ -167203,6 +167418,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus
 
 export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410 = unknown;
 
+export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503 = unknown;
+
 export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceOptions = {
 	body?: never | undefined;
 	path: GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath;
@@ -167217,6 +167434,7 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRespon
 	"403": GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403;
 	"404": GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404;
 	"410": GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410;
+	"503": GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503;
 };
 
 /**
@@ -167228,7 +167446,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRespon
 	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus402
 	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403
 	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404
-	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410;
+	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410
+	| GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503;
 
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath = {
 	/**
@@ -167275,6 +167494,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceSta
 
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410 = unknown;
 
+export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503 = unknown;
+
 export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceOptions = {
 	body?: never | undefined;
 	path: DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath;
@@ -167290,6 +167511,7 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRes
 	"403": DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403;
 	"404": DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404;
 	"410": DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410;
+	"503": DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503;
 };
 
 /**
@@ -167352,6 +167574,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404 = unknow
 
 export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410 = unknown;
 
+export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503 = unknown;
+
 export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListOptions = {
 	body?: never | undefined;
 	path: GetByTeamSlugByProjectSlugByRepositoryNameTagsListPath;
@@ -167367,6 +167591,7 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponses = {
 	"403": GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus403;
 	"404": GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404;
 	"410": GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410;
+	"503": GetByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503;
 };
 
 /**

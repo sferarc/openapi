@@ -32227,6 +32227,8 @@ export const getConnectorStatus500Schema = connectErrorSchema;
 
 export const getConnectorStatus501Schema = z.unknown();
 
+export const getConnectorStatus503Schema = z.unknown();
+
 export const getConnectorStatus504Schema = z.unknown();
 
 export const getConnectorResponseSchema = getConnectorStatus200Schema;
@@ -32241,6 +32243,7 @@ export const getConnectorErrorSchema = z.union([
 	getConnectorStatus422Schema,
 	getConnectorStatus500Schema,
 	getConnectorStatus501Schema,
+	getConnectorStatus503Schema,
 	getConnectorStatus504Schema,
 ]);
 
@@ -33309,6 +33312,8 @@ export const getConnectorTokenStatus429Schema = z.unknown();
 
 export const getConnectorTokenStatus500Schema = z.unknown();
 
+export const getConnectorTokenStatus503Schema = z.unknown();
+
 export const getConnectorTokenStatus504Schema = z.unknown();
 
 export const getConnectorTokenResponseSchema = getConnectorTokenStatus200Schema;
@@ -33323,6 +33328,7 @@ export const getConnectorTokenErrorSchema = z.union([
 	getConnectorTokenStatus422Schema,
 	getConnectorTokenStatus429Schema,
 	getConnectorTokenStatus500Schema,
+	getConnectorTokenStatus503Schema,
 	getConnectorTokenStatus504Schema,
 ]);
 
@@ -33456,6 +33462,8 @@ export const createConnectorAuthorizationRequestStatus422Schema = z.unknown();
 
 export const createConnectorAuthorizationRequestStatus500Schema = z.unknown();
 
+export const createConnectorAuthorizationRequestStatus503Schema = z.unknown();
+
 export const createConnectorAuthorizationRequestResponseSchema =
 	createConnectorAuthorizationRequestStatus200Schema;
 
@@ -33468,6 +33476,7 @@ export const createConnectorAuthorizationRequestErrorSchema = z.union([
 	createConnectorAuthorizationRequestStatus410Schema,
 	createConnectorAuthorizationRequestStatus422Schema,
 	createConnectorAuthorizationRequestStatus500Schema,
+	createConnectorAuthorizationRequestStatus503Schema,
 ]);
 
 export const createConnectorAuthorizationRequestBodySchema = z
@@ -33861,6 +33870,8 @@ export const restartProjectDaemonInstanceStatus410Schema = z.unknown();
 
 export const restartProjectDaemonInstanceStatus500Schema = z.unknown();
 
+export const restartProjectDaemonInstanceStatus503Schema = z.unknown();
+
 export const restartProjectDaemonInstanceResponseSchema =
 	restartProjectDaemonInstanceStatus202Schema;
 
@@ -33872,6 +33883,7 @@ export const restartProjectDaemonInstanceErrorSchema = z.union([
 	restartProjectDaemonInstanceStatus409Schema,
 	restartProjectDaemonInstanceStatus410Schema,
 	restartProjectDaemonInstanceStatus500Schema,
+	restartProjectDaemonInstanceStatus503Schema,
 ]);
 
 export const restartProjectDaemonInstancePathSchema = z.object({
@@ -52246,6 +52258,8 @@ export const getDriveV1Status410Schema = z.unknown();
 
 export const getDriveV1Status429Schema = z.unknown();
 
+export const getDriveV1Status503Schema = z.unknown();
+
 export const getDriveV1ResponseSchema = getDriveV1Status200Schema;
 
 export const getDriveV1ErrorSchema = z.union([
@@ -52255,6 +52269,7 @@ export const getDriveV1ErrorSchema = z.union([
 	getDriveV1Status404Schema,
 	getDriveV1Status410Schema,
 	getDriveV1Status429Schema,
+	getDriveV1Status503Schema,
 ]);
 
 export const getDriveV1PathSchema = z.object({
@@ -52315,6 +52330,8 @@ export const deleteDriveV1Status410Schema = z.unknown();
 
 export const deleteDriveV1Status429Schema = z.unknown();
 
+export const deleteDriveV1Status503Schema = z.unknown();
+
 export const deleteDriveV1ResponseSchema = deleteDriveV1Status200Schema;
 
 export const deleteDriveV1ErrorSchema = z.union([
@@ -52325,6 +52342,7 @@ export const deleteDriveV1ErrorSchema = z.union([
 	deleteDriveV1Status409Schema,
 	deleteDriveV1Status410Schema,
 	deleteDriveV1Status429Schema,
+	deleteDriveV1Status503Schema,
 ]);
 
 export const deleteDriveV1PathSchema = z.object({
@@ -52599,6 +52617,8 @@ export const createDriveSnapshotStatus429Schema = z.unknown();
 
 export const createDriveSnapshotStatus500Schema = z.unknown();
 
+export const createDriveSnapshotStatus503Schema = z.unknown();
+
 export const createDriveSnapshotResponseSchema = createDriveSnapshotStatus201Schema;
 
 export const createDriveSnapshotErrorSchema = z.union([
@@ -52611,6 +52631,7 @@ export const createDriveSnapshotErrorSchema = z.union([
 	createDriveSnapshotStatus410Schema,
 	createDriveSnapshotStatus429Schema,
 	createDriveSnapshotStatus500Schema,
+	createDriveSnapshotStatus503Schema,
 ]);
 
 export const createDriveSnapshotBodySchema = z
@@ -52715,6 +52736,8 @@ export const listDriveSnapshotsStatus410Schema = z.unknown();
 
 export const listDriveSnapshotsStatus429Schema = z.unknown();
 
+export const listDriveSnapshotsStatus503Schema = z.unknown();
+
 export const listDriveSnapshotsResponseSchema = listDriveSnapshotsStatus200Schema;
 
 export const listDriveSnapshotsErrorSchema = z.union([
@@ -52724,6 +52747,7 @@ export const listDriveSnapshotsErrorSchema = z.union([
 	listDriveSnapshotsStatus404Schema,
 	listDriveSnapshotsStatus410Schema,
 	listDriveSnapshotsStatus429Schema,
+	listDriveSnapshotsStatus503Schema,
 ]);
 
 export const listDriveSnapshotsPathSchema = z.object({
@@ -52795,6 +52819,8 @@ export const getDriveSnapshotStatus410Schema = z.unknown();
 
 export const getDriveSnapshotStatus429Schema = z.unknown();
 
+export const getDriveSnapshotStatus503Schema = z.unknown();
+
 export const getDriveSnapshotResponseSchema = getDriveSnapshotStatus200Schema;
 
 export const getDriveSnapshotErrorSchema = z.union([
@@ -52804,6 +52830,7 @@ export const getDriveSnapshotErrorSchema = z.union([
 	getDriveSnapshotStatus404Schema,
 	getDriveSnapshotStatus410Schema,
 	getDriveSnapshotStatus429Schema,
+	getDriveSnapshotStatus503Schema,
 ]);
 
 export const getDriveSnapshotPathSchema = z.object({
@@ -52971,6 +52998,8 @@ export const deleteDriveSnapshotStatus410Schema = z.unknown();
 
 export const deleteDriveSnapshotStatus429Schema = z.unknown();
 
+export const deleteDriveSnapshotStatus503Schema = z.unknown();
+
 export const deleteDriveSnapshotResponseSchema = deleteDriveSnapshotStatus200Schema;
 
 export const deleteDriveSnapshotErrorSchema = z.union([
@@ -52980,6 +53009,7 @@ export const deleteDriveSnapshotErrorSchema = z.union([
 	deleteDriveSnapshotStatus404Schema,
 	deleteDriveSnapshotStatus410Schema,
 	deleteDriveSnapshotStatus429Schema,
+	deleteDriveSnapshotStatus503Schema,
 ]);
 
 export const deleteDriveSnapshotPathSchema = z.object({
@@ -53042,6 +53072,8 @@ export const getDriveFsCapabilitiesStatus410Schema = z.unknown();
 
 export const getDriveFsCapabilitiesStatus429Schema = z.unknown();
 
+export const getDriveFsCapabilitiesStatus503Schema = z.unknown();
+
 export const getDriveFsCapabilitiesResponseSchema = getDriveFsCapabilitiesStatus200Schema;
 
 export const getDriveFsCapabilitiesErrorSchema = z.union([
@@ -53051,6 +53083,7 @@ export const getDriveFsCapabilitiesErrorSchema = z.union([
 	getDriveFsCapabilitiesStatus404Schema,
 	getDriveFsCapabilitiesStatus410Schema,
 	getDriveFsCapabilitiesStatus429Schema,
+	getDriveFsCapabilitiesStatus503Schema,
 ]);
 
 export const getDriveFsCapabilitiesPathSchema = z.object({
@@ -53119,6 +53152,8 @@ export const getDriveFsStatStatus410Schema = z.unknown();
 
 export const getDriveFsStatStatus429Schema = z.unknown();
 
+export const getDriveFsStatStatus503Schema = z.unknown();
+
 export const getDriveFsStatResponseSchema = getDriveFsStatStatus200Schema;
 
 export const getDriveFsStatErrorSchema = z.union([
@@ -53128,6 +53163,7 @@ export const getDriveFsStatErrorSchema = z.union([
 	getDriveFsStatStatus404Schema,
 	getDriveFsStatStatus410Schema,
 	getDriveFsStatStatus429Schema,
+	getDriveFsStatStatus503Schema,
 ]);
 
 export const getDriveFsStatPathSchema = z.object({
@@ -53222,6 +53258,8 @@ export const listDriveFsFilesStatus410Schema = z.unknown();
 
 export const listDriveFsFilesStatus429Schema = z.unknown();
 
+export const listDriveFsFilesStatus503Schema = z.unknown();
+
 export const listDriveFsFilesResponseSchema = listDriveFsFilesStatus200Schema;
 
 export const listDriveFsFilesErrorSchema = z.union([
@@ -53231,6 +53269,7 @@ export const listDriveFsFilesErrorSchema = z.union([
 	listDriveFsFilesStatus404Schema,
 	listDriveFsFilesStatus410Schema,
 	listDriveFsFilesStatus429Schema,
+	listDriveFsFilesStatus503Schema,
 ]);
 
 export const listDriveFsFilesPathSchema = z.object({
@@ -53304,6 +53343,8 @@ export const readDriveFsFileStatus416Schema = z.unknown();
 
 export const readDriveFsFileStatus429Schema = z.unknown();
 
+export const readDriveFsFileStatus503Schema = z.unknown();
+
 export const readDriveFsFileResponseSchema = z.union([
 	readDriveFsFileStatus200Schema,
 	readDriveFsFileStatus206Schema,
@@ -53318,6 +53359,7 @@ export const readDriveFsFileErrorSchema = z.union([
 	readDriveFsFileStatus410Schema,
 	readDriveFsFileStatus416Schema,
 	readDriveFsFileStatus429Schema,
+	readDriveFsFileStatus503Schema,
 ]);
 
 export const readDriveFsFilePathSchema = z.object({
@@ -53377,6 +53419,8 @@ export const flushDriveFsStatus410Schema = z.unknown();
 
 export const flushDriveFsStatus429Schema = z.unknown();
 
+export const flushDriveFsStatus503Schema = z.unknown();
+
 export const flushDriveFsResponseSchema = flushDriveFsStatus200Schema;
 
 export const flushDriveFsErrorSchema = z.union([
@@ -53387,6 +53431,7 @@ export const flushDriveFsErrorSchema = z.union([
 	flushDriveFsStatus409Schema,
 	flushDriveFsStatus410Schema,
 	flushDriveFsStatus429Schema,
+	flushDriveFsStatus503Schema,
 ]);
 
 export const flushDriveFsPathSchema = z.object({
@@ -53460,6 +53505,8 @@ export const writeDriveFsFileStatus410Schema = z.unknown();
 
 export const writeDriveFsFileStatus429Schema = z.unknown();
 
+export const writeDriveFsFileStatus503Schema = z.unknown();
+
 export const writeDriveFsFileResponseSchema = writeDriveFsFileStatus200Schema;
 
 export const writeDriveFsFileErrorSchema = z.union([
@@ -53470,6 +53517,7 @@ export const writeDriveFsFileErrorSchema = z.union([
 	writeDriveFsFileStatus409Schema,
 	writeDriveFsFileStatus410Schema,
 	writeDriveFsFileStatus429Schema,
+	writeDriveFsFileStatus503Schema,
 ]);
 
 /**
@@ -53549,6 +53597,8 @@ export const importDriveFsStatus410Schema = z.unknown();
 
 export const importDriveFsStatus429Schema = z.unknown();
 
+export const importDriveFsStatus503Schema = z.unknown();
+
 export const importDriveFsResponseSchema = importDriveFsStatus200Schema;
 
 export const importDriveFsErrorSchema = z.union([
@@ -53560,6 +53610,7 @@ export const importDriveFsErrorSchema = z.union([
 	importDriveFsStatus409Schema,
 	importDriveFsStatus410Schema,
 	importDriveFsStatus429Schema,
+	importDriveFsStatus503Schema,
 ]);
 
 /**
@@ -53619,6 +53670,8 @@ export const removeDriveFsFileStatus410Schema = z.unknown();
 
 export const removeDriveFsFileStatus429Schema = z.unknown();
 
+export const removeDriveFsFileStatus503Schema = z.unknown();
+
 export const removeDriveFsFileResponseSchema = removeDriveFsFileStatus200Schema;
 
 export const removeDriveFsFileErrorSchema = z.union([
@@ -53629,6 +53682,7 @@ export const removeDriveFsFileErrorSchema = z.union([
 	removeDriveFsFileStatus409Schema,
 	removeDriveFsFileStatus410Schema,
 	removeDriveFsFileStatus429Schema,
+	removeDriveFsFileStatus503Schema,
 ]);
 
 export const removeDriveFsFileBodySchema = z
@@ -53700,6 +53754,8 @@ export const renameDriveFsFileStatus410Schema = z.unknown();
 
 export const renameDriveFsFileStatus429Schema = z.unknown();
 
+export const renameDriveFsFileStatus503Schema = z.unknown();
+
 export const renameDriveFsFileResponseSchema = renameDriveFsFileStatus200Schema;
 
 export const renameDriveFsFileErrorSchema = z.union([
@@ -53710,6 +53766,7 @@ export const renameDriveFsFileErrorSchema = z.union([
 	renameDriveFsFileStatus409Schema,
 	renameDriveFsFileStatus410Schema,
 	renameDriveFsFileStatus429Schema,
+	renameDriveFsFileStatus503Schema,
 ]);
 
 export const renameDriveFsFileBodySchema = z
@@ -53787,6 +53844,8 @@ export const batchDriveFsStatus410Schema = z.unknown();
 
 export const batchDriveFsStatus429Schema = z.unknown();
 
+export const batchDriveFsStatus503Schema = z.unknown();
+
 export const batchDriveFsResponseSchema = batchDriveFsStatus200Schema;
 
 export const batchDriveFsErrorSchema = z.union([
@@ -53797,6 +53856,7 @@ export const batchDriveFsErrorSchema = z.union([
 	batchDriveFsStatus409Schema,
 	batchDriveFsStatus410Schema,
 	batchDriveFsStatus429Schema,
+	batchDriveFsStatus503Schema,
 ]);
 
 export const batchDriveFsBodySchema = z
@@ -53986,6 +54046,8 @@ export const exportDriveFsStatus429Schema = z.unknown();
 
 export const exportDriveFsStatus500Schema = z.unknown();
 
+export const exportDriveFsStatus503Schema = z.unknown();
+
 export const exportDriveFsResponseSchema = exportDriveFsStatus200Schema;
 
 export const exportDriveFsErrorSchema = z.union([
@@ -53998,6 +54060,7 @@ export const exportDriveFsErrorSchema = z.union([
 	exportDriveFsStatus410Schema,
 	exportDriveFsStatus429Schema,
 	exportDriveFsStatus500Schema,
+	exportDriveFsStatus503Schema,
 ]);
 
 export const exportDriveFsPathSchema = z.object({
@@ -56589,6 +56652,8 @@ export const signFlagOverridesStatus410Schema = z.unknown();
 
 export const signFlagOverridesStatus413Schema = z.unknown();
 
+export const signFlagOverridesStatus503Schema = z.unknown();
+
 export const signFlagOverridesResponseSchema = signFlagOverridesStatus200Schema;
 
 export const signFlagOverridesErrorSchema = z.union([
@@ -56598,6 +56663,7 @@ export const signFlagOverridesErrorSchema = z.union([
 	signFlagOverridesStatus404Schema,
 	signFlagOverridesStatus410Schema,
 	signFlagOverridesStatus413Schema,
+	signFlagOverridesStatus503Schema,
 ]);
 
 export const signFlagOverridesBodySchema = z
@@ -114123,6 +114189,8 @@ export const createSandboxesV2Status429Schema = z.unknown();
 
 export const createSandboxesV2Status500Schema = z.unknown();
 
+export const createSandboxesV2Status503Schema = z.unknown();
+
 export const createSandboxesV2ResponseSchema = createSandboxesV2Status200Schema;
 
 export const createSandboxesV2ErrorSchema = z.union([
@@ -114135,6 +114203,7 @@ export const createSandboxesV2ErrorSchema = z.union([
 	createSandboxesV2Status422Schema,
 	createSandboxesV2Status429Schema,
 	createSandboxesV2Status500Schema,
+	createSandboxesV2Status503Schema,
 ]);
 
 export const createSandboxesV2BodySchema = z
@@ -114917,6 +114986,8 @@ export const getDriveStatus422Schema = z.unknown();
 
 export const getDriveStatus429Schema = z.unknown();
 
+export const getDriveStatus503Schema = z.unknown();
+
 export const getDriveResponseSchema = getDriveStatus200Schema;
 
 export const getDriveErrorSchema = z.union([
@@ -114927,6 +114998,7 @@ export const getDriveErrorSchema = z.union([
 	getDriveStatus410Schema,
 	getDriveStatus422Schema,
 	getDriveStatus429Schema,
+	getDriveStatus503Schema,
 ]);
 
 export const getDrivePathSchema = z.object({
@@ -114989,6 +115061,8 @@ export const deleteDriveStatus422Schema = z.unknown();
 
 export const deleteDriveStatus429Schema = z.unknown();
 
+export const deleteDriveStatus503Schema = z.unknown();
+
 export const deleteDriveResponseSchema = deleteDriveStatus200Schema;
 
 export const deleteDriveErrorSchema = z.union([
@@ -115000,6 +115074,7 @@ export const deleteDriveErrorSchema = z.union([
 	deleteDriveStatus410Schema,
 	deleteDriveStatus422Schema,
 	deleteDriveStatus429Schema,
+	deleteDriveStatus503Schema,
 ]);
 
 export const deleteDrivePathSchema = z.object({
@@ -115372,6 +115447,8 @@ export const getSessionSnapshotStatus422Schema = z.unknown();
 
 export const getSessionSnapshotStatus429Schema = z.unknown();
 
+export const getSessionSnapshotStatus503Schema = z.unknown();
+
 export const getSessionSnapshotResponseSchema = getSessionSnapshotStatus200Schema;
 
 export const getSessionSnapshotErrorSchema = z.union([
@@ -115382,6 +115459,7 @@ export const getSessionSnapshotErrorSchema = z.union([
 	getSessionSnapshotStatus410Schema,
 	getSessionSnapshotStatus422Schema,
 	getSessionSnapshotStatus429Schema,
+	getSessionSnapshotStatus503Schema,
 ]);
 
 export const getSessionSnapshotPathSchema = z.object({
@@ -115435,6 +115513,8 @@ export const deleteSessionSnapshotStatus422Schema = z.unknown();
 
 export const deleteSessionSnapshotStatus429Schema = z.unknown();
 
+export const deleteSessionSnapshotStatus503Schema = z.unknown();
+
 export const deleteSessionSnapshotResponseSchema = deleteSessionSnapshotStatus200Schema;
 
 export const deleteSessionSnapshotErrorSchema = z.union([
@@ -115445,6 +115525,7 @@ export const deleteSessionSnapshotErrorSchema = z.union([
 	deleteSessionSnapshotStatus410Schema,
 	deleteSessionSnapshotStatus422Schema,
 	deleteSessionSnapshotStatus429Schema,
+	deleteSessionSnapshotStatus503Schema,
 ]);
 
 export const deleteSessionSnapshotPathSchema = z.object({
@@ -115595,6 +115676,8 @@ export const getSessionStatus429Schema = z.unknown();
 
 export const getSessionStatus500Schema = z.unknown();
 
+export const getSessionStatus503Schema = z.unknown();
+
 export const getSessionResponseSchema = getSessionStatus200Schema;
 
 export const getSessionErrorSchema = z.union([
@@ -115606,6 +115689,7 @@ export const getSessionErrorSchema = z.union([
 	getSessionStatus422Schema,
 	getSessionStatus429Schema,
 	getSessionStatus500Schema,
+	getSessionStatus503Schema,
 ]);
 
 export const getSessionPathSchema = z.object({
@@ -116394,6 +116478,8 @@ export const deleteSandboxStatus422Schema = z.unknown();
 
 export const deleteSandboxStatus429Schema = z.unknown();
 
+export const deleteSandboxStatus503Schema = z.unknown();
+
 export const deleteSandboxStatus504Schema = z.unknown();
 
 export const deleteSandboxResponseSchema = deleteSandboxStatus200Schema;
@@ -116406,6 +116492,7 @@ export const deleteSandboxErrorSchema = z.union([
 	deleteSandboxStatus410Schema,
 	deleteSandboxStatus422Schema,
 	deleteSandboxStatus429Schema,
+	deleteSandboxStatus503Schema,
 	deleteSandboxStatus504Schema,
 ]);
 
@@ -116456,6 +116543,8 @@ export const listSessionCommandsStatus422Schema = z.unknown();
 
 export const listSessionCommandsStatus429Schema = z.unknown();
 
+export const listSessionCommandsStatus503Schema = z.unknown();
+
 export const listSessionCommandsResponseSchema = listSessionCommandsStatus200Schema;
 
 export const listSessionCommandsErrorSchema = z.union([
@@ -116466,6 +116555,7 @@ export const listSessionCommandsErrorSchema = z.union([
 	listSessionCommandsStatus410Schema,
 	listSessionCommandsStatus422Schema,
 	listSessionCommandsStatus429Schema,
+	listSessionCommandsStatus503Schema,
 ]);
 
 export const listSessionCommandsPathSchema = z.object({
@@ -116543,6 +116633,8 @@ export const runSessionCommandStatus422Schema = z.unknown();
 
 export const runSessionCommandStatus429Schema = z.unknown();
 
+export const runSessionCommandStatus503Schema = z.unknown();
+
 export const runSessionCommandResponseSchema = runSessionCommandStatus200Schema;
 
 export const runSessionCommandErrorSchema = z.union([
@@ -116553,6 +116645,7 @@ export const runSessionCommandErrorSchema = z.union([
 	runSessionCommandStatus410Schema,
 	runSessionCommandStatus422Schema,
 	runSessionCommandStatus429Schema,
+	runSessionCommandStatus503Schema,
 ]);
 
 export const runSessionCommandBodySchema = z
@@ -116663,6 +116756,8 @@ export const getSessionCommandStatus422Schema = z.unknown();
 
 export const getSessionCommandStatus429Schema = z.unknown();
 
+export const getSessionCommandStatus503Schema = z.unknown();
+
 export const getSessionCommandResponseSchema = getSessionCommandStatus200Schema;
 
 export const getSessionCommandErrorSchema = z.union([
@@ -116673,6 +116768,7 @@ export const getSessionCommandErrorSchema = z.union([
 	getSessionCommandStatus410Schema,
 	getSessionCommandStatus422Schema,
 	getSessionCommandStatus429Schema,
+	getSessionCommandStatus503Schema,
 ]);
 
 export const getSessionCommandPathSchema = z.object({
@@ -116731,6 +116827,8 @@ export const killSessionCommandStatus422Schema = z.unknown();
 
 export const killSessionCommandStatus429Schema = z.unknown();
 
+export const killSessionCommandStatus503Schema = z.unknown();
+
 export const killSessionCommandResponseSchema = killSessionCommandStatus200Schema;
 
 export const killSessionCommandErrorSchema = z.union([
@@ -116741,6 +116839,7 @@ export const killSessionCommandErrorSchema = z.union([
 	killSessionCommandStatus410Schema,
 	killSessionCommandStatus422Schema,
 	killSessionCommandStatus429Schema,
+	killSessionCommandStatus503Schema,
 ]);
 
 export const killSessionCommandBodySchema = z
@@ -116813,6 +116912,8 @@ export const writeSessionCommandStdinStatus429Schema = z.unknown();
 
 export const writeSessionCommandStdinStatus502Schema = z.unknown();
 
+export const writeSessionCommandStdinStatus503Schema = z.unknown();
+
 export const writeSessionCommandStdinStatus504Schema = z.unknown();
 
 export const writeSessionCommandStdinResponseSchema = writeSessionCommandStdinStatus200Schema;
@@ -116827,6 +116928,7 @@ export const writeSessionCommandStdinErrorSchema = z.union([
 	writeSessionCommandStdinStatus422Schema,
 	writeSessionCommandStdinStatus429Schema,
 	writeSessionCommandStdinStatus502Schema,
+	writeSessionCommandStdinStatus503Schema,
 	writeSessionCommandStdinStatus504Schema,
 ]);
 
@@ -116899,6 +117001,8 @@ export const getSessionCommandLogsStatus422Schema = z.unknown();
 
 export const getSessionCommandLogsStatus429Schema = z.unknown();
 
+export const getSessionCommandLogsStatus503Schema = z.unknown();
+
 export const getSessionCommandLogsResponseSchema = getSessionCommandLogsStatus200Schema;
 
 export const getSessionCommandLogsErrorSchema = z.union([
@@ -116909,6 +117013,7 @@ export const getSessionCommandLogsErrorSchema = z.union([
 	getSessionCommandLogsStatus410Schema,
 	getSessionCommandLogsStatus422Schema,
 	getSessionCommandLogsStatus429Schema,
+	getSessionCommandLogsStatus503Schema,
 ]);
 
 export const getSessionCommandLogsPathSchema = z.object({
@@ -116978,6 +117083,8 @@ export const stopSessionStatus429Schema = z.unknown();
 
 export const stopSessionStatus500Schema = z.unknown();
 
+export const stopSessionStatus503Schema = z.unknown();
+
 export const stopSessionResponseSchema = stopSessionStatus200Schema;
 
 export const stopSessionErrorSchema = z.union([
@@ -116989,6 +117096,7 @@ export const stopSessionErrorSchema = z.union([
 	stopSessionStatus422Schema,
 	stopSessionStatus429Schema,
 	stopSessionStatus500Schema,
+	stopSessionStatus503Schema,
 ]);
 
 export const stopSessionPathSchema = z.object({
@@ -117041,6 +117149,8 @@ export const extendSessionTimeoutStatus429Schema = z.unknown();
 
 export const extendSessionTimeoutStatus500Schema = z.unknown();
 
+export const extendSessionTimeoutStatus503Schema = z.unknown();
+
 export const extendSessionTimeoutResponseSchema = extendSessionTimeoutStatus200Schema;
 
 export const extendSessionTimeoutErrorSchema = z.union([
@@ -117052,6 +117162,7 @@ export const extendSessionTimeoutErrorSchema = z.union([
 	extendSessionTimeoutStatus422Schema,
 	extendSessionTimeoutStatus429Schema,
 	extendSessionTimeoutStatus500Schema,
+	extendSessionTimeoutStatus503Schema,
 ]);
 
 export const extendSessionTimeoutBodySchema = z
@@ -117114,6 +117225,8 @@ export const updateSessionNetworkPolicyStatus429Schema = z.unknown();
 
 export const updateSessionNetworkPolicyStatus500Schema = z.unknown();
 
+export const updateSessionNetworkPolicyStatus503Schema = z.unknown();
+
 export const updateSessionNetworkPolicyResponseSchema = updateSessionNetworkPolicyStatus200Schema;
 
 export const updateSessionNetworkPolicyErrorSchema = z.union([
@@ -117125,6 +117238,7 @@ export const updateSessionNetworkPolicyErrorSchema = z.union([
 	updateSessionNetworkPolicyStatus422Schema,
 	updateSessionNetworkPolicyStatus429Schema,
 	updateSessionNetworkPolicyStatus500Schema,
+	updateSessionNetworkPolicyStatus503Schema,
 ]);
 
 export const updateSessionNetworkPolicyBodySchema = z
@@ -117476,6 +117590,8 @@ export const readSessionFileStatus422Schema = z.unknown();
 
 export const readSessionFileStatus429Schema = z.unknown();
 
+export const readSessionFileStatus503Schema = z.unknown();
+
 export const readSessionFileResponseSchema = readSessionFileStatus200Schema;
 
 export const readSessionFileErrorSchema = z.union([
@@ -117486,6 +117602,7 @@ export const readSessionFileErrorSchema = z.union([
 	readSessionFileStatus410Schema,
 	readSessionFileStatus422Schema,
 	readSessionFileStatus429Schema,
+	readSessionFileStatus503Schema,
 ]);
 
 export const readSessionFileBodySchema = z
@@ -117546,6 +117663,8 @@ export const createSessionDirectoryStatus422Schema = z.unknown();
 
 export const createSessionDirectoryStatus429Schema = z.unknown();
 
+export const createSessionDirectoryStatus503Schema = z.unknown();
+
 export const createSessionDirectoryResponseSchema = createSessionDirectoryStatus200Schema;
 
 export const createSessionDirectoryErrorSchema = z.union([
@@ -117556,6 +117675,7 @@ export const createSessionDirectoryErrorSchema = z.union([
 	createSessionDirectoryStatus410Schema,
 	createSessionDirectoryStatus422Schema,
 	createSessionDirectoryStatus429Schema,
+	createSessionDirectoryStatus503Schema,
 ]);
 
 export const createSessionDirectoryBodySchema = z
@@ -117626,6 +117746,8 @@ export const writeSessionFilesStatus422Schema = z.unknown();
 
 export const writeSessionFilesStatus429Schema = z.unknown();
 
+export const writeSessionFilesStatus503Schema = z.unknown();
+
 export const writeSessionFilesResponseSchema = writeSessionFilesStatus200Schema;
 
 export const writeSessionFilesErrorSchema = z.union([
@@ -117636,6 +117758,7 @@ export const writeSessionFilesErrorSchema = z.union([
 	writeSessionFilesStatus410Schema,
 	writeSessionFilesStatus422Schema,
 	writeSessionFilesStatus429Schema,
+	writeSessionFilesStatus503Schema,
 ]);
 
 export const writeSessionFilesBodySchema = z.instanceof(Blob);
@@ -117700,6 +117823,8 @@ export const createSandboxesSessionsBySessionIdSnapshotV2Status429Schema = z.unk
 
 export const createSandboxesSessionsBySessionIdSnapshotV2Status500Schema = z.unknown();
 
+export const createSandboxesSessionsBySessionIdSnapshotV2Status503Schema = z.unknown();
+
 export const createSandboxesSessionsBySessionIdSnapshotV2Status504Schema = z.unknown();
 
 export const createSandboxesSessionsBySessionIdSnapshotV2ResponseSchema =
@@ -117715,6 +117840,7 @@ export const createSandboxesSessionsBySessionIdSnapshotV2ErrorSchema = z.union([
 	createSandboxesSessionsBySessionIdSnapshotV2Status422Schema,
 	createSandboxesSessionsBySessionIdSnapshotV2Status429Schema,
 	createSandboxesSessionsBySessionIdSnapshotV2Status500Schema,
+	createSandboxesSessionsBySessionIdSnapshotV2Status503Schema,
 	createSandboxesSessionsBySessionIdSnapshotV2Status504Schema,
 ]);
 
@@ -117791,6 +117917,8 @@ export const createSandboxesByNameForkV2Status429Schema = z.unknown();
 
 export const createSandboxesByNameForkV2Status500Schema = z.unknown();
 
+export const createSandboxesByNameForkV2Status503Schema = z.unknown();
+
 export const createSandboxesByNameForkV2ResponseSchema = createSandboxesByNameForkV2Status200Schema;
 
 export const createSandboxesByNameForkV2ErrorSchema = z.union([
@@ -117803,6 +117931,7 @@ export const createSandboxesByNameForkV2ErrorSchema = z.union([
 	createSandboxesByNameForkV2Status422Schema,
 	createSandboxesByNameForkV2Status429Schema,
 	createSandboxesByNameForkV2Status500Schema,
+	createSandboxesByNameForkV2Status503Schema,
 ]);
 
 export const createSandboxesByNameForkV2BodySchema = z
@@ -118387,6 +118516,8 @@ export const createSandboxesV3Status429Schema = z.unknown();
 
 export const createSandboxesV3Status500Schema = z.unknown();
 
+export const createSandboxesV3Status503Schema = z.unknown();
+
 export const createSandboxesV3ResponseSchema = createSandboxesV3Status200Schema;
 
 export const createSandboxesV3ErrorSchema = z.union([
@@ -118399,6 +118530,7 @@ export const createSandboxesV3ErrorSchema = z.union([
 	createSandboxesV3Status422Schema,
 	createSandboxesV3Status429Schema,
 	createSandboxesV3Status500Schema,
+	createSandboxesV3Status503Schema,
 ]);
 
 export const createSandboxesV3BodySchema = z
@@ -119080,6 +119212,8 @@ export const createSandboxesSessionsBySessionIdSnapshotV3Status429Schema = z.unk
 
 export const createSandboxesSessionsBySessionIdSnapshotV3Status500Schema = z.unknown();
 
+export const createSandboxesSessionsBySessionIdSnapshotV3Status503Schema = z.unknown();
+
 export const createSandboxesSessionsBySessionIdSnapshotV3Status504Schema = z.unknown();
 
 export const createSandboxesSessionsBySessionIdSnapshotV3ResponseSchema =
@@ -119095,6 +119229,7 @@ export const createSandboxesSessionsBySessionIdSnapshotV3ErrorSchema = z.union([
 	createSandboxesSessionsBySessionIdSnapshotV3Status422Schema,
 	createSandboxesSessionsBySessionIdSnapshotV3Status429Schema,
 	createSandboxesSessionsBySessionIdSnapshotV3Status500Schema,
+	createSandboxesSessionsBySessionIdSnapshotV3Status503Schema,
 	createSandboxesSessionsBySessionIdSnapshotV3Status504Schema,
 ]);
 
@@ -119171,6 +119306,8 @@ export const createSandboxesByNameForkV3Status429Schema = z.unknown();
 
 export const createSandboxesByNameForkV3Status500Schema = z.unknown();
 
+export const createSandboxesByNameForkV3Status503Schema = z.unknown();
+
 export const createSandboxesByNameForkV3ResponseSchema = createSandboxesByNameForkV3Status200Schema;
 
 export const createSandboxesByNameForkV3ErrorSchema = z.union([
@@ -119183,6 +119320,7 @@ export const createSandboxesByNameForkV3ErrorSchema = z.union([
 	createSandboxesByNameForkV3Status422Schema,
 	createSandboxesByNameForkV3Status429Schema,
 	createSandboxesByNameForkV3Status500Schema,
+	createSandboxesByNameForkV3Status503Schema,
 ]);
 
 export const createSandboxesByNameForkV3BodySchema = z
@@ -119770,6 +119908,8 @@ export const createSandboxesV4Status429Schema = z.unknown();
 
 export const createSandboxesV4Status500Schema = z.unknown();
 
+export const createSandboxesV4Status503Schema = z.unknown();
+
 export const createSandboxesV4ResponseSchema = createSandboxesV4Status200Schema;
 
 export const createSandboxesV4ErrorSchema = z.union([
@@ -119782,6 +119922,7 @@ export const createSandboxesV4ErrorSchema = z.union([
 	createSandboxesV4Status422Schema,
 	createSandboxesV4Status429Schema,
 	createSandboxesV4Status500Schema,
+	createSandboxesV4Status503Schema,
 ]);
 
 export const createSandboxesV4BodySchema = z
@@ -139998,6 +140139,8 @@ export const createRepositoryStatus409Schema = z.unknown();
 
 export const createRepositoryStatus410Schema = z.unknown();
 
+export const createRepositoryStatus503Schema = z.unknown();
+
 export const createRepositoryResponseSchema = createRepositoryStatus200Schema;
 
 export const createRepositoryErrorSchema = z.union([
@@ -140008,6 +140151,7 @@ export const createRepositoryErrorSchema = z.union([
 	createRepositoryStatus404Schema,
 	createRepositoryStatus409Schema,
 	createRepositoryStatus410Schema,
+	createRepositoryStatus503Schema,
 ]);
 
 export const createRepositoryBodySchema = z
@@ -140071,6 +140215,8 @@ export const listRepositoriesStatus404Schema = z.unknown();
 
 export const listRepositoriesStatus410Schema = z.unknown();
 
+export const listRepositoriesStatus503Schema = z.unknown();
+
 export const listRepositoriesResponseSchema = listRepositoriesStatus200Schema;
 
 export const listRepositoriesErrorSchema = z.union([
@@ -140079,6 +140225,7 @@ export const listRepositoriesErrorSchema = z.union([
 	listRepositoriesStatus403Schema,
 	listRepositoriesStatus404Schema,
 	listRepositoriesStatus410Schema,
+	listRepositoriesStatus503Schema,
 ]);
 
 export const listRepositoriesQuerySchema = z.object({
@@ -140125,6 +140272,8 @@ export const getRepositoryStatus404Schema = z.unknown();
 
 export const getRepositoryStatus410Schema = z.unknown();
 
+export const getRepositoryStatus503Schema = z.unknown();
+
 export const getRepositoryResponseSchema = getRepositoryStatus200Schema;
 
 export const getRepositoryErrorSchema = z.union([
@@ -140133,6 +140282,7 @@ export const getRepositoryErrorSchema = z.union([
 	getRepositoryStatus403Schema,
 	getRepositoryStatus404Schema,
 	getRepositoryStatus410Schema,
+	getRepositoryStatus503Schema,
 ]);
 
 export const getRepositoryPathSchema = z.object({
@@ -140176,6 +140326,8 @@ export const deleteRepositoryStatus404Schema = z.unknown();
 
 export const deleteRepositoryStatus410Schema = z.unknown();
 
+export const deleteRepositoryStatus503Schema = z.unknown();
+
 export const deleteRepositoryResponseSchema = deleteRepositoryStatus202Schema;
 
 export const deleteRepositoryErrorSchema = z.union([
@@ -140184,6 +140336,7 @@ export const deleteRepositoryErrorSchema = z.union([
 	deleteRepositoryStatus403Schema,
 	deleteRepositoryStatus404Schema,
 	deleteRepositoryStatus410Schema,
+	deleteRepositoryStatus503Schema,
 ]);
 
 export const deleteRepositoryPathSchema = z.object({
@@ -140239,6 +140392,8 @@ export const listRepositoryImagesStatus404Schema = z.unknown();
 
 export const listRepositoryImagesStatus410Schema = z.unknown();
 
+export const listRepositoryImagesStatus503Schema = z.unknown();
+
 export const listRepositoryImagesResponseSchema = listRepositoryImagesStatus200Schema;
 
 export const listRepositoryImagesErrorSchema = z.union([
@@ -140247,6 +140402,7 @@ export const listRepositoryImagesErrorSchema = z.union([
 	listRepositoryImagesStatus403Schema,
 	listRepositoryImagesStatus404Schema,
 	listRepositoryImagesStatus410Schema,
+	listRepositoryImagesStatus503Schema,
 ]);
 
 export const listRepositoryImagesPathSchema = z.object({
@@ -140298,6 +140454,8 @@ export const addRepositoryPermissionStatus404Schema = z.unknown();
 
 export const addRepositoryPermissionStatus410Schema = z.unknown();
 
+export const addRepositoryPermissionStatus503Schema = z.unknown();
+
 export const addRepositoryPermissionResponseSchema = addRepositoryPermissionStatus200Schema;
 
 export const addRepositoryPermissionErrorSchema = z.union([
@@ -140306,6 +140464,7 @@ export const addRepositoryPermissionErrorSchema = z.union([
 	addRepositoryPermissionStatus403Schema,
 	addRepositoryPermissionStatus404Schema,
 	addRepositoryPermissionStatus410Schema,
+	addRepositoryPermissionStatus503Schema,
 ]);
 
 export const addRepositoryPermissionBodySchema = z
@@ -140372,6 +140531,8 @@ export const removeRepositoryPermissionStatus404Schema = z.unknown();
 
 export const removeRepositoryPermissionStatus410Schema = z.unknown();
 
+export const removeRepositoryPermissionStatus503Schema = z.unknown();
+
 export const removeRepositoryPermissionResponseSchema = removeRepositoryPermissionStatus204Schema;
 
 export const removeRepositoryPermissionErrorSchema = z.union([
@@ -140380,6 +140541,7 @@ export const removeRepositoryPermissionErrorSchema = z.union([
 	removeRepositoryPermissionStatus403Schema,
 	removeRepositoryPermissionStatus404Schema,
 	removeRepositoryPermissionStatus410Schema,
+	removeRepositoryPermissionStatus503Schema,
 ]);
 
 export const removeRepositoryPermissionBodySchema = z
@@ -140456,6 +140618,8 @@ export const listRepositoryPermissionsStatus404Schema = z.unknown();
 
 export const listRepositoryPermissionsStatus410Schema = z.unknown();
 
+export const listRepositoryPermissionsStatus503Schema = z.unknown();
+
 export const listRepositoryPermissionsResponseSchema = listRepositoryPermissionsStatus200Schema;
 
 export const listRepositoryPermissionsErrorSchema = z.union([
@@ -140464,6 +140628,7 @@ export const listRepositoryPermissionsErrorSchema = z.union([
 	listRepositoryPermissionsStatus403Schema,
 	listRepositoryPermissionsStatus404Schema,
 	listRepositoryPermissionsStatus410Schema,
+	listRepositoryPermissionsStatus503Schema,
 ]);
 
 export const listRepositoryPermissionsPathSchema = z.object({
@@ -140509,6 +140674,8 @@ export const clearRepositoryPermissionsStatus404Schema = z.unknown();
 
 export const clearRepositoryPermissionsStatus410Schema = z.unknown();
 
+export const clearRepositoryPermissionsStatus503Schema = z.unknown();
+
 export const clearRepositoryPermissionsResponseSchema = clearRepositoryPermissionsStatus204Schema;
 
 export const clearRepositoryPermissionsErrorSchema = z.union([
@@ -140517,6 +140684,7 @@ export const clearRepositoryPermissionsErrorSchema = z.union([
 	clearRepositoryPermissionsStatus403Schema,
 	clearRepositoryPermissionsStatus404Schema,
 	clearRepositoryPermissionsStatus410Schema,
+	clearRepositoryPermissionsStatus503Schema,
 ]);
 
 export const clearRepositoryPermissionsPathSchema = z.object({
@@ -140600,6 +140768,8 @@ export const listRepositoryTagsStatus404Schema = z.unknown();
 
 export const listRepositoryTagsStatus410Schema = z.unknown();
 
+export const listRepositoryTagsStatus503Schema = z.unknown();
+
 export const listRepositoryTagsResponseSchema = listRepositoryTagsStatus200Schema;
 
 export const listRepositoryTagsErrorSchema = z.union([
@@ -140608,6 +140778,7 @@ export const listRepositoryTagsErrorSchema = z.union([
 	listRepositoryTagsStatus403Schema,
 	listRepositoryTagsStatus404Schema,
 	listRepositoryTagsStatus410Schema,
+	listRepositoryTagsStatus503Schema,
 ]);
 
 export const listRepositoryTagsPathSchema = z.object({
@@ -140662,6 +140833,8 @@ export const getRepositoryTagStatus404Schema = z.unknown();
 
 export const getRepositoryTagStatus410Schema = z.unknown();
 
+export const getRepositoryTagStatus503Schema = z.unknown();
+
 export const getRepositoryTagResponseSchema = getRepositoryTagStatus200Schema;
 
 export const getRepositoryTagErrorSchema = z.union([
@@ -140670,6 +140843,7 @@ export const getRepositoryTagErrorSchema = z.union([
 	getRepositoryTagStatus403Schema,
 	getRepositoryTagStatus404Schema,
 	getRepositoryTagStatus410Schema,
+	getRepositoryTagStatus503Schema,
 ]);
 
 export const getRepositoryTagPathSchema = z.object({
@@ -140724,6 +140898,8 @@ export const getRepositoryImageStatus404Schema = z.unknown();
 
 export const getRepositoryImageStatus410Schema = z.unknown();
 
+export const getRepositoryImageStatus503Schema = z.unknown();
+
 export const getRepositoryImageResponseSchema = getRepositoryImageStatus200Schema;
 
 export const getRepositoryImageErrorSchema = z.union([
@@ -140732,6 +140908,7 @@ export const getRepositoryImageErrorSchema = z.union([
 	getRepositoryImageStatus403Schema,
 	getRepositoryImageStatus404Schema,
 	getRepositoryImageStatus410Schema,
+	getRepositoryImageStatus503Schema,
 ]);
 
 export const getRepositoryImagePathSchema = z.object({
@@ -140778,6 +140955,8 @@ export const deleteRepositoryImageStatus404Schema = z.unknown();
 
 export const deleteRepositoryImageStatus410Schema = z.unknown();
 
+export const deleteRepositoryImageStatus503Schema = z.unknown();
+
 export const deleteRepositoryImageResponseSchema = deleteRepositoryImageStatus202Schema;
 
 export const deleteRepositoryImageErrorSchema = z.union([
@@ -140786,6 +140965,7 @@ export const deleteRepositoryImageErrorSchema = z.union([
 	deleteRepositoryImageStatus403Schema,
 	deleteRepositoryImageStatus404Schema,
 	deleteRepositoryImageStatus410Schema,
+	deleteRepositoryImageStatus503Schema,
 ]);
 
 export const deleteRepositoryImagePathSchema = z.object({
@@ -140813,6 +140993,8 @@ export const getRootStatus404Schema = z.unknown();
 
 export const getRootStatus410Schema = z.unknown();
 
+export const getRootStatus503Schema = z.unknown();
+
 export const getRootResponseSchema = getRootStatus200Schema;
 
 export const getRootErrorSchema = z.union([
@@ -140822,6 +141004,7 @@ export const getRootErrorSchema = z.union([
 	getRootStatus403Schema,
 	getRootStatus404Schema,
 	getRootStatus410Schema,
+	getRootStatus503Schema,
 ]);
 
 /**
@@ -140874,6 +141057,8 @@ export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404Sc
 
 export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Schema = z.void();
 
+export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema = z.void();
+
 export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponseSchema =
 	headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus200Schema;
 
@@ -140884,6 +141069,7 @@ export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestErrorSchema
 	headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus403Schema,
 	headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404Schema,
 	headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Schema,
+	headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema,
 ]);
 
 export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathSchema = z.object({
@@ -140943,6 +141129,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Sch
 
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416Schema = z.unknown();
 
+export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema = z.unknown();
+
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponseSchema = z.unknown();
 
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestErrorSchema = z.union([
@@ -140953,6 +141141,7 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestErrorSchema 
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus416Schema,
+	getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema,
 ]);
 
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathSchema = z.object({
@@ -141019,6 +141208,9 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Schema =
 	z.unknown();
 
+export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema =
+	z.unknown();
+
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponseSchema = z.unknown();
 
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestErrorSchema = z.union([
@@ -141029,6 +141221,7 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestErrorSche
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus404Schema,
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus405Schema,
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus410Schema,
+	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestStatus503Schema,
 ]);
 
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathSchema = z.object({
@@ -141096,6 +141289,9 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus4
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema =
 	z.unknown();
 
+export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema =
+	z.unknown();
+
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponseSchema =
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus204Schema;
 
@@ -141106,6 +141302,7 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidErrorSc
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema,
+	getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema,
 ]);
 
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathSchema = z.object({
@@ -141175,6 +141372,9 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStat
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema =
 	z.unknown();
 
+export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema =
+	z.unknown();
+
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponseSchema =
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus204Schema;
 
@@ -141185,6 +141385,7 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidErro
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus403Schema,
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus404Schema,
 	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema,
+	deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema,
 ]);
 
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathSchema = z.object({
@@ -141260,6 +141461,9 @@ export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStat
 export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413Schema =
 	z.unknown();
 
+export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema =
+	z.unknown();
+
 export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponseSchema =
 	updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus202Schema;
 
@@ -141272,6 +141476,7 @@ export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidErro
 	updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408Schema,
 	updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema,
 	updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413Schema,
+	updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema,
 ]);
 
 export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidBodySchema =
@@ -141359,6 +141564,9 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidSta
 export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413Schema =
 	z.unknown();
 
+export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema =
+	z.unknown();
+
 export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponseSchema =
 	replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus201Schema;
 
@@ -141371,6 +141579,7 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidErr
 	replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus408Schema,
 	replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus410Schema,
 	replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus413Schema,
+	replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus503Schema,
 ]);
 
 export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidBodySchema = z
@@ -141453,6 +141662,8 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404S
 
 export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410Schema = z.unknown();
 
+export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503Schema = z.unknown();
+
 export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponseSchema =
 	createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus202Schema;
 
@@ -141463,6 +141674,7 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsErrorSchem
 	createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus403Schema,
 	createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus404Schema,
 	createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus410Schema,
+	createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus503Schema,
 ]);
 
 export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPathSchema = z.object({
@@ -141540,6 +141752,9 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceS
 export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413Schema =
 	z.unknown();
 
+export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema =
+	z.unknown();
+
 export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponseSchema =
 	replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus201Schema;
 
@@ -141552,6 +141767,7 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceE
 		replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404Schema,
 		replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema,
 		replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus413Schema,
+		replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema,
 	]);
 
 export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceBodySchema =
@@ -141627,6 +141843,9 @@ export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStat
 export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema =
 	z.void();
 
+export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema =
+	z.void();
+
 export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponseSchema =
 	headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus200Schema;
 
@@ -141637,6 +141856,7 @@ export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceErro
 	headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403Schema,
 	headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404Schema,
 	headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema,
+	headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema,
 ]);
 
 export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathSchema = z.object({
@@ -141702,6 +141922,9 @@ export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatu
 export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema =
 	z.unknown();
 
+export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema =
+	z.unknown();
+
 export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponseSchema =
 	z.unknown();
 
@@ -141712,6 +141935,7 @@ export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceError
 	getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema,
+	getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema,
 ]);
 
 export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathSchema = z.object({
@@ -141782,6 +142006,9 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceSt
 export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema =
 	z.unknown();
 
+export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema =
+	z.unknown();
+
 export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponseSchema =
 	deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus202Schema;
 
@@ -141793,6 +142020,7 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceEr
 		deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403Schema,
 		deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404Schema,
 		deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410Schema,
+		deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus503Schema,
 	],
 );
 
@@ -141865,6 +142093,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404Schema =
 
 export const getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410Schema = z.unknown();
 
+export const getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503Schema = z.unknown();
+
 export const getByTeamSlugByProjectSlugByRepositoryNameTagsListResponseSchema =
 	getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus200Schema;
 
@@ -141875,6 +142105,7 @@ export const getByTeamSlugByProjectSlugByRepositoryNameTagsListErrorSchema = z.u
 	getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus403Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus404Schema,
 	getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus410Schema,
+	getByTeamSlugByProjectSlugByRepositoryNameTagsListStatus503Schema,
 ]);
 
 export const getByTeamSlugByProjectSlugByRepositoryNameTagsListPathSchema = z.object({
