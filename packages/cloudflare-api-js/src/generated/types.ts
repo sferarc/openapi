@@ -73984,7 +73984,7 @@ export type PagesPagesDeployHookResponse = {
 
 export type PagesPagesUploadTokenResponse = {
   /**
-   * @description Short-lived JWT used to authenticate Pages Direct Upload asset operations.
+   * @description Short-lived token used to authenticate Pages Direct Upload asset operations.
    */
   jwt: string;
 }

@@ -117789,7 +117789,7 @@ export async function pagesProjectConnectProjectSource(
 
 /**
  * @summary Get upload token
- * @description Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate
+ * @description Get a short-lived token for Pages Direct Upload asset operations. Use it to authenticate
  * `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.
  * Use the same asset IDs in these requests and in the deployment `manifest`.
  * @link /accounts/{accountId}/pages/projects/{projectName}/upload-token
