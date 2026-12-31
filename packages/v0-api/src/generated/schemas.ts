@@ -5430,11 +5430,11 @@ export const rateLimitsFindStatus200Schema = z.strictObject({
 	dailyLimit: z
 		.strictObject({
 			/**
-			 * The maximum number of daily messages allowed for free users.
+			 * The maximum number of daily messages allowed for free users. It applies to each free team, shared by its members, and to each user across all their free scopes.
 			 */
 			limit: z.number(),
 			/**
-			 * The number of messages the user has remaining for the day.
+			 * The number of messages remaining today, which is the lower of the active team's shared limit and the user's own limit across their free scopes.
 			 */
 			remaining: z.number(),
 			/**
@@ -5442,7 +5442,7 @@ export const rateLimitsFindStatus200Schema = z.strictObject({
 			 */
 			reset: z.number(),
 			/**
-			 * Whether the user is within the 48-hour grace period for new users, during which usage tracking is disabled.
+			 * Whether both the user and the active team are within the 48-hour grace period for new accounts, during which usage tracking is disabled.
 			 */
 			isWithinGracePeriod: z.boolean(),
 		})

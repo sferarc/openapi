@@ -6426,11 +6426,11 @@ export type RateLimitsFindStatus200 = {
 	dailyLimit?:
 		| {
 				/**
-				 * @description The maximum number of daily messages allowed for free users.
+				 * @description The maximum number of daily messages allowed for free users. It applies to each free team, shared by its members, and to each user across all their free scopes.
 				 */
 				limit: number;
 				/**
-				 * @description The number of messages the user has remaining for the day.
+				 * @description The number of messages remaining today, which is the lower of the active team's shared limit and the user's own limit across their free scopes.
 				 */
 				remaining: number;
 				/**
@@ -6438,7 +6438,7 @@ export type RateLimitsFindStatus200 = {
 				 */
 				reset: number;
 				/**
-				 * @description Whether the user is within the 48-hour grace period for new users, during which usage tracking is disabled.
+				 * @description Whether both the user and the active team are within the 48-hour grace period for new accounts, during which usage tracking is disabled.
 				 */
 				isWithinGracePeriod: boolean;
 		  }
