@@ -8422,6 +8422,7 @@ export type UserEventPayloadPreviousScopeEnumKey =
 export const userEventPayloadNextRepositoryScopeEnum = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
@@ -8431,6 +8432,7 @@ export type UserEventPayloadNextRepositoryScopeEnumKey =
 export const userEventPayloadPreviousRepositoryScopeEnum = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
@@ -8449,6 +8451,7 @@ export type UserEventPayloadNextProjectScopeEnumKey =
 export const userEventPayloadNextRepositoryScopeEnum2 = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
@@ -8467,6 +8470,7 @@ export type UserEventPayloadPreviousProjectScopeEnumKey =
 export const userEventPayloadPreviousRepositoryScopeEnum2 = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
@@ -8476,6 +8480,7 @@ export type UserEventPayloadPreviousRepositoryScopeEnum2Key =
 export const userEventPayloadNextRepositoryScopeEnum3 = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
@@ -8485,6 +8490,7 @@ export type UserEventPayloadNextRepositoryScopeEnum3Key =
 export const userEventPayloadPreviousRepositoryScopeEnum3 = {
 	all: "all",
 	none: "none",
+	"project-linked": "project-linked",
 	selected: "selected",
 } as const;
 
