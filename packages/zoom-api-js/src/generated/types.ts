@@ -11865,18 +11865,22 @@ export type ListPastMeetingQAPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
+	 * @example aDYlohsHRtCd4ii1uC2+hA==
 	 */
 	meetingId: string;
 };
 
 export type ListPastMeetingQAStatus200 = {
 	/**
-	 * @description [Meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID-): Unique identifier of the meeting in **long** format, represented as int64 data type in JSON, also known as the meeting number.
+	 * @description The [meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID).
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
 	 */
 	id?: number | undefined;
+	/**
+	 * @description Information about the meeting questions.
+	 */
 	questions?:
 		| {
 				/**
@@ -11889,6 +11893,9 @@ export type ListPastMeetingQAStatus200 = {
 				 * @example Jill Chill
 				 */
 				name?: string | undefined;
+				/**
+				 * @description Information about the user's questions and answers.
+				 */
 				question_details?:
 					| {
 							/**
@@ -16849,18 +16856,22 @@ export type ListPastMeetingPollsPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
+	 * @example aDYlohsHRtCd4ii1uC2+hA==
 	 */
 	meetingId: string;
 };
 
 export type ListPastMeetingPollsStatus200 = {
 	/**
-	 * @description [Meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID-): Unique identifier of the meeting in **long** format(represented as int64 data type in JSON), also known as the meeting number.
+	 * @description The [meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID).
 	 *
 	 * Format: `int64`
 	 * @example 93398114182
 	 */
 	id?: number | undefined;
+	/**
+	 * @description Information about the meeting questions.
+	 */
 	questions?:
 		| {
 				/**
@@ -16873,6 +16884,9 @@ export type ListPastMeetingPollsStatus200 = {
 				 * @example Jill Chill
 				 */
 				name?: string | undefined;
+				/**
+				 * @description Information about the user's questions and answers.
+				 */
 				question_details?:
 					| {
 							/**
@@ -16909,7 +16923,7 @@ export type ListPastMeetingPollsStatus200 = {
 	 */
 	start_time?: string | undefined;
 	/**
-	 * @description Meeting UUID.
+	 * @description The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID.
 	 * @example Vg8IdgluR5WDeWIkpJlElQ==
 	 */
 	uuid?: string | undefined;
@@ -25084,12 +25098,15 @@ export type ListPastWebinarPollResultsPath = {
 
 export type ListPastWebinarPollResultsStatus200 = {
 	/**
-	 * @description Webinar ID in **long** format, represented as int64 data type in JSON, also known as the webinar number.
+	 * @description The webinar ID.
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
 	 */
 	id?: number | undefined;
+	/**
+	 * @description Information about the webinar questions.
+	 */
 	questions?:
 		| {
 				/**
@@ -25102,6 +25119,9 @@ export type ListPastWebinarPollResultsStatus200 = {
 				 * @example Jill Chill
 				 */
 				name?: string | undefined;
+				/**
+				 * @description Information about the user's questions and answers.
+				 */
 				question_details?:
 					| {
 							/**
@@ -25138,7 +25158,7 @@ export type ListPastWebinarPollResultsStatus200 = {
 	 */
 	start_time?: string | undefined;
 	/**
-	 * @description Webinar UUID.
+	 * @description The webinar's universally unique identifier (UUID). Each webinar instance generates a webinar UUID.
 	 * @example Bznyg8KZTdCVbQxvS/oZ7w==
 	 */
 	uuid?: string | undefined;
@@ -25181,12 +25201,15 @@ export type ListPastWebinarQAPath = {
 
 export type ListPastWebinarQAStatus200 = {
 	/**
-	 * @description Webinar ID in **long** format, represented as int64 data type in JSON, also known as the webinar number.
+	 * @description The webinar ID.
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
 	 */
 	id?: number | undefined;
+	/**
+	 * @description Information about the webinar questions.
+	 */
 	questions?:
 		| {
 				/**
@@ -25199,6 +25222,9 @@ export type ListPastWebinarQAStatus200 = {
 				 * @example Jill Chill
 				 */
 				name?: string | undefined;
+				/**
+				 * @description Information about the user's questions and answers.
+				 */
 				question_details?:
 					| {
 							/**

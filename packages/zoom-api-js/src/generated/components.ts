@@ -4237,8 +4237,8 @@ export async function pastMeetingParticipants(
 
 /**
  * @summary List past meetings' Q&A
- * @description List Q&amp;A of a specific meeting.
- * The question &amp; answer (Q&amp;A) feature for Zoom Meetings lets attendees ask questions during a meeting and lets the other attendees answer those questions.
+ * @description Lists questions and answers (Q&amp;A) of a specific meeting.
+ * The Q&amp;A feature for Zoom Meetings lets attendees ask questions during a meeting and lets the other attendees answer those questions.
  * **Prerequisites**:
  * * Q&A must be enabled for the meeting.
  * * The meeting must have ended before you can retrieve the data.
