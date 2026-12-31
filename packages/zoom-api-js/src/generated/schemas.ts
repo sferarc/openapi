@@ -9686,15 +9686,19 @@ export const pastMeetingParticipantsQuerySchema = z.object({
  * The meeting's ID or universally unique ID (UUID).
  * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
  * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
+ * @example 'aDYlohsHRtCd4ii1uC2+hA=='
  */
 export const listPastMeetingQAPathMeetingIdSchema = z.string();
 
 export const listPastMeetingQAStatus200Schema = z.object({
 	/**
-	 * [Meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID-): Unique identifier of the meeting in **long** format, represented as int64 data type in JSON, also known as the meeting number.
+	 * The [meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID).
 	 * @example 95204914252
 	 */
 	id: z.int().optional(),
+	/**
+	 * Information about the meeting questions.
+	 */
 	questions: z
 		.array(
 			z.object({
@@ -9708,6 +9712,9 @@ export const listPastMeetingQAStatus200Schema = z.object({
 				 * @example 'Jill Chill'
 				 */
 				name: z.string().optional(),
+				/**
+				 * Information about the user's questions and answers.
+				 */
 				question_details: z
 					.array(
 						z.object({
@@ -13728,15 +13735,19 @@ export const meetingPollDeletePathSchema = z.object({
  * The meeting's ID or universally unique ID (UUID).
  * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
  * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
+ * @example 'aDYlohsHRtCd4ii1uC2+hA=='
  */
 export const listPastMeetingPollsPathMeetingIdSchema = z.string();
 
 export const listPastMeetingPollsStatus200Schema = z.object({
 	/**
-	 * [Meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID-): Unique identifier of the meeting in **long** format(represented as int64 data type in JSON), also known as the meeting number.
+	 * The [meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID).
 	 * @example 93398114182
 	 */
 	id: z.int().optional(),
+	/**
+	 * Information about the meeting questions.
+	 */
 	questions: z
 		.array(
 			z.object({
@@ -13750,6 +13761,9 @@ export const listPastMeetingPollsStatus200Schema = z.object({
 				 * @example 'Jill Chill'
 				 */
 				name: z.string().optional(),
+				/**
+				 * Information about the user's questions and answers.
+				 */
 				question_details: z
 					.array(
 						z.object({
@@ -13785,7 +13799,7 @@ export const listPastMeetingPollsStatus200Schema = z.object({
 	 */
 	start_time: z.iso.datetime({ offset: true }).optional(),
 	/**
-	 * Meeting UUID.
+	 * The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID.
 	 * @example 'Vg8IdgluR5WDeWIkpJlElQ=='
 	 */
 	uuid: z.string().optional(),
@@ -20692,10 +20706,13 @@ export const listPastWebinarPollResultsPathWebinarIdSchema = z.string();
 
 export const listPastWebinarPollResultsStatus200Schema = z.object({
 	/**
-	 * Webinar ID in **long** format, represented as int64 data type in JSON, also known as the webinar number.
+	 * The webinar ID.
 	 * @example 95204914252
 	 */
 	id: z.int().optional(),
+	/**
+	 * Information about the webinar questions.
+	 */
 	questions: z
 		.array(
 			z.object({
@@ -20709,6 +20726,9 @@ export const listPastWebinarPollResultsStatus200Schema = z.object({
 				 * @example 'Jill Chill'
 				 */
 				name: z.string().optional(),
+				/**
+				 * Information about the user's questions and answers.
+				 */
 				question_details: z
 					.array(
 						z.object({
@@ -20744,7 +20764,7 @@ export const listPastWebinarPollResultsStatus200Schema = z.object({
 	 */
 	start_time: z.iso.datetime({ offset: true }).optional(),
 	/**
-	 * Webinar UUID.
+	 * The webinar's universally unique identifier (UUID). Each webinar instance generates a webinar UUID.
 	 * @example 'Bznyg8KZTdCVbQxvS/oZ7w=='
 	 */
 	uuid: z.string().optional(),
@@ -20778,10 +20798,13 @@ export const listPastWebinarQAPathWebinarIdSchema = z.string();
 
 export const listPastWebinarQAStatus200Schema = z.object({
 	/**
-	 * Webinar ID in **long** format, represented as int64 data type in JSON, also known as the webinar number.
+	 * The webinar ID.
 	 * @example 95204914252
 	 */
 	id: z.int().optional(),
+	/**
+	 * Information about the webinar questions.
+	 */
 	questions: z
 		.array(
 			z.object({
@@ -20795,6 +20818,9 @@ export const listPastWebinarQAStatus200Schema = z.object({
 				 * @example 'Jill Chill'
 				 */
 				name: z.string().optional(),
+				/**
+				 * Information about the user's questions and answers.
+				 */
 				question_details: z
 					.array(
 						z.object({
