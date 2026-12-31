@@ -55,7 +55,8 @@ const client = new CloudflareApi({
 An OAuth access token expires. Pass a function as `token`, sync or async, and the client calls it before every request, so each call sends the token it returns; `auth.refreshToken` resolves to the raw response of Cloudflare's token endpoint:
 
 ```ts
-const { auth } = new CloudflareApi({ token: process.env.CLOUDFLARE_TOKEN ?? "" });
+// `auth.refreshToken` sends no bearer token, so this client only needs a token function to be constructed.
+const { auth } = new CloudflareApi({ token: () => null });
 let session = { accessToken: "", refreshToken: process.env.CLOUDFLARE_REFRESH_TOKEN ?? "", expiresAt: 0 };
 
 const client = new CloudflareApi({
