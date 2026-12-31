@@ -13451,13 +13451,13 @@ export const userEventSchema = z.object({
 				 * Mirrors the `code-review` setting value in `@api/api-settings`.
 				 */
 				next: z.object({
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 				}),
 				/**
 				 * Mirrors the `code-review` setting value in `@api/api-settings`.
 				 */
 				previous: z.object({
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 				}),
 			}),
 			z.strictObject({
@@ -13468,7 +13468,7 @@ export const userEventSchema = z.object({
 					enabled: z.union([z.literal(false), z.literal(true)]),
 					projectIds: z.array(z.string()).optional(),
 					projectScope: z.enum(["all", "none", "selected"]).optional(),
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 				}),
 				/**
 				 * Mirrors the `security-review` setting value in `@api/api-settings`.
@@ -13477,13 +13477,13 @@ export const userEventSchema = z.object({
 					enabled: z.union([z.literal(false), z.literal(true)]),
 					projectIds: z.array(z.string()).optional(),
 					projectScope: z.enum(["all", "none", "selected"]).optional(),
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 				}),
 			}),
 			z.strictObject({
 				next: z.object({
 					enabled: z.union([z.literal(false), z.literal(true)]),
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 					attachScreenshots: z.union([z.literal(false), z.literal(true)]).optional(),
 					autofix: z.union([z.literal(false), z.literal(true)]).optional(),
 					repositoriesWithAttachScreenshots: z.number().optional(),
@@ -13493,7 +13493,7 @@ export const userEventSchema = z.object({
 				}),
 				previous: z.object({
 					enabled: z.union([z.literal(false), z.literal(true)]),
-					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+					repositoryScope: z.enum(["all", "none", "project-linked", "selected"]).optional(),
 					attachScreenshots: z.union([z.literal(false), z.literal(true)]).optional(),
 					autofix: z.union([z.literal(false), z.literal(true)]).optional(),
 					repositoriesWithAttachScreenshots: z.number().optional(),
