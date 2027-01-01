@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the LiteLLM API 1.112.1 OpenAPI spec; do not edit. 975 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the LiteLLM API 1.112.2 OpenAPI spec; do not edit. 975 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## modelManagement
 
