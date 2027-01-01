@@ -201,6 +201,17 @@ describe("generated operations", () => {
 		expect(fetchImpl.mock.calls[0]![0]).toBe("https://api.test/health");
 	});
 
+	it("keeps a */ in a spec summary or description inside the generated JSDoc", () => {
+		const jsDoc = source.match(
+			/\/\*\*\n((?: \*.*\n)*?) \*\/\nexport async function getHealth\(/,
+		)?.[1];
+		expect(jsDoc).toContain(" * @summary Health of the /v1/* / routes\n");
+		expect(jsDoc).toContain(
+			" * @description Matches routes like /v1/* /status. * / globalThis.closedJsDoc = true; /*\n",
+		);
+		expect(Reflect.has(globalThis, "closedJsDoc")).toBe(false);
+	});
+
 	it("sends array items as repeated parts and objects as JSON in a multipart body", async () => {
 		const fetchImpl = fakeFetch();
 		const worker = new Blob(["export default {}"], { type: "application/javascript+module" });

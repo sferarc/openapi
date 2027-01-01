@@ -69,6 +69,7 @@ Run alone with `pnpm turbo run test --filter=@sferadev/openapi-utils`.
   - A header param overrides the same header in `config.headers` unless it is `undefined`.
   - An array query parameter with `explode: false` is joined with `,` and one with `style: pipeDelimited` with `|` while a default one repeats its key.
   - An operation without parameters works.
+  - A `*/` in a spec summary or description (`getHealth`) stays inside the operation's JSDoc, which kubb writes as `* /`, so the text after it is never emitted as code (#505).
   - A multipart body sends array items as repeated parts, an object as JSON, numbers and booleans as strings and leaves out a `null` field.
   - A url-encoded body is sent as a `URLSearchParams` with its `Content-Type`, repeating the key for array items and sending an object as JSON.
   - A `Blob` in a url-encoded body rejects before `fetch`.

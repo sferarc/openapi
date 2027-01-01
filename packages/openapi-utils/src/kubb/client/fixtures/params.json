@@ -306,6 +306,8 @@
 			"get": {
 				"operationId": "getHealth",
 				"tags": ["health"],
+				"summary": "Health of the /v1/*/ routes",
+				"description": "Matches routes like /v1/*/status. */ globalThis.closedJsDoc = true; /*",
 				"responses": {
 					"200": {
 						"description": "OK",
